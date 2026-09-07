@@ -1,0 +1,76 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>OculusTrayTool</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>True</UseWindowsForms>
+    <TargetFramework>net461</TargetFramework>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RootNamespace />
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="OculusTrayTool.app.manifest" />
+    <EmbeddedResource Include="OculusTrayTool.app.manifest" LogicalName="OculusTrayTool.app.manifest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="System.Management.Automation" />
+    <Reference Include="CoreAudio">
+      <HintPath>..\..\bundle\CoreAudio.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\..\bundle\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Configuration" />
+    <Reference Include="SharpDX.DirectInput">
+      <HintPath>..\..\bundle\SharpDX.DirectInput.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data.SQLite">
+      <HintPath>..\..\bundle\System.Data.SQLite.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Management" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.ServiceProcess" />
+    <Reference Include="Microsoft.Win32.TaskScheduler">
+      <HintPath>..\..\bundle\Microsoft.Win32.TaskScheduler.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Speech">
+      <HintPath>..\..\bundle\Microsoft.Speech.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="UACHelper">
+      <HintPath>..\..\bundle\UACHelper.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="UI\Forms\frmAbout.resx" LogicalName="OculusTrayTool.frmAbout.resources"><DependentUpon>frmAbout.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\frmAddCustomVoice.resx" LogicalName="OculusTrayTool.frmAddCustomVoice.resources"><DependentUpon>frmAddCustomVoice.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\frmCreateEditProfile.resx" LogicalName="OculusTrayTool.frmCreateEditProfile.resources"><DependentUpon>frmCreateEditProfile.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\frmDonate.resx" LogicalName="OculusTrayTool.frmDonate.resources"><DependentUpon>frmDonate.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\frmEditAllSelected.resx" LogicalName="OculusTrayTool.frmEditAllSelected.resources"><DependentUpon>frmEditAllSelected.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\frmHotKeys.resx" LogicalName="OculusTrayTool.frmHotKeys.resources"><DependentUpon>frmHotKeys.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\FrmIgnoredApps.resx" LogicalName="OculusTrayTool.FrmIgnoredApps.resources"><DependentUpon>FrmIgnoredApps.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\frmImportSteamApps.resx" LogicalName="OculusTrayTool.frmImportSteamApps.resources"><DependentUpon>frmImportSteamApps.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\frmLibrary.resx" LogicalName="OculusTrayTool.frmLibrary.resources"><DependentUpon>frmLibrary.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\FrmMain.resx" LogicalName="OculusTrayTool.FrmMain.resources"><DependentUpon>FrmMain.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\frmMicNotDefaultWarning.resx" LogicalName="OculusTrayTool.frmMicNotDefaultWarning.resources"><DependentUpon>frmMicNotDefaultWarning.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\frmProfiles.resx" LogicalName="OculusTrayTool.frmProfiles.resources"><DependentUpon>frmProfiles.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\frmProperties.resx" LogicalName="OculusTrayTool.frmProperties.resources"><DependentUpon>frmProperties.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\FrmSetFallback.resx" LogicalName="OculusTrayTool.FrmSetFallback.resources"><DependentUpon>FrmSetFallback.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\frmSetLibraryPath.resx" LogicalName="OculusTrayTool.frmSetLibraryPath.resources"><DependentUpon>frmSetLibraryPath.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\frmSSChanged.resx" LogicalName="OculusTrayTool.frmSSChanged.resources"><DependentUpon>frmSSChanged.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\frmVoiceSettings.resx" LogicalName="OculusTrayTool.frmVoiceSettings.resources"><DependentUpon>frmVoiceSettings.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="My\Resources.resx" LogicalName="OculusTrayTool.Resources.resources"><DependentUpon>Resources.cs</DependentUpon></EmbeddedResource>
+  </ItemGroup>
+</Project>
