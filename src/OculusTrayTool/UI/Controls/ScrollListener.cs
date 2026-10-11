@@ -32,6 +32,5 @@ public class ScrollListener : NativeWindow
 	~ScrollListener()
 	{
 		ReleaseHandle();
-		base.Finalize();
 	}
 }

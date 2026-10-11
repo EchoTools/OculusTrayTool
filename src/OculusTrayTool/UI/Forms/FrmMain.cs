@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Configuration;
@@ -4902,7 +4902,7 @@ public class FrmMain : Form
 			GetConfig.IsReading = true;
 			OTTDB.OpenOttDB();
 			PowerPlans.GetPowerPlans();
-			GetConfig.GetConfig();
+			GetConfig.ReadConfig();
 			if ((Operators.CompareString(MySettingsProperty.Settings.LibraryPath, "", TextCompare: false) == 0) | string.IsNullOrWhiteSpace(MySettingsProperty.Settings.LibraryPath.ToString()))
 			{
 				MySettingsProperty.Settings.LibraryPath = "";

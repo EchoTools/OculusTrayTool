@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Diagnostics;
@@ -50,7 +50,7 @@ internal sealed class GetConfig
 
 	public static bool ProfilesRead = false;
 
-	public static void GetConfig()
+	public static void ReadConfig()
 	{
 		try
 		{

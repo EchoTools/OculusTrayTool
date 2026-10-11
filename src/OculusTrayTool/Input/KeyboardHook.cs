@@ -108,6 +108,5 @@ public class KeyboardHook
 		{
 			UnhookWindowsHookEx((int)HHookID);
 		}
-		base.Finalize();
 	}
 }
