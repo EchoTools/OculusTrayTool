@@ -24,7 +24,6 @@
   </ItemGroup>
   <ItemGroup>
     <Reference Include="Microsoft.VisualBasic" />
-    <Reference Include="System.Management.Automation" />
     <Reference Include="CoreAudio">
       <HintPath>..\..\bundle\CoreAudio.dll</HintPath>
     </Reference>
@@ -32,6 +31,9 @@
       <HintPath>..\..\bundle\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="System.Configuration" />
+    <Reference Include="SharpDX">
+      <HintPath>..\..\bundle\SharpDX.dll</HintPath>
+    </Reference>
     <Reference Include="SharpDX.DirectInput">
       <HintPath>..\..\bundle\SharpDX.DirectInput.dll</HintPath>
     </Reference>
@@ -54,6 +56,9 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="Microsoft.PowerShell.5.1.ReferenceAssemblies" Version="1.0.0" ExcludeAssets="runtime" />
+  </ItemGroup>
+  <ItemGroup>
     <EmbeddedResource Include="UI\Forms\frmAbout.resx" LogicalName="OculusTrayTool.frmAbout.resources"><DependentUpon>frmAbout.cs</DependentUpon></EmbeddedResource>
     <EmbeddedResource Include="UI\Forms\frmAddCustomVoice.resx" LogicalName="OculusTrayTool.frmAddCustomVoice.resources"><DependentUpon>frmAddCustomVoice.cs</DependentUpon></EmbeddedResource>
     <EmbeddedResource Include="UI\Forms\frmCreateEditProfile.resx" LogicalName="OculusTrayTool.frmCreateEditProfile.resources"><DependentUpon>frmCreateEditProfile.cs</DependentUpon></EmbeddedResource>
@@ -71,6 +76,24 @@
     <EmbeddedResource Include="UI\Forms\frmSetLibraryPath.resx" LogicalName="OculusTrayTool.frmSetLibraryPath.resources"><DependentUpon>frmSetLibraryPath.cs</DependentUpon></EmbeddedResource>
     <EmbeddedResource Include="UI\Forms\frmSSChanged.resx" LogicalName="OculusTrayTool.frmSSChanged.resources"><DependentUpon>frmSSChanged.cs</DependentUpon></EmbeddedResource>
     <EmbeddedResource Include="UI\Forms\frmVoiceSettings.resx" LogicalName="OculusTrayTool.frmVoiceSettings.resources"><DependentUpon>frmVoiceSettings.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\frmAddVoiceProfile.resx" LogicalName="OculusTrayTool.frmAddVoiceProfile.resources"><DependentUpon>frmAddVoiceProfile.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\frmDownloading.resx" LogicalName="OculusTrayTool.frmDownloading.resources"><DependentUpon>frmDownloading.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\frmEditVoiceCommand.resx" LogicalName="OculusTrayTool.frmEditVoiceCommand.resources"><DependentUpon>frmEditVoiceCommand.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\frmHomeless.resx" LogicalName="OculusTrayTool.frmHomeless.resources"><DependentUpon>frmHomeless.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\frmHomeTrayToast.resx" LogicalName="OculusTrayTool.frmHomeTrayToast.resources"><DependentUpon>frmHomeTrayToast.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\frmLaunchOptions.resx" LogicalName="OculusTrayTool.frmLaunchOptions.resources"><DependentUpon>frmLaunchOptions.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\frmProcessing.resx" LogicalName="OculusTrayTool.frmProcessing.resources"><DependentUpon>frmProcessing.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\frmRemoveProgress.resx" LogicalName="OculusTrayTool.frmRemoveProgress.resources"><DependentUpon>frmRemoveProgress.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\frmStartupType.resx" LogicalName="OculusTrayTool.frmStartupType.resources"><DependentUpon>frmStartupType.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\frmStillRunningToast.resx" LogicalName="OculusTrayTool.frmStillRunningToast.resources"><DependentUpon>frmStillRunningToast.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\frmUpdateToast.resx" LogicalName="OculusTrayTool.frmUpdateToast.resources"><DependentUpon>frmUpdateToast.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\frmLoading.resx" LogicalName="OculusTrayTool.frmLoading.resources"><DependentUpon>frmLoading.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\frmLinkPresets.resx" LogicalName="OculusTrayTool.frmLinkPresets.resources"><DependentUpon>frmLinkPresets.cs</DependentUpon></EmbeddedResource>
     <EmbeddedResource Include="My\Resources.resx" LogicalName="OculusTrayTool.Resources.resources"><DependentUpon>Resources.cs</DependentUpon></EmbeddedResource>
   </ItemGroup>
+
+  <Target Name="RequireFullMSBuild" BeforeTargets="CoreResGen" Condition="'$(MSBuildRuntimeType)' == 'Core'">
+    <Error Text="Build OculusTrayTool with Visual Studio or MSBuild.exe (Build Tools), not 'dotnet build': the form resources need the .NET Framework resource generator." />
+  </Target>
+
 </Project>
