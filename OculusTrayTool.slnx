@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OculusTrayTool/OculusTrayTool.csproj" />
+  </Folder>
+  <Folder Name="/src/SteamVRLauncher/">
+    <Project Path="src/SteamVRLauncher/SteamVR.csproj" />
+  </Folder>
+</Solution>
