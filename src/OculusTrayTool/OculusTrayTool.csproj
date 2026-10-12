@@ -59,6 +59,9 @@
     <PackageReference Include="Microsoft.PowerShell.5.1.ReferenceAssemblies" Version="1.0.0" ExcludeAssets="runtime" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\SteamVRLauncher\SteamVR.csproj" ReferenceOutputAssembly="false" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
     <EmbeddedResource Include="UI\Forms\frmAbout.resx" LogicalName="OculusTrayTool.frmAbout.resources"><DependentUpon>frmAbout.cs</DependentUpon></EmbeddedResource>
     <EmbeddedResource Include="UI\Forms\frmAddCustomVoice.resx" LogicalName="OculusTrayTool.frmAddCustomVoice.resources"><DependentUpon>frmAddCustomVoice.cs</DependentUpon></EmbeddedResource>
     <EmbeddedResource Include="UI\Forms\frmCreateEditProfile.resx" LogicalName="OculusTrayTool.frmCreateEditProfile.resources"><DependentUpon>frmCreateEditProfile.cs</DependentUpon></EmbeddedResource>
@@ -96,4 +99,12 @@
     <Error Text="Build OculusTrayTool with Visual Studio or MSBuild.exe (Build Tools), not 'dotnet build': the form resources need the .NET Framework resource generator." />
   </Target>
 
+  <Target Name="CopyBundle" AfterTargets="Build">
+    <ItemGroup>
+      <BundleFile Include="..\..\bundle\**\*" />
+      <SteamVRLauncherOutput Include="..\SteamVRLauncher\bin\$(Configuration)\net45\SteamVR.exe" />
+    </ItemGroup>
+    <Copy SourceFiles="@(BundleFile)" DestinationFiles="@(BundleFile->'$(OutDir)%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(SteamVRLauncherOutput)" DestinationFolder="$(OutDir)SteamVRAssets" SkipUnchangedFiles="true" />
+  </Target>
 </Project>
