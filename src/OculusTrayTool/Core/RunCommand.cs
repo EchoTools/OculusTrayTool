@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
+using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows.Forms;
 using Microsoft.VisualBasic.CompilerServices;
@@ -224,6 +225,7 @@ internal sealed class RunCommand
 		}
 	}
 
+	[MethodImpl(MethodImplOptions.Synchronized)]
 	public static void Run_debug_tool_fov(string info)
 	{
 		if (Operators.CompareString(FrmMain.fmain.runningApp, "", TextCompare: false) != 0)
@@ -236,41 +238,44 @@ internal sealed class RunCommand
 			Log.WriteToLog("Setting FOV to " + info.Replace(" ", ";"));
 			FrmMain.fmain.AddToListboxAndScroll("Setting FOV to " + info.Replace(" ", ";"));
 		}
-		Process process = new Process();
 		try
 		{
-			using (StreamWriter streamWriter = new StreamWriter(Application.StartupPath + "\\fov.txt"))
-			{
-				streamWriter.WriteLine("service set-client-fov-tan-angle-multiplier " + info);
-				streamWriter.WriteLine("exit");
-			}
-			ProcessStartInfo processStartInfo = new ProcessStartInfo("\"" + debug_tool_path + "\"", " -f \"" + Application.StartupPath + "\\fov.txt\"");
+			string text = Path.Combine(Path.GetTempPath(), "OTT_fov_" + Guid.NewGuid().ToString("N") + ".txt");
+			File.WriteAllText(text, "service set-client-fov-tan-angle-multiplier " + info + "\r\nexit\r\n");
+			ProcessStartInfo processStartInfo = new ProcessStartInfo("\"" + debug_tool_path + "\"", " -f \"" + text + "\"");
 			processStartInfo.UseShellExecute = false;
 			processStartInfo.CreateNoWindow = true;
-			process.StartInfo = processStartInfo;
 			if (Globals.dbg)
 			{
-				Log.WriteToLog("Command: " + process.StartInfo.FileName + process.StartInfo.Arguments);
+				Log.WriteToLog("Command: " + processStartInfo.FileName + processStartInfo.Arguments);
 			}
-			if (MySettingsProperty.Settings.DbgToolMethod == 1)
+			Process process = ((MySettingsProperty.Settings.DbgToolMethod != 1) ? Process.Start(processStartInfo) : global::UACHelper.UACHelper.StartWithShell(processStartInfo));
+			if (process != null)
 			{
-				global::UACHelper.UACHelper.StartWithShell(process.StartInfo);
+				if (!process.WaitForExit(3000))
+				{
+					try
+					{
+						process.Kill();
+					}
+					catch (Exception)
+					{
+					}
+				}
+				process.Dispose();
 			}
-			if (MySettingsProperty.Settings.DbgToolMethod == 2)
+			try
 			{
-				process.Start();
-				process.WaitForExit();
+				File.Delete(text);
+			}
+			catch (Exception)
+			{
 			}
 		}
-		catch (Exception ex)
+		catch (Exception ex3)
 		{
-			ProjectData.SetProjectError(ex);
-			Exception ex2 = ex;
-			Log.WriteToLog("Set FOV: Failed: " + ex2.Message);
-			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
-			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
-			FrmMain.fmain.AddToListboxAndScroll("* " + ex2.Message);
-			ProjectData.ClearProjectError();
+			Log.WriteToLog("Set FOV: Failed: " + ex3.Message);
+			FrmMain.fmain.AddToListboxAndScroll("* " + ex3.Message);
 		}
 	}
 

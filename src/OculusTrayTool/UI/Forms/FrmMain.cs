@@ -6220,7 +6220,7 @@ public class FrmMain : Form
 				{
 					Thread thread9 = new Thread([SpecialName] () =>
 					{
-						RunCommand.Run_debug_tool_fov("service set-client-fov-tan-angle-multiplier " + MySettingsProperty.Settings.FOVh + " " + MySettingsProperty.Settings.FOVv);
+						RunCommand.Run_debug_tool_fov("" + MySettingsProperty.Settings.FOVh + " " + MySettingsProperty.Settings.FOVv);
 					});
 					thread9.Start();
 					AddToListboxAndScroll("FOV set to " + MySettingsProperty.Settings.FOVh + "; " + MySettingsProperty.Settings.FOVv);
@@ -6667,7 +6667,7 @@ public class FrmMain : Form
 					thread6.Start();
 					Thread thread7 = new Thread([SpecialName] () =>
 					{
-						RunCommand.Run_debug_tool_fov("service set-client-fov-tan-angle-multiplier " + MySettingsProperty.Settings.FOVh + " " + MySettingsProperty.Settings.FOVv);
+						RunCommand.Run_debug_tool_fov("" + MySettingsProperty.Settings.FOVh + " " + MySettingsProperty.Settings.FOVv);
 					});
 					thread7.Start();
 					if (GetConfig.SetRiftDefault)
