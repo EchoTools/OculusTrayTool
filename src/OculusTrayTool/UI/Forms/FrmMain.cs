@@ -664,11 +664,6 @@ public class FrmMain : Form
 
 	[CompilerGenerated]
 	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
-	[AccessedThroughProperty("CheckLocalDebug")]
-	private CheckBox _CheckLocalDebug;
-
-	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("CheckStartWatcher")]
 	private CheckBox _CheckStartWatcher;
 
@@ -851,11 +846,6 @@ public class FrmMain : Form
 	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("OpenLogToolStripMenuItem")]
 	private ToolStripMenuItem _OpenLogToolStripMenuItem;
-
-	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
-	[AccessedThroughProperty("Label13")]
-	private Label _Label13;
 
 	[CompilerGenerated]
 	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -2747,32 +2737,6 @@ public class FrmMain : Form
 		}
 	}
 
-	internal virtual CheckBox CheckLocalDebug
-	{
-		[CompilerGenerated]
-		get
-		{
-			return _CheckLocalDebug;
-		}
-		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
-		set
-		{
-			EventHandler value2 = CheckLocalDebug_CheckedChanged;
-			CheckBox checkBox = _CheckLocalDebug;
-			if (checkBox != null)
-			{
-				checkBox.CheckedChanged -= value2;
-			}
-			_CheckLocalDebug = value;
-			checkBox = _CheckLocalDebug;
-			if (checkBox != null)
-			{
-				checkBox.CheckedChanged += value2;
-			}
-		}
-	}
-
 	internal virtual CheckBox CheckStartWatcher
 	{
 		[CompilerGenerated]
@@ -3589,21 +3553,6 @@ public class FrmMain : Form
 			{
 				toolStripMenuItem.Click += value2;
 			}
-		}
-	}
-
-	internal virtual Label Label13
-	{
-		[CompilerGenerated]
-		get
-		{
-			return _Label13;
-		}
-		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
-		set
-		{
-			_Label13 = value;
 		}
 	}
 
@@ -4844,20 +4793,10 @@ public class FrmMain : Form
 			{
 				ToolTip.SetToolTip(CheckSpoofCPU, SplitToolTip(toolTip));
 			}
-			toolTip = ToolTip.GetToolTip(Label13);
-			if (Operators.CompareString(toolTip, null, TextCompare: false) != 0 && toolTip.Length > 75)
-			{
-				ToolTip.SetToolTip(Label13, SplitToolTip(toolTip));
-			}
 			toolTip = ToolTip.GetToolTip(Label18);
 			if (Operators.CompareString(toolTip, null, TextCompare: false) != 0 && toolTip.Length > 75)
 			{
 				ToolTip.SetToolTip(Label18, SplitToolTip(toolTip));
-			}
-			toolTip = ToolTip.GetToolTip(CheckLocalDebug);
-			if (Operators.CompareString(toolTip, null, TextCompare: false) != 0 && toolTip.Length > 75)
-			{
-				ToolTip.SetToolTip(CheckLocalDebug, SplitToolTip(toolTip));
 			}
 			toolTip = ToolTip.GetToolTip(CheckStartWatcher);
 			if (Operators.CompareString(toolTip, null, TextCompare: false) != 0 && toolTip.Length > 75)
@@ -4939,31 +4878,22 @@ public class FrmMain : Form
 			{
 				Log.WriteToLog(Conversions.ToString(ignoredApps.Count) + " apps are being ignored");
 			}
-			if (MySettingsProperty.Settings.UseLocalDebugTool)
+			if (File.Exists(Application.StartupPath + "\\OculusDebugToolCLI.exe"))
 			{
-				if (File.Exists(Application.StartupPath + "\\OculusDebugToolCLI.exe"))
-				{
-					RunCommand.debug_tool_path = Application.StartupPath + "\\OculusDebugToolCLI.exe";
-					Log.WriteToLog("'UseLocalDebugTool' is 'True', using " + RunCommand.debug_tool_path);
-					CheckLocalDebug.Checked = true;
-				}
-				else
-				{
-					Log.WriteToLog("'UseLocalDebugTool' is 'True' but " + Application.StartupPath + "\\OculusDebugToolCLI.exe was not found!");
-					AddToListboxAndScroll("'UseLocalDebugTool' is 'True' but " + Application.StartupPath + "\\OculusDebugToolCLI.exe was not found!");
-					ListBox1.Refresh();
-					hasError = true;
-				}
+				RunCommand.debug_tool_path = Application.StartupPath + "\\OculusDebugToolCLI.exe";
+				Log.WriteToLog("Using " + RunCommand.debug_tool_path);
 			}
 			else if (File.Exists(OculusPath + "Support\\oculus-diagnostics\\OculusDebugToolCLI.exe"))
 			{
 				RunCommand.debug_tool_path = OculusPath + "Support\\oculus-diagnostics\\OculusDebugToolCLI.exe";
-				Log.WriteToLog("Using " + RunCommand.debug_tool_path);
+				Log.WriteToLog("Bundled OculusDebugToolCLI.exe not found, using " + RunCommand.debug_tool_path);
 			}
 			else
 			{
 				RunCommand.debug_tool_path = Application.StartupPath + "\\OculusDebugToolCLI.exe";
-				Log.WriteToLog("Using " + RunCommand.debug_tool_path);
+				Log.WriteToLog("Warning: OculusDebugToolCLI.exe not found");
+				AddToListboxAndScroll("OculusDebugToolCLI.exe not found, some options will not work");
+				hasWarning = true;
 			}
 			RunCommand.CloseDebugTool();
 			if (Globals.dbg)
@@ -8787,23 +8717,6 @@ public class FrmMain : Form
 		}
 	}
 
-	private void CheckLocalDebug_CheckedChanged(object sender, EventArgs e)
-	{
-		if (!GetConfig.IsReading)
-		{
-			if (CheckLocalDebug.Checked)
-			{
-				MySettingsProperty.Settings.UseLocalDebugTool = true;
-				MySettingsProperty.Settings.Save();
-			}
-			else
-			{
-				MySettingsProperty.Settings.UseLocalDebugTool = false;
-				MySettingsProperty.Settings.Save();
-			}
-		}
-	}
-
 	private void CheckStartWatcher_CheckedChanged(object sender, EventArgs e)
 	{
 		if (GetConfig.IsReading)
@@ -10680,9 +10593,7 @@ public class FrmMain : Form
 		this._ButtonStartOVR = new System.Windows.Forms.Button();
 		this._ButtonStopOVR = new System.Windows.Forms.Button();
 		this._Label29 = new System.Windows.Forms.Label();
-		this._CheckLocalDebug = new System.Windows.Forms.CheckBox();
 		this._CheckStartWatcher = new System.Windows.Forms.CheckBox();
-		this._Label13 = new System.Windows.Forms.Label();
 		this._Label18 = new System.Windows.Forms.Label();
 		this._Button4 = new System.Windows.Forms.Button();
 		this._BtnRemoveAllProfiles = new System.Windows.Forms.Button();
@@ -11105,16 +11016,6 @@ public class FrmMain : Form
 		this._Label29.Text = "Game Library";
 		this._Label29.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 		this._ToolTip.SetToolTip(this._Label29, "Enable voice commands");
-		this._CheckLocalDebug.AutoSize = true;
-		this._CheckLocalDebug.Dock = System.Windows.Forms.DockStyle.Fill;
-		this._CheckLocalDebug.Location = new System.Drawing.Point(166, 4);
-		this._CheckLocalDebug.Name = "CheckLocalDebug";
-		this._CheckLocalDebug.RightToLeft = System.Windows.Forms.RightToLeft.No;
-		this._CheckLocalDebug.Size = new System.Drawing.Size(156, 41);
-		this._CheckLocalDebug.TabIndex = 0;
-		this._CheckLocalDebug.Text = "Use OTT Local";
-		this._ToolTip.SetToolTip(this._CheckLocalDebug, "Use the Oculus Debug Tool shipped with OTT. Don't check this box unless you know what you are doing as it could potantially break functionality.");
-		this._CheckLocalDebug.UseVisualStyleBackColor = true;
 		this._CheckStartWatcher.AutoSize = true;
 		this._CheckStartWatcher.Dock = System.Windows.Forms.DockStyle.Fill;
 		this._CheckStartWatcher.Location = new System.Drawing.Point(166, 52);
@@ -11124,15 +11025,6 @@ public class FrmMain : Form
 		this._CheckStartWatcher.Text = "Start on OTT Start";
 		this._ToolTip.SetToolTip(this._CheckStartWatcher, resources.GetString("CheckStartWatcher.ToolTip"));
 		this._CheckStartWatcher.UseVisualStyleBackColor = true;
-		this._Label13.AutoSize = true;
-		this._Label13.Dock = System.Windows.Forms.DockStyle.Fill;
-		this._Label13.Location = new System.Drawing.Point(4, 1);
-		this._Label13.Name = "Label13";
-		this._Label13.Size = new System.Drawing.Size(155, 47);
-		this._Label13.TabIndex = 31;
-		this._Label13.Text = "Oculus Debug Tool";
-		this._Label13.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-		this._ToolTip.SetToolTip(this._Label13, "Use the Oculus Debug Tool shipped with OTT. Don't check this box unless you know what you are doing as it could potantially break functionality.");
 		this._Label18.AutoSize = true;
 		this._Label18.Dock = System.Windows.Forms.DockStyle.Fill;
 		this._Label18.Location = new System.Drawing.Point(4, 49);
@@ -12009,9 +11901,7 @@ public class FrmMain : Form
 		this._DbLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50f));
 		this._DbLayoutPanel1.Controls.Add(this._BtnLibrary, 1, 7);
 		this._DbLayoutPanel1.Controls.Add(this._Label29, 0, 7);
-		this._DbLayoutPanel1.Controls.Add(this._CheckLocalDebug, 1, 0);
 		this._DbLayoutPanel1.Controls.Add(this._CheckStartWatcher, 1, 1);
-		this._DbLayoutPanel1.Controls.Add(this._Label13, 0, 0);
 		this._DbLayoutPanel1.Controls.Add(this._Label18, 0, 1);
 		this._DbLayoutPanel1.Controls.Add(this._Button4, 1, 2);
 		this._DbLayoutPanel1.Controls.Add(this._BtnRemoveAllProfiles, 1, 3);

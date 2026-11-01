@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.CodeDom.Compiler;
 using System.ComponentModel;
 using System.Configuration;
@@ -1154,21 +1154,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 		set
 		{
 			this["SetRiftMicDefault"] = value;
-		}
-	}
-
-	[UserScopedSetting]
-	[DebuggerNonUserCode]
-	[DefaultSettingValue("False")]
-	public bool UseLocalDebugTool
-	{
-		get
-		{
-			return Conversions.ToBoolean(this["UseLocalDebugTool"]);
-		}
-		set
-		{
-			this["UseLocalDebugTool"] = value;
 		}
 	}
 

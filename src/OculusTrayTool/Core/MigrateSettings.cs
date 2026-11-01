@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SQLite;
@@ -329,22 +329,6 @@ internal sealed class MigrateSettings
 				else
 				{
 					MySettingsProperty.Settings.SetRiftMicDefault = -1;
-				}
-			}
-			if (!Information.IsNothing(xmlNode["UseLocalDebugTool"]))
-			{
-				XmlNode xmlNode2 = xmlDocument.SelectSingleNode("/Config/UseLocalDebugTool");
-				if (Operators.CompareString(xmlNode2.InnerText, "", TextCompare: false) == 0)
-				{
-					MySettingsProperty.Settings.UseLocalDebugTool = false;
-				}
-				else if (Operators.CompareString(xmlNode2.InnerText, "False", TextCompare: false) == 0)
-				{
-					MySettingsProperty.Settings.UseLocalDebugTool = false;
-				}
-				else
-				{
-					MySettingsProperty.Settings.UseLocalDebugTool = true;
 				}
 			}
 			if (!Information.IsNothing(xmlNode["UseHotKeys"]))
