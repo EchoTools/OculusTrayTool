@@ -34,11 +34,6 @@ public class frmAbout : Form
 
 	[CompilerGenerated]
 	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
-	[AccessedThroughProperty("Label5")]
-	private Label _Label5;
-
-	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label4")]
 	private Label _Label4;
 
@@ -122,21 +117,6 @@ public class frmAbout : Form
 		set
 		{
 			_Label1 = value;
-		}
-	}
-
-	internal virtual Label Label5
-	{
-		[CompilerGenerated]
-		get
-		{
-			return _Label5;
-		}
-		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
-		set
-		{
-			_Label5 = value;
 		}
 	}
 
@@ -273,7 +253,6 @@ public class frmAbout : Form
 		this._LinkLabel2 = new System.Windows.Forms.LinkLabel();
 		this._Label7 = new System.Windows.Forms.Label();
 		this._Label6 = new System.Windows.Forms.Label();
-		this._Label5 = new System.Windows.Forms.Label();
 		this._Label4 = new System.Windows.Forms.Label();
 		this._Label3 = new System.Windows.Forms.Label();
 		this._Label2 = new System.Windows.Forms.Label();
@@ -292,7 +271,6 @@ public class frmAbout : Form
 		this._GroupBox1.Controls.Add(this._LinkLabel2);
 		this._GroupBox1.Controls.Add(this._Label7);
 		this._GroupBox1.Controls.Add(this._Label6);
-		this._GroupBox1.Controls.Add(this._Label5);
 		this._GroupBox1.Controls.Add(this._Label4);
 		this._GroupBox1.Controls.Add(this._Label3);
 		this._GroupBox1.Controls.Add(this._Label2);
@@ -321,12 +299,6 @@ public class frmAbout : Form
 		this._Label6.Size = new System.Drawing.Size(143, 15);
 		this._Label6.TabIndex = 5;
 		this._Label6.Text = " ApollyonVR@gmail.com";
-		this._Label5.ForeColor = System.Drawing.Color.Crimson;
-		this._Label5.Location = new System.Drawing.Point(103, 42);
-		this._Label5.Name = "Label5";
-		this._Label5.Size = new System.Drawing.Size(100, 15);
-		this._Label5.TabIndex = 4;
-		this._Label5.Text = " ApollyonVR";
 		this._Label4.ForeColor = System.Drawing.Color.Crimson;
 		this._Label4.Location = new System.Drawing.Point(105, 20);
 		this._Label4.Name = "Label4";
@@ -338,11 +310,12 @@ public class frmAbout : Form
 		this._Label3.Size = new System.Drawing.Size(39, 13);
 		this._Label3.TabIndex = 2;
 		this._Label3.Text = "Email: ";
+		this._Label2.ForeColor = System.Drawing.Color.Crimson;
 		this._Label2.Location = new System.Drawing.Point(7, 42);
 		this._Label2.Name = "Label2";
-		this._Label2.Size = new System.Drawing.Size(69, 13);
+		this._Label2.Size = new System.Drawing.Size(292, 15);
 		this._Label2.TabIndex = 1;
-		this._Label2.Text = "Created by: ";
+		this._Label2.Text = "Made by ApollyonVR, now maintained by Germ";
 		this._Label1.Location = new System.Drawing.Point(7, 20);
 		this._Label1.Name = "Label1";
 		this._Label1.Size = new System.Drawing.Size(100, 13);
