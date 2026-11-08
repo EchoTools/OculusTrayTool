@@ -1,4 +1,4 @@
-using System.CodeDom.Compiler;
+﻿using System.CodeDom.Compiler;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
@@ -134,15 +134,6 @@ internal sealed class Resources
 		get
 		{
 			object objectValue = RuntimeHelpers.GetObjectValue(ResourceManager.GetObject("Icon_View", resourceCulture));
-			return (Bitmap)objectValue;
-		}
-	}
-
-	internal static Bitmap paypal
-	{
-		get
-		{
-			object objectValue = RuntimeHelpers.GetObjectValue(ResourceManager.GetObject("paypal", resourceCulture));
 			return (Bitmap)objectValue;
 		}
 	}

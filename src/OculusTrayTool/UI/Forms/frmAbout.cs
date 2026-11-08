@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
@@ -21,11 +21,6 @@ public class frmAbout : Form
 	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("LinkLabel1")]
 	private LinkLabel _LinkLabel1;
-
-	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
-	[AccessedThroughProperty("PictureBox1")]
-	private PictureBox _PictureBox1;
 
 	[CompilerGenerated]
 	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -96,32 +91,6 @@ public class frmAbout : Form
 			if (linkLabel != null)
 			{
 				linkLabel.LinkClicked += value2;
-			}
-		}
-	}
-
-	internal virtual PictureBox PictureBox1
-	{
-		[CompilerGenerated]
-		get
-		{
-			return _PictureBox1;
-		}
-		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
-		set
-		{
-			EventHandler value2 = PictureBox1_Click;
-			PictureBox pictureBox = _PictureBox1;
-			if (pictureBox != null)
-			{
-				pictureBox.Click -= value2;
-			}
-			_PictureBox1 = value;
-			pictureBox = _PictureBox1;
-			if (pictureBox != null)
-			{
-				pictureBox.Click += value2;
 			}
 		}
 	}
@@ -300,7 +269,6 @@ public class frmAbout : Form
 	{
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(OculusTrayTool.frmAbout));
 		this._LinkLabel1 = new System.Windows.Forms.LinkLabel();
-		this._PictureBox1 = new System.Windows.Forms.PictureBox();
 		this._GroupBox1 = new System.Windows.Forms.GroupBox();
 		this._LinkLabel2 = new System.Windows.Forms.LinkLabel();
 		this._Label7 = new System.Windows.Forms.Label();
@@ -310,7 +278,6 @@ public class frmAbout : Form
 		this._Label3 = new System.Windows.Forms.Label();
 		this._Label2 = new System.Windows.Forms.Label();
 		this._Label1 = new System.Windows.Forms.Label();
-		((System.ComponentModel.ISupportInitialize)this._PictureBox1).BeginInit();
 		this._GroupBox1.SuspendLayout();
 		base.SuspendLayout();
 		this._LinkLabel1.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
@@ -322,14 +289,6 @@ public class frmAbout : Form
 		this._LinkLabel1.TabIndex = 0;
 		this._LinkLabel1.TabStop = true;
 		this._LinkLabel1.Text = "Open User Guide";
-		this._PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand;
-		this._PictureBox1.Image = OculusTrayTool.My.Resources.Resources.paypal;
-		this._PictureBox1.Location = new System.Drawing.Point(13, 123);
-		this._PictureBox1.Name = "PictureBox1";
-		this._PictureBox1.Size = new System.Drawing.Size(88, 27);
-		this._PictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-		this._PictureBox1.TabIndex = 2;
-		this._PictureBox1.TabStop = false;
 		this._GroupBox1.Controls.Add(this._LinkLabel2);
 		this._GroupBox1.Controls.Add(this._Label7);
 		this._GroupBox1.Controls.Add(this._Label6);
@@ -395,7 +354,6 @@ public class frmAbout : Form
 		base.ClientSize = new System.Drawing.Size(330, 158);
 		base.Controls.Add(this._GroupBox1);
 		base.Controls.Add(this._LinkLabel1);
-		base.Controls.Add(this._PictureBox1);
 		base.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
 		base.Icon = (System.Drawing.Icon)resources.GetObject("$this.Icon");
 		base.MaximizeBox = false;
@@ -404,7 +362,6 @@ public class frmAbout : Form
 		base.ShowInTaskbar = false;
 		base.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
 		this.Text = "About";
-		((System.ComponentModel.ISupportInitialize)this._PictureBox1).EndInit();
 		this._GroupBox1.ResumeLayout(false);
 		this._GroupBox1.PerformLayout();
 		base.ResumeLayout(false);
@@ -421,7 +378,7 @@ public class frmAbout : Form
 
 	private void readme_Load(object sender, EventArgs e)
 	{
-		PictureBox1.Focus();
+		LinkLabel1.Focus();
 	}
 
 	private void LinkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
@@ -430,12 +387,6 @@ public class frmAbout : Form
 		{
 			Process.Start(Application.StartupPath + "\\User Guide.pdf");
 		}
-	}
-
-	private void PictureBox1_Click(object sender, EventArgs e)
-	{
-		MyProject.Forms.frmDonate.ShowDialog();
-		Close();
 	}
 
 	private void LinkLabel2_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)

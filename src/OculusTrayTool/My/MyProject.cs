@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.CodeDom.Compiler;
 using System.Collections;
 using System.ComponentModel;
@@ -37,9 +37,6 @@ internal sealed class MyProject
 
 		[EditorBrowsable(EditorBrowsableState.Never)]
 		public frmCreateEditProfile m_frmCreateEditProfile;
-
-		[EditorBrowsable(EditorBrowsableState.Never)]
-		public frmDonate m_frmDonate;
 
 		[EditorBrowsable(EditorBrowsableState.Never)]
 		public frmDownloading m_frmDownloading;
@@ -200,28 +197,6 @@ internal sealed class MyProject
 						throw new ArgumentException("Property can only be set to Nothing");
 					}
 					Dispose__Instance__(ref m_frmCreateEditProfile);
-				}
-			}
-		}
-
-		public frmDonate frmDonate
-		{
-			[DebuggerHidden]
-			get
-			{
-				m_frmDonate = Create__Instance__(m_frmDonate);
-				return m_frmDonate;
-			}
-			[DebuggerHidden]
-			set
-			{
-				if (value != m_frmDonate)
-				{
-					if (value != null)
-					{
-						throw new ArgumentException("Property can only be set to Nothing");
-					}
-					Dispose__Instance__(ref m_frmDonate);
 				}
 			}
 		}

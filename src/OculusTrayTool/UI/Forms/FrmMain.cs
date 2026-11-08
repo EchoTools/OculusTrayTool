@@ -564,11 +564,6 @@ public class FrmMain : Form
 
 	[CompilerGenerated]
 	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
-	[AccessedThroughProperty("PictureBox1")]
-	private PictureBox _PictureBox1;
-
-	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("GroupBox9")]
 	private GroupBox _GroupBox9;
 
@@ -2367,32 +2362,6 @@ public class FrmMain : Form
 			if (checkBox != null)
 			{
 				checkBox.CheckedChanged += value2;
-			}
-		}
-	}
-
-	internal virtual PictureBox PictureBox1
-	{
-		[CompilerGenerated]
-		get
-		{
-			return _PictureBox1;
-		}
-		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
-		set
-		{
-			EventHandler value2 = PictureBox1_Click;
-			PictureBox pictureBox = _PictureBox1;
-			if (pictureBox != null)
-			{
-				pictureBox.Click -= value2;
-			}
-			_PictureBox1 = value;
-			pictureBox = _PictureBox1;
-			if (pictureBox != null)
-			{
-				pictureBox.Click += value2;
 			}
 		}
 	}
@@ -8266,11 +8235,6 @@ public class FrmMain : Form
 		MyProject.Forms.frmProfiles.ListView1.AutoResizeColumns(ColumnHeaderAutoResizeStyle.HeaderSize);
 	}
 
-	private void PictureBox1_Click(object sender, EventArgs e)
-	{
-		MyProject.Forms.frmDonate.ShowDialog();
-	}
-
 	private void ComboSSstart_SelectedIndexChanged(object sender, EventArgs e)
 	{
 		if (!GetConfig.IsReading)
@@ -10575,7 +10539,6 @@ public class FrmMain : Form
 		this._ClearLogToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 		this._OpenLogToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 		this._ToolTip = new System.Windows.Forms.ToolTip(this.components);
-		this._PictureBox1 = new System.Windows.Forms.PictureBox();
 		this._PictureBox2 = new System.Windows.Forms.PictureBox();
 		this._ComboSSstart = new System.Windows.Forms.ComboBox();
 		this._ComboBox1 = new System.Windows.Forms.ComboBox();
@@ -10725,7 +10688,6 @@ public class FrmMain : Form
 		this._Button8 = new System.Windows.Forms.Button();
 		this._ContextMenuStrip1.SuspendLayout();
 		this._ContextMenuStrip2.SuspendLayout();
-		((System.ComponentModel.ISupportInitialize)this._PictureBox1).BeginInit();
 		((System.ComponentModel.ISupportInitialize)this._PictureBox2).BeginInit();
 		((System.ComponentModel.ISupportInitialize)this._PictureBox8).BeginInit();
 		((System.ComponentModel.ISupportInitialize)this._PictureBox7).BeginInit();
@@ -10828,18 +10790,6 @@ public class FrmMain : Form
 		this._ToolTip.AutoPopDelay = 10000;
 		this._ToolTip.InitialDelay = 100;
 		this._ToolTip.ReshowDelay = 100;
-		this._PictureBox1.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
-		this._PictureBox1.BackColor = System.Drawing.Color.Transparent;
-		this._PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
-		this._PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand;
-		this._PictureBox1.Image = (System.Drawing.Image)resources.GetObject("PictureBox1.Image");
-		this._PictureBox1.Location = new System.Drawing.Point(30, 401);
-		this._PictureBox1.Name = "PictureBox1";
-		this._PictureBox1.Size = new System.Drawing.Size(99, 31);
-		this._PictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-		this._PictureBox1.TabIndex = 9;
-		this._PictureBox1.TabStop = false;
-		this._ToolTip.SetToolTip(this._PictureBox1, "Donate to the project");
 		this._PictureBox2.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
 		this._PictureBox2.BackColor = System.Drawing.Color.Transparent;
 		this._PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
@@ -12290,7 +12240,6 @@ public class FrmMain : Form
 		this.BackColor = System.Drawing.Color.White;
 		base.ClientSize = new System.Drawing.Size(508, 433);
 		base.Controls.Add(this._PictureBox2);
-		base.Controls.Add(this._PictureBox1);
 		base.Controls.Add(this._Label8);
 		base.Controls.Add(this._DotNetBarTabcontrol1);
 		this.DoubleBuffered = true;
@@ -12304,7 +12253,6 @@ public class FrmMain : Form
 		this.Text = "Oculus Tray Tool";
 		this._ContextMenuStrip1.ResumeLayout(false);
 		this._ContextMenuStrip2.ResumeLayout(false);
-		((System.ComponentModel.ISupportInitialize)this._PictureBox1).EndInit();
 		((System.ComponentModel.ISupportInitialize)this._PictureBox2).EndInit();
 		((System.ComponentModel.ISupportInitialize)this._PictureBox8).EndInit();
 		((System.ComponentModel.ISupportInitialize)this._PictureBox7).EndInit();

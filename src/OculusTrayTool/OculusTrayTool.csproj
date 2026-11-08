@@ -65,7 +65,6 @@
     <EmbeddedResource Include="UI\Forms\frmAbout.resx" LogicalName="OculusTrayTool.frmAbout.resources"><DependentUpon>frmAbout.cs</DependentUpon></EmbeddedResource>
     <EmbeddedResource Include="UI\Forms\frmAddCustomVoice.resx" LogicalName="OculusTrayTool.frmAddCustomVoice.resources"><DependentUpon>frmAddCustomVoice.cs</DependentUpon></EmbeddedResource>
     <EmbeddedResource Include="UI\Forms\frmCreateEditProfile.resx" LogicalName="OculusTrayTool.frmCreateEditProfile.resources"><DependentUpon>frmCreateEditProfile.cs</DependentUpon></EmbeddedResource>
-    <EmbeddedResource Include="UI\Forms\frmDonate.resx" LogicalName="OculusTrayTool.frmDonate.resources"><DependentUpon>frmDonate.cs</DependentUpon></EmbeddedResource>
     <EmbeddedResource Include="UI\Forms\frmEditAllSelected.resx" LogicalName="OculusTrayTool.frmEditAllSelected.resources"><DependentUpon>frmEditAllSelected.cs</DependentUpon></EmbeddedResource>
     <EmbeddedResource Include="UI\Forms\frmHotKeys.resx" LogicalName="OculusTrayTool.frmHotKeys.resources"><DependentUpon>frmHotKeys.cs</DependentUpon></EmbeddedResource>
     <EmbeddedResource Include="UI\Forms\FrmIgnoredApps.resx" LogicalName="OculusTrayTool.FrmIgnoredApps.resources"><DependentUpon>FrmIgnoredApps.cs</DependentUpon></EmbeddedResource>
