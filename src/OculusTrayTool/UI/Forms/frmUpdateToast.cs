@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
@@ -186,11 +186,11 @@ public class frmUpdateToast : Form
 	private void InitializeComponent()
 	{
 		this.components = new System.ComponentModel.Container();
-		this._Label1 = new System.Windows.Forms.Label();
-		this._Label2 = new System.Windows.Forms.Label();
-		this._Timer1 = new System.Windows.Forms.Timer(this.components);
-		this._Timer2 = new System.Windows.Forms.Timer(this.components);
-		this._PictureBox2 = new System.Windows.Forms.PictureBox();
+		this.Label1 = new System.Windows.Forms.Label();
+		this.Label2 = new System.Windows.Forms.Label();
+		this.Timer1 = new System.Windows.Forms.Timer(this.components);
+		this.Timer2 = new System.Windows.Forms.Timer(this.components);
+		this.PictureBox2 = new System.Windows.Forms.PictureBox();
 		((System.ComponentModel.ISupportInitialize)this._PictureBox2).BeginInit();
 		base.SuspendLayout();
 		this._Label1.AutoSize = true;

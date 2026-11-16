@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
@@ -122,9 +122,9 @@ public class frmMicNotDefaultWarning : Form
 	private void InitializeComponent()
 	{
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(OculusTrayTool.frmMicNotDefaultWarning));
-		this._Label1 = new System.Windows.Forms.Label();
-		this._Button1 = new System.Windows.Forms.Button();
-		this._CheckBox1 = new System.Windows.Forms.CheckBox();
+		this.Label1 = new System.Windows.Forms.Label();
+		this.Button1 = new System.Windows.Forms.Button();
+		this.CheckBox1 = new System.Windows.Forms.CheckBox();
 		base.SuspendLayout();
 		this._Label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
 		this._Label1.Location = new System.Drawing.Point(12, 9);

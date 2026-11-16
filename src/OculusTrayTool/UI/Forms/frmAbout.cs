@@ -248,15 +248,15 @@ public class frmAbout : Form
 	private void InitializeComponent()
 	{
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(OculusTrayTool.frmAbout));
-		this._LinkLabel1 = new System.Windows.Forms.LinkLabel();
-		this._GroupBox1 = new System.Windows.Forms.GroupBox();
-		this._LinkLabel2 = new System.Windows.Forms.LinkLabel();
-		this._Label7 = new System.Windows.Forms.Label();
-		this._Label6 = new System.Windows.Forms.Label();
-		this._Label4 = new System.Windows.Forms.Label();
-		this._Label3 = new System.Windows.Forms.Label();
-		this._Label2 = new System.Windows.Forms.Label();
-		this._Label1 = new System.Windows.Forms.Label();
+		this.LinkLabel1 = new System.Windows.Forms.LinkLabel();
+		this.GroupBox1 = new System.Windows.Forms.GroupBox();
+		this.LinkLabel2 = new System.Windows.Forms.LinkLabel();
+		this.Label7 = new System.Windows.Forms.Label();
+		this.Label6 = new System.Windows.Forms.Label();
+		this.Label4 = new System.Windows.Forms.Label();
+		this.Label3 = new System.Windows.Forms.Label();
+		this.Label2 = new System.Windows.Forms.Label();
+		this.Label1 = new System.Windows.Forms.Label();
 		this._GroupBox1.SuspendLayout();
 		base.SuspendLayout();
 		this._LinkLabel1.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;

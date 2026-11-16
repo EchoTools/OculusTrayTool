@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
@@ -90,8 +90,8 @@ public class frmRemoveProgress : Form
 	[System.Diagnostics.DebuggerStepThrough]
 	private void InitializeComponent()
 	{
-		this._ListBox1 = new System.Windows.Forms.ListBox();
-		this._Button1 = new System.Windows.Forms.Button();
+		this.ListBox1 = new System.Windows.Forms.ListBox();
+		this.Button1 = new System.Windows.Forms.Button();
 		base.SuspendLayout();
 		this._ListBox1.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
 		this._ListBox1.FormattingEnabled = true;

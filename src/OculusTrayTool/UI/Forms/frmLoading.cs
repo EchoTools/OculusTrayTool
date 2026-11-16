@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
@@ -133,9 +133,9 @@ public class frmLoading : Form
 	[System.Diagnostics.DebuggerStepThrough]
 	private void InitializeComponent()
 	{
-		this._Label1 = new System.Windows.Forms.Label();
-		this._Label2 = new System.Windows.Forms.Label();
-		this._PictureBox2 = new System.Windows.Forms.PictureBox();
+		this.Label1 = new System.Windows.Forms.Label();
+		this.Label2 = new System.Windows.Forms.Label();
+		this.PictureBox2 = new System.Windows.Forms.PictureBox();
 		((System.ComponentModel.ISupportInitialize)this._PictureBox2).BeginInit();
 		base.SuspendLayout();
 		this._Label1.AutoSize = true;

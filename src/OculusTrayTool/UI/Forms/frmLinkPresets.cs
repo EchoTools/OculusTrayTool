@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
@@ -161,11 +161,11 @@ public class frmLinkPresets : Form
 	[System.Diagnostics.DebuggerStepThrough]
 	private void InitializeComponent()
 	{
-		this._Label1 = new System.Windows.Forms.Label();
-		this._TextBox1 = new System.Windows.Forms.TextBox();
-		this._Button1 = new System.Windows.Forms.Button();
-		this._Button2 = new System.Windows.Forms.Button();
-		this._GroupBox1 = new System.Windows.Forms.GroupBox();
+		this.Label1 = new System.Windows.Forms.Label();
+		this.TextBox1 = new System.Windows.Forms.TextBox();
+		this.Button1 = new System.Windows.Forms.Button();
+		this.Button2 = new System.Windows.Forms.Button();
+		this.GroupBox1 = new System.Windows.Forms.GroupBox();
 		base.SuspendLayout();
 		this._Label1.AutoSize = true;
 		this._Label1.ForeColor = System.Drawing.Color.DodgerBlue;

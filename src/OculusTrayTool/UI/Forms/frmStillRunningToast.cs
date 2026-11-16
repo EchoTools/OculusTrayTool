@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
@@ -217,12 +217,12 @@ public class frmStillRunningToast : Form
 	private void InitializeComponent()
 	{
 		this.components = new System.ComponentModel.Container();
-		this._Label2 = new System.Windows.Forms.Label();
-		this._Label1 = new System.Windows.Forms.Label();
-		this._PictureBox1 = new System.Windows.Forms.PictureBox();
-		this._Timer1 = new System.Windows.Forms.Timer(this.components);
-		this._Timer2 = new System.Windows.Forms.Timer(this.components);
-		this._ToolTip1 = new System.Windows.Forms.ToolTip(this.components);
+		this.Label2 = new System.Windows.Forms.Label();
+		this.Label1 = new System.Windows.Forms.Label();
+		this.PictureBox1 = new System.Windows.Forms.PictureBox();
+		this.Timer1 = new System.Windows.Forms.Timer(this.components);
+		this.Timer2 = new System.Windows.Forms.Timer(this.components);
+		this.ToolTip1 = new System.Windows.Forms.ToolTip(this.components);
 		((System.ComponentModel.ISupportInitialize)this._PictureBox1).BeginInit();
 		base.SuspendLayout();
 		this._Label2.AutoSize = true;

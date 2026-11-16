@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
@@ -132,10 +132,10 @@ public class frmSetLibraryPath : Form
 	private void InitializeComponent()
 	{
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(OculusTrayTool.frmSetLibraryPath));
-		this._GroupBox1 = new System.Windows.Forms.GroupBox();
-		this._Label1 = new System.Windows.Forms.Label();
-		this._Button1 = new System.Windows.Forms.Button();
-		this._FolderBrowserDialog1 = new System.Windows.Forms.FolderBrowserDialog();
+		this.GroupBox1 = new System.Windows.Forms.GroupBox();
+		this.Label1 = new System.Windows.Forms.Label();
+		this.Button1 = new System.Windows.Forms.Button();
+		this.FolderBrowserDialog1 = new System.Windows.Forms.FolderBrowserDialog();
 		this._GroupBox1.SuspendLayout();
 		base.SuspendLayout();
 		this._GroupBox1.Controls.Add(this._Label1);

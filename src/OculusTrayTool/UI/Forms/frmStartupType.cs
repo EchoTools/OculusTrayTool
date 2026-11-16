@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
@@ -149,11 +149,11 @@ public class frmStartupType : Form
 	[System.Diagnostics.DebuggerStepThrough]
 	private void InitializeComponent()
 	{
-		this._Label1 = new System.Windows.Forms.Label();
-		this._RadioButton1 = new System.Windows.Forms.RadioButton();
-		this._RadioButton2 = new System.Windows.Forms.RadioButton();
-		this._GroupBox1 = new System.Windows.Forms.GroupBox();
-		this._Button1 = new System.Windows.Forms.Button();
+		this.Label1 = new System.Windows.Forms.Label();
+		this.RadioButton1 = new System.Windows.Forms.RadioButton();
+		this.RadioButton2 = new System.Windows.Forms.RadioButton();
+		this.GroupBox1 = new System.Windows.Forms.GroupBox();
+		this.Button1 = new System.Windows.Forms.Button();
 		this._GroupBox1.SuspendLayout();
 		base.SuspendLayout();
 		this._Label1.AutoSize = true;

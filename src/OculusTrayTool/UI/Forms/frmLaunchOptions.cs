@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
@@ -163,11 +163,11 @@ public class frmLaunchOptions : Form
 	[System.Diagnostics.DebuggerStepThrough]
 	private void InitializeComponent()
 	{
-		this._GroupBox1 = new System.Windows.Forms.GroupBox();
-		this._TextBox1 = new System.Windows.Forms.TextBox();
-		this._Label1 = new System.Windows.Forms.Label();
-		this._Button1 = new System.Windows.Forms.Button();
-		this._Button2 = new System.Windows.Forms.Button();
+		this.GroupBox1 = new System.Windows.Forms.GroupBox();
+		this.TextBox1 = new System.Windows.Forms.TextBox();
+		this.Label1 = new System.Windows.Forms.Label();
+		this.Button1 = new System.Windows.Forms.Button();
+		this.Button2 = new System.Windows.Forms.Button();
 		this._GroupBox1.SuspendLayout();
 		base.SuspendLayout();
 		this._GroupBox1.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;

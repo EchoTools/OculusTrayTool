@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
@@ -61,7 +61,7 @@ public class frmDownloading : Form
 	[System.Diagnostics.DebuggerStepThrough]
 	private void InitializeComponent()
 	{
-		this._Label1 = new System.Windows.Forms.Label();
+		this.Label1 = new System.Windows.Forms.Label();
 		base.SuspendLayout();
 		this._Label1.Anchor = System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
 		this._Label1.Location = new System.Drawing.Point(4, 15);

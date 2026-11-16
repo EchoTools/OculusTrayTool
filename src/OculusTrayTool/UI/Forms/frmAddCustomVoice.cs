@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
@@ -338,19 +338,19 @@ public class frmAddCustomVoice : Form
 	private void InitializeComponent()
 	{
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(OculusTrayTool.frmAddCustomVoice));
-		this._Label2 = new System.Windows.Forms.Label();
-		this._TextBoxSpokenCommand = new System.Windows.Forms.TextBox();
-		this._Label4 = new System.Windows.Forms.Label();
-		this._TextBoxButtonCombo = new System.Windows.Forms.TextBox();
-		this._Button2 = new System.Windows.Forms.Button();
-		this._OpenFileDialog1 = new System.Windows.Forms.OpenFileDialog();
-		this._GroupBox1 = new System.Windows.Forms.GroupBox();
-		this._Label3 = new System.Windows.Forms.Label();
-		this._TextBoxSeconds = new System.Windows.Forms.TextBox();
-		this._Label1 = new System.Windows.Forms.Label();
-		this._RadioButton2 = new System.Windows.Forms.RadioButton();
-		this._RadioButton1 = new System.Windows.Forms.RadioButton();
-		this._Button1 = new System.Windows.Forms.Button();
+		this.Label2 = new System.Windows.Forms.Label();
+		this.TextBoxSpokenCommand = new System.Windows.Forms.TextBox();
+		this.Label4 = new System.Windows.Forms.Label();
+		this.TextBoxButtonCombo = new System.Windows.Forms.TextBox();
+		this.Button2 = new System.Windows.Forms.Button();
+		this.OpenFileDialog1 = new System.Windows.Forms.OpenFileDialog();
+		this.GroupBox1 = new System.Windows.Forms.GroupBox();
+		this.Label3 = new System.Windows.Forms.Label();
+		this.TextBoxSeconds = new System.Windows.Forms.TextBox();
+		this.Label1 = new System.Windows.Forms.Label();
+		this.RadioButton2 = new System.Windows.Forms.RadioButton();
+		this.RadioButton1 = new System.Windows.Forms.RadioButton();
+		this.Button1 = new System.Windows.Forms.Button();
 		this._GroupBox1.SuspendLayout();
 		base.SuspendLayout();
 		this._Label2.AutoSize = true;

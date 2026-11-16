@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
@@ -240,15 +240,15 @@ public class frmEditVoiceCommand : Form
 	[System.Diagnostics.DebuggerStepThrough]
 	private void InitializeComponent()
 	{
-		this._Label1 = new System.Windows.Forms.Label();
-		this._TextBoxPhrase = new System.Windows.Forms.TextBox();
-		this._Label2 = new System.Windows.Forms.Label();
-		this._LabelAction = new System.Windows.Forms.Label();
-		this._ComboEnabled = new System.Windows.Forms.ComboBox();
-		this._Label3 = new System.Windows.Forms.Label();
-		this._GroupBox1 = new System.Windows.Forms.GroupBox();
-		this._Button1 = new System.Windows.Forms.Button();
-		this._Button2 = new System.Windows.Forms.Button();
+		this.Label1 = new System.Windows.Forms.Label();
+		this.TextBoxPhrase = new System.Windows.Forms.TextBox();
+		this.Label2 = new System.Windows.Forms.Label();
+		this.LabelAction = new System.Windows.Forms.Label();
+		this.ComboEnabled = new System.Windows.Forms.ComboBox();
+		this.Label3 = new System.Windows.Forms.Label();
+		this.GroupBox1 = new System.Windows.Forms.GroupBox();
+		this.Button1 = new System.Windows.Forms.Button();
+		this.Button2 = new System.Windows.Forms.Button();
 		this._GroupBox1.SuspendLayout();
 		base.SuspendLayout();
 		this._Label1.AutoSize = true;

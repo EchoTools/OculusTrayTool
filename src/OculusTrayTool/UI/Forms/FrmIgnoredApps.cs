@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -206,13 +206,13 @@ public class FrmIgnoredApps : Form
 	private void InitializeComponent()
 	{
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(OculusTrayTool.FrmIgnoredApps));
-		this._GroupBox1 = new System.Windows.Forms.GroupBox();
-		this._ListView1 = new System.Windows.Forms.ListView();
-		this._ColumnHeader1 = new System.Windows.Forms.ColumnHeader();
-		this._ColumnHeader2 = new System.Windows.Forms.ColumnHeader();
-		this._ColumnHeader3 = new System.Windows.Forms.ColumnHeader();
-		this._Button1 = new System.Windows.Forms.Button();
-		this._Button2 = new System.Windows.Forms.Button();
+		this.GroupBox1 = new System.Windows.Forms.GroupBox();
+		this.ListView1 = new System.Windows.Forms.ListView();
+		this.ColumnHeader1 = new System.Windows.Forms.ColumnHeader();
+		this.ColumnHeader2 = new System.Windows.Forms.ColumnHeader();
+		this.ColumnHeader3 = new System.Windows.Forms.ColumnHeader();
+		this.Button1 = new System.Windows.Forms.Button();
+		this.Button2 = new System.Windows.Forms.Button();
 		this._GroupBox1.SuspendLayout();
 		base.SuspendLayout();
 		this._GroupBox1.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;

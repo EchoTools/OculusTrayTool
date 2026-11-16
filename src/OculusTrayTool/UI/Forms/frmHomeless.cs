@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
@@ -367,19 +367,19 @@ public class frmHomeless : Form
 	[System.Diagnostics.DebuggerStepThrough]
 	private void InitializeComponent()
 	{
-		this._GroupBox1 = new System.Windows.Forms.GroupBox();
-		this._BtnBrowseMusic = new System.Windows.Forms.Button();
-		this._TextBox1 = new System.Windows.Forms.TextBox();
-		this._BtnColor = new System.Windows.Forms.Button();
-		this._ComboMusic = new System.Windows.Forms.ComboBox();
-		this._NumericVolume = new System.Windows.Forms.NumericUpDown();
-		this._Label3 = new System.Windows.Forms.Label();
-		this._Label2 = new System.Windows.Forms.Label();
-		this._Label1 = new System.Windows.Forms.Label();
-		this._Button1 = new System.Windows.Forms.Button();
-		this._Button2 = new System.Windows.Forms.Button();
-		this._ColorDialog1 = new System.Windows.Forms.ColorDialog();
-		this._CheckBox1 = new System.Windows.Forms.CheckBox();
+		this.GroupBox1 = new System.Windows.Forms.GroupBox();
+		this.BtnBrowseMusic = new System.Windows.Forms.Button();
+		this.TextBox1 = new System.Windows.Forms.TextBox();
+		this.BtnColor = new System.Windows.Forms.Button();
+		this.ComboMusic = new System.Windows.Forms.ComboBox();
+		this.NumericVolume = new System.Windows.Forms.NumericUpDown();
+		this.Label3 = new System.Windows.Forms.Label();
+		this.Label2 = new System.Windows.Forms.Label();
+		this.Label1 = new System.Windows.Forms.Label();
+		this.Button1 = new System.Windows.Forms.Button();
+		this.Button2 = new System.Windows.Forms.Button();
+		this.ColorDialog1 = new System.Windows.Forms.ColorDialog();
+		this.CheckBox1 = new System.Windows.Forms.CheckBox();
 		this._GroupBox1.SuspendLayout();
 		((System.ComponentModel.ISupportInitialize)this._NumericVolume).BeginInit();
 		base.SuspendLayout();

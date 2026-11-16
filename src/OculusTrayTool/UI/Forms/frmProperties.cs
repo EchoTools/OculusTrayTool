@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
@@ -227,14 +227,14 @@ public class frmProperties : Form
 	private void InitializeComponent()
 	{
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(OculusTrayTool.frmProperties));
-		this._RichTextBox1 = new System.Windows.Forms.RichTextBox();
-		this._GroupBox1 = new System.Windows.Forms.GroupBox();
-		this._LabelProperties = new System.Windows.Forms.Label();
-		this._Button1 = new System.Windows.Forms.Button();
-		this._CheckBox1 = new System.Windows.Forms.CheckBox();
-		this._Button2 = new System.Windows.Forms.Button();
-		this._LabelProperties2 = new System.Windows.Forms.Label();
-		this._TextBox1 = new System.Windows.Forms.TextBox();
+		this.RichTextBox1 = new System.Windows.Forms.RichTextBox();
+		this.GroupBox1 = new System.Windows.Forms.GroupBox();
+		this.LabelProperties = new System.Windows.Forms.Label();
+		this.Button1 = new System.Windows.Forms.Button();
+		this.CheckBox1 = new System.Windows.Forms.CheckBox();
+		this.Button2 = new System.Windows.Forms.Button();
+		this.LabelProperties2 = new System.Windows.Forms.Label();
+		this.TextBox1 = new System.Windows.Forms.TextBox();
 		this._GroupBox1.SuspendLayout();
 		base.SuspendLayout();
 		this._RichTextBox1.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;

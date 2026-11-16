@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
@@ -200,13 +200,13 @@ public class frmAddVoiceProfile : Form
 	[System.Diagnostics.DebuggerStepThrough]
 	private void InitializeComponent()
 	{
-		this._Label1 = new System.Windows.Forms.Label();
-		this._TextBox1 = new System.Windows.Forms.TextBox();
-		this._Label2 = new System.Windows.Forms.Label();
-		this._ComboBox1 = new System.Windows.Forms.ComboBox();
-		this._GroupBox1 = new System.Windows.Forms.GroupBox();
-		this._Button1 = new System.Windows.Forms.Button();
-		this._Button2 = new System.Windows.Forms.Button();
+		this.Label1 = new System.Windows.Forms.Label();
+		this.TextBox1 = new System.Windows.Forms.TextBox();
+		this.Label2 = new System.Windows.Forms.Label();
+		this.ComboBox1 = new System.Windows.Forms.ComboBox();
+		this.GroupBox1 = new System.Windows.Forms.GroupBox();
+		this.Button1 = new System.Windows.Forms.Button();
+		this.Button2 = new System.Windows.Forms.Button();
 		this._GroupBox1.SuspendLayout();
 		base.SuspendLayout();
 		this._Label1.AutoSize = true;

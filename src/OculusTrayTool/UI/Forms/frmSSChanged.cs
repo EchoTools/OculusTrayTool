@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
@@ -141,10 +141,10 @@ public class frmSSChanged : Form
 	private void InitializeComponent()
 	{
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(OculusTrayTool.frmSSChanged));
-		this._Label1 = new System.Windows.Forms.Label();
-		this._Button1 = new System.Windows.Forms.Button();
-		this._GroupBox1 = new System.Windows.Forms.GroupBox();
-		this._CheckBox1 = new System.Windows.Forms.CheckBox();
+		this.Label1 = new System.Windows.Forms.Label();
+		this.Button1 = new System.Windows.Forms.Button();
+		this.GroupBox1 = new System.Windows.Forms.GroupBox();
+		this.CheckBox1 = new System.Windows.Forms.CheckBox();
 		this._GroupBox1.SuspendLayout();
 		base.SuspendLayout();
 		this._Label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
