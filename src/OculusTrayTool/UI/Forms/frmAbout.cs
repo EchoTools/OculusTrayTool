@@ -39,28 +39,8 @@ public class frmAbout : Form
 
 	[CompilerGenerated]
 	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
-	[AccessedThroughProperty("Label3")]
-	private Label _Label3;
-
-	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label2")]
 	private Label _Label2;
-
-	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
-	[AccessedThroughProperty("Label6")]
-	private Label _Label6;
-
-	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
-	[AccessedThroughProperty("LinkLabel2")]
-	private LinkLabel _LinkLabel2;
-
-	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
-	[AccessedThroughProperty("Label7")]
-	private Label _Label7;
 
 	private Resizer rs;
 
@@ -135,21 +115,6 @@ public class frmAbout : Form
 		}
 	}
 
-	internal virtual Label Label3
-	{
-		[CompilerGenerated]
-		get
-		{
-			return _Label3;
-		}
-		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
-		set
-		{
-			_Label3 = value;
-		}
-	}
-
 	internal virtual Label Label2
 	{
 		[CompilerGenerated]
@@ -162,62 +127,6 @@ public class frmAbout : Form
 		set
 		{
 			_Label2 = value;
-		}
-	}
-
-	internal virtual Label Label6
-	{
-		[CompilerGenerated]
-		get
-		{
-			return _Label6;
-		}
-		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
-		set
-		{
-			_Label6 = value;
-		}
-	}
-
-	internal virtual LinkLabel LinkLabel2
-	{
-		[CompilerGenerated]
-		get
-		{
-			return _LinkLabel2;
-		}
-		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
-		set
-		{
-			LinkLabelLinkClickedEventHandler value2 = LinkLabel2_LinkClicked;
-			LinkLabel linkLabel = _LinkLabel2;
-			if (linkLabel != null)
-			{
-				linkLabel.LinkClicked -= value2;
-			}
-			_LinkLabel2 = value;
-			linkLabel = _LinkLabel2;
-			if (linkLabel != null)
-			{
-				linkLabel.LinkClicked += value2;
-			}
-		}
-	}
-
-	internal virtual Label Label7
-	{
-		[CompilerGenerated]
-		get
-		{
-			return _Label7;
-		}
-		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
-		set
-		{
-			_Label7 = value;
 		}
 	}
 
@@ -250,11 +159,7 @@ public class frmAbout : Form
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(OculusTrayTool.frmAbout));
 		this.LinkLabel1 = new System.Windows.Forms.LinkLabel();
 		this.GroupBox1 = new System.Windows.Forms.GroupBox();
-		this.LinkLabel2 = new System.Windows.Forms.LinkLabel();
-		this.Label7 = new System.Windows.Forms.Label();
-		this.Label6 = new System.Windows.Forms.Label();
 		this.Label4 = new System.Windows.Forms.Label();
-		this.Label3 = new System.Windows.Forms.Label();
 		this.Label2 = new System.Windows.Forms.Label();
 		this.Label1 = new System.Windows.Forms.Label();
 		this._GroupBox1.SuspendLayout();
@@ -262,54 +167,27 @@ public class frmAbout : Form
 		this._LinkLabel1.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
 		this._LinkLabel1.AutoSize = true;
 		this._LinkLabel1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-		this._LinkLabel1.Location = new System.Drawing.Point(209, 128);
+		this._LinkLabel1.Location = new System.Drawing.Point(209, 83);
 		this._LinkLabel1.Name = "LinkLabel1";
 		this._LinkLabel1.Size = new System.Drawing.Size(102, 15);
 		this._LinkLabel1.TabIndex = 0;
 		this._LinkLabel1.TabStop = true;
 		this._LinkLabel1.Text = "Open User Guide";
-		this._GroupBox1.Controls.Add(this._LinkLabel2);
-		this._GroupBox1.Controls.Add(this._Label7);
-		this._GroupBox1.Controls.Add(this._Label6);
 		this._GroupBox1.Controls.Add(this._Label4);
-		this._GroupBox1.Controls.Add(this._Label3);
 		this._GroupBox1.Controls.Add(this._Label2);
 		this._GroupBox1.Controls.Add(this._Label1);
 		this._GroupBox1.ForeColor = System.Drawing.Color.DodgerBlue;
 		this._GroupBox1.Location = new System.Drawing.Point(13, 4);
 		this._GroupBox1.Name = "GroupBox1";
-		this._GroupBox1.Size = new System.Drawing.Size(305, 113);
+		this._GroupBox1.Size = new System.Drawing.Size(305, 68);
 		this._GroupBox1.TabIndex = 3;
 		this._GroupBox1.TabStop = false;
-		this._LinkLabel2.AutoSize = true;
-		this._LinkLabel2.Location = new System.Drawing.Point(108, 87);
-		this._LinkLabel2.Name = "LinkLabel2";
-		this._LinkLabel2.Size = new System.Drawing.Size(114, 13);
-		this._LinkLabel2.TabIndex = 7;
-		this._LinkLabel2.TabStop = true;
-		this._LinkLabel2.Text = "https://apollyonvr.com";
-		this._Label7.Location = new System.Drawing.Point(7, 87);
-		this._Label7.Name = "Label7";
-		this._Label7.Size = new System.Drawing.Size(55, 13);
-		this._Label7.TabIndex = 6;
-		this._Label7.Text = "Website: ";
-		this._Label6.ForeColor = System.Drawing.Color.Crimson;
-		this._Label6.Location = new System.Drawing.Point(103, 65);
-		this._Label6.Name = "Label6";
-		this._Label6.Size = new System.Drawing.Size(143, 15);
-		this._Label6.TabIndex = 5;
-		this._Label6.Text = " ApollyonVR@gmail.com";
 		this._Label4.ForeColor = System.Drawing.Color.Crimson;
 		this._Label4.Location = new System.Drawing.Point(105, 20);
 		this._Label4.Name = "Label4";
 		this._Label4.Size = new System.Drawing.Size(100, 15);
 		this._Label4.TabIndex = 3;
 		this._Label4.Text = "Label4";
-		this._Label3.Location = new System.Drawing.Point(7, 65);
-		this._Label3.Name = "Label3";
-		this._Label3.Size = new System.Drawing.Size(39, 13);
-		this._Label3.TabIndex = 2;
-		this._Label3.Text = "Email: ";
 		this._Label2.ForeColor = System.Drawing.Color.Crimson;
 		this._Label2.Location = new System.Drawing.Point(7, 42);
 		this._Label2.Name = "Label2";
@@ -324,7 +202,7 @@ public class frmAbout : Form
 		base.AutoScaleDimensions = new System.Drawing.SizeF(96f, 96f);
 		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
 		this.BackColor = System.Drawing.Color.White;
-		base.ClientSize = new System.Drawing.Size(330, 158);
+		base.ClientSize = new System.Drawing.Size(330, 113);
 		base.Controls.Add(this._GroupBox1);
 		base.Controls.Add(this._LinkLabel1);
 		base.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
@@ -360,10 +238,5 @@ public class frmAbout : Form
 		{
 			Process.Start(Application.StartupPath + "\\User Guide.pdf");
 		}
-	}
-
-	private void LinkLabel2_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
-	{
-		Process.Start("https://apollyonvr.com");
 	}
 }
