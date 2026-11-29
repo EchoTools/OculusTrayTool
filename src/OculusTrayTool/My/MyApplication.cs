@@ -25,6 +25,7 @@ internal class MyApplication : WindowsFormsApplicationBase
 		finally
 		{
 		}
+		CheckUpdate.FinishUpdate(Args);
 		MyProject.Application.Run(Args);
 	}
 

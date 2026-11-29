@@ -51,6 +51,8 @@
     </Reference>
     <Reference Include="System.Core" />
     <Reference Include="System.Data" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
     <Reference Include="UACHelper">
       <HintPath>..\..\bundle\UACHelper.dll</HintPath>
     </Reference>

@@ -1,3 +1,5 @@
+using System.Reflection;
+
 namespace OculusTrayTool;
 
 public class Globals
@@ -7,4 +9,6 @@ public class Globals
 	public static Oculus oculus = null;
 
 	public static bool dbg = false;
+
+	public static string AppVersion => Assembly.GetExecutingAssembly().GetName().Version.ToString(3);
 }

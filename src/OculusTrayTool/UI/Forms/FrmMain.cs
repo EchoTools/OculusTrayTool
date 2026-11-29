@@ -230,9 +230,7 @@ public class FrmMain : Form
 
 	private bool ovrDown;
 
-	public string Update_URL;
 
-	public string UpdateTest_URL;
 
 	public bool voiceSettingsLoaded;
 
@@ -4545,8 +4543,6 @@ public class FrmMain : Form
 		includedApps = new List<string>();
 		voiceProfileNames = new List<string>();
 		ovrDown = false;
-		Update_URL = "https://www.dropbox.com/s/63qb2oswo2o3ugt/version.txt?dl=1";
-		UpdateTest_URL = "https://www.dropbox.com/s/v11ce9oww5yhkg4/version_test_2.txt?dl=1";
 		voiceSettingsLoaded = false;
 		_Home2Timer = new System.Timers.Timer(100.0);
 		restartHome = false;
@@ -4618,7 +4614,7 @@ public class FrmMain : Form
 				Log.WriteToLog(":: Debug is ON ::");
 			}
 			Log.WriteToLog("Starting up...");
-			Log.WriteToLog("Version: " + Assembly.GetExecutingAssembly().GetName().Version.ToString());
+			Log.WriteToLog("Version: " + Globals.AppVersion);
 			VoiceCommands.Initialize();
 			if (Globals.dbg)
 			{
@@ -4692,7 +4688,6 @@ public class FrmMain : Form
 				Log.WriteToLog("Migrating user settings to new version");
 				MySettingsProperty.Settings.Upgrade();
 				MySettingsProperty.Settings.UpgradeRequired = false;
-				MySettingsProperty.Settings.StartWithWindows = false;
 				MySettingsProperty.Settings.Save();
 			}
 			OTTDB.CheckDB();
@@ -4738,8 +4733,8 @@ public class FrmMain : Form
 			Graphics graphics = Graphics.FromHwnd(IntPtr.Zero);
 			scaleX = graphics.DpiX / 96f;
 			scaleY = graphics.DpiY / 96f;
-			Text = Text + " " + Application.ProductVersion.Substring(0, 8);
-			MyProject.Forms.frmAbout.Label4.Text = Application.ProductVersion.Substring(0, 8);
+			Text = Text + " " + Globals.AppVersion;
+			MyProject.Forms.frmAbout.Label4.Text = Globals.AppVersion;
 			customCulture.NumberFormat.NumberDecimalSeparator = ".";
 			if (Globals.dbg)
 			{
@@ -8949,7 +8944,7 @@ public class FrmMain : Form
 		}
 		else
 		{
-			Text = "Oculus Tray Tool " + Application.ProductVersion.Substring(0, 8) + " - Listening to Voice Commands";
+			Text = "Oculus Tray Tool " + Globals.AppVersion + " - Listening to Voice Commands";
 		}
 	}
 
@@ -8961,7 +8956,7 @@ public class FrmMain : Form
 		}
 		else
 		{
-			Text = "Oculus Tray Tool " + Application.ProductVersion.Substring(0, 8);
+			Text = "Oculus Tray Tool " + Globals.AppVersion;
 		}
 	}
 
