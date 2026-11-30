@@ -179,29 +179,17 @@ public class frmLibrary : Form
 	[AccessedThroughProperty("Client")]
 	private WebClient _Client;
 
-	private Thread GetIcons;
-
 	public SQLiteConnection Steamcnn;
 
 	public SQLiteConnection Iconscnn;
 
 	private int offset;
 
-	private bool isOpen;
-
-	private bool IconsisOpen;
-
-	private int dbCount;
-
 	private bool isSearch;
 
 	private bool lvShrunk;
 
-	private string selectedLink;
-
 	private int ShrinkSize;
-
-	private ListView lvToShrink;
 
 	private bool NoIconSet;
 

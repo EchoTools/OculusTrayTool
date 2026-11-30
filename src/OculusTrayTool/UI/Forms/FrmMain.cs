@@ -146,8 +146,6 @@ public class FrmMain : Form
 
 	public bool hasWarning;
 
-	private string ssValue;
-
 	private bool OculusServiceFound;
 
 	public CultureInfo customCulture;

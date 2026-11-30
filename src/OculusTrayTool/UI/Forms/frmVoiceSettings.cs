@@ -134,12 +134,6 @@ public class frmVoiceSettings : Form
 
 	public bool VoicechangeMade;
 
-	private int iRow;
-
-	private int iCol;
-
-	private string setting;
-
 	private bool isEditing;
 
 	internal virtual GroupBox GroupBox1

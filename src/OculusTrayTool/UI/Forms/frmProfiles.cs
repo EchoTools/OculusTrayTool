@@ -201,8 +201,6 @@ public class frmProfiles : Form
 
 	private int sortColumn;
 
-	private string ProfileToFind;
-
 	public int selectedItem;
 
 	public Dictionary<string, string> GameList;
