@@ -111,10 +111,8 @@ internal sealed class HomeToTray
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("SendHomeToTrayOnMinimize: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -142,10 +140,8 @@ internal sealed class HomeToTray
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("SendHomeToTrayOnStart: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -163,10 +159,8 @@ internal sealed class HomeToTray
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("ShowHomeNormal: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 

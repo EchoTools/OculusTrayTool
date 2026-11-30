@@ -97,10 +97,8 @@ internal sealed class GetControllers
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("CaptureSelectedButton(): " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -208,9 +206,7 @@ internal sealed class GetControllers
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
-			ProjectData.ClearProjectError();
 		}
 	}
 }

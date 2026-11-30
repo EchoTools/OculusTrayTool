@@ -174,12 +174,10 @@ internal sealed class AirLink
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			MyProject.Forms.FrmMain.AddToListboxAndScroll(ex2.Message);
 			object right = default;
 			Log.WriteToLinkLog(Conversions.ToString(Operators.ConcatenateObject(Operators.ConcatenateObject(Operators.ConcatenateObject(Operators.ConcatenateObject(Operators.ConcatenateObject(Operators.ConcatenateObject(Operators.ConcatenateObject("RunPSCommand: ", right), ": "), cmd), ": "), ex2.Message), ": "), ex2.StackTrace)));
-			ProjectData.ClearProjectError();
 		}
 		return result;
 	}
@@ -209,10 +207,8 @@ internal sealed class AirLink
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLinkLog("RunCMDCommand: " + arguments + " " + ex2.Message + ": " + ex2.StackTrace);
-			ProjectData.ClearProjectError();
 		}
 	}
 }

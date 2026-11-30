@@ -73,10 +73,8 @@ internal sealed class GetGames
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("GetSteamGames: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -212,11 +210,9 @@ internal sealed class GetGames
 					}
 					catch (Exception ex)
 					{
-						ProjectData.SetProjectError(ex);
 						Exception ex2 = ex;
 						Log.WriteToLog("GetThirdPartyApps:  -> Failed to read database entry for appId '" + text3 + "': " + ex2.Message);
 						FrmMain.fmain.AddToListboxAndScroll("Failed to read database entry for appId '" + text3 + "': " + ex2.Message);
-						ProjectData.ClearProjectError();
 						continue;
 					}
 					if (!MyProject.Forms.FrmMain.includedApps.Contains(text2) && stringBuilder.ToString().Contains("FLAT"))
@@ -286,10 +282,8 @@ internal sealed class GetGames
 			}
 			catch (Exception ex3)
 			{
-				ProjectData.SetProjectError(ex3);
 				Exception ex4 = ex3;
 				Log.WriteToLog("GetThirdPartyApps: Failed to open manifest file: " + ex4.Message);
-				ProjectData.ClearProjectError();
 			}
 		}
 	}
@@ -406,13 +400,11 @@ internal sealed class GetGames
 			}
 			catch (Exception ex)
 			{
-				ProjectData.SetProjectError(ex);
 				Exception ex2 = ex;
 				Log.WriteToLog("GetApps: Failed to open database copy: " + ex2.Message);
 				Interaction.MsgBox("Failed to open database copy: " + ex2.Message, MsgBoxStyle.Critical, "Error opening database");
 				FrmMain.fmain.AddToListboxAndScroll("Failed to open database copy: " + ex2.Message);
 				MyProject.Forms.FrmMain.hasError = true;
-				ProjectData.ClearProjectError();
 				return;
 			}
 			Log.WriteToLog("Parsing Manifests in " + p);
@@ -478,12 +470,10 @@ internal sealed class GetGames
 					}
 					catch (Exception ex3)
 					{
-						ProjectData.SetProjectError(ex3);
 						Exception ex4 = ex3;
 						Log.WriteToLog("GetApps:  -> Failed to read database entry for appId '" + text5 + "': " + ex4.Message);
 						FrmMain.fmain.AddToListboxAndScroll("Failed to read database entry for appId '" + text5 + "': " + ex4.Message);
 						MyProject.Forms.FrmMain.hasError = true;
-						ProjectData.ClearProjectError();
 						return;
 					}
 					continue;
@@ -580,10 +570,8 @@ internal sealed class GetGames
 				}
 				catch (Exception ex5)
 				{
-					ProjectData.SetProjectError(ex5);
 					Exception ex6 = ex5;
 					Log.WriteToLog("GetApps:  -> Failed to open manifest file: " + ex6.Message);
-					ProjectData.ClearProjectError();
 				}
 			}
 			sQLiteCommand.Dispose();
@@ -595,10 +583,8 @@ internal sealed class GetGames
 		}
 		catch (Exception ex7)
 		{
-			ProjectData.SetProjectError(ex7);
 			Exception ex8 = ex7;
 			Log.WriteToLog("GetApps: " + ex8.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 

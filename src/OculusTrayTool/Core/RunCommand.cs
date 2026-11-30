@@ -60,7 +60,6 @@ internal sealed class RunCommand
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			try
 			{
@@ -82,15 +81,12 @@ internal sealed class RunCommand
 			}
 			catch (Exception ex3)
 			{
-				ProjectData.SetProjectError(ex3);
 				Exception ex4 = ex3;
 				Log.WriteToLog("Set SuperSampling: Failed: " + ex4.Message);
 				StackTrace stackTrace = new StackTrace(ex4, fNeedFileInfo: true);
 				Log.WriteToLog(ex4.ToString() + stackTrace.ToString());
 				FrmMain.fmain.AddToListboxAndScroll("* " + ex4.Message);
-				ProjectData.ClearProjectError();
 			}
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -125,7 +121,6 @@ internal sealed class RunCommand
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			try
 			{
@@ -147,15 +142,12 @@ internal sealed class RunCommand
 			}
 			catch (Exception ex3)
 			{
-				ProjectData.SetProjectError(ex3);
 				Exception ex4 = ex3;
 				Log.WriteToLog("Warning: Set Info Overlay: " + ex4.Message);
 				StackTrace stackTrace = new StackTrace(ex4, fNeedFileInfo: true);
 				Log.WriteToLog(ex4.ToString() + stackTrace.ToString());
 				FrmMain.fmain.AddToListboxAndScroll("* " + ex4.Message);
-				ProjectData.ClearProjectError();
 			}
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -190,7 +182,6 @@ internal sealed class RunCommand
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			try
 			{
@@ -212,15 +203,12 @@ internal sealed class RunCommand
 			}
 			catch (Exception ex3)
 			{
-				ProjectData.SetProjectError(ex3);
 				Exception ex4 = ex3;
 				Log.WriteToLog("Set ASW: Failed: " + ex4.Message);
 				StackTrace stackTrace = new StackTrace(ex4, fNeedFileInfo: true);
 				Log.WriteToLog(ex4.ToString() + stackTrace.ToString());
 				FrmMain.fmain.AddToListboxAndScroll("* " + ex4.Message);
-				ProjectData.ClearProjectError();
 			}
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -318,13 +306,11 @@ internal sealed class RunCommand
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("Set GPU Scaling: Failed: " + ex2.Message);
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
 			FrmMain.fmain.AddToListboxAndScroll("* " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -368,13 +354,11 @@ internal sealed class RunCommand
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("Setting force-mip-gen-on-all-layers: " + ex2.Message);
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
 			FrmMain.fmain.AddToListboxAndScroll("* " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -418,13 +402,11 @@ internal sealed class RunCommand
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("Setting offset-mip-bias-on-all-layers: " + ex2.Message);
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
 			FrmMain.fmain.AddToListboxAndScroll("* " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -463,13 +445,11 @@ internal sealed class RunCommand
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("Warning: Could not launch Oculus Home: " + ex2.Message);
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
 			FrmMain.fmain.AddToListboxAndScroll("* " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -495,15 +475,12 @@ internal sealed class RunCommand
 				}
 				catch (InvalidOperationException ex)
 				{
-					ProjectData.SetProjectError(ex);
 					InvalidOperationException ex2 = ex;
 					if ((double)ex2.HResult == Conversions.ToDouble("-2146233079 "))
 					{
-						ProjectData.ClearProjectError();
 						return;
 					}
 					Log.WriteToLog("Warning: CloseDebugTool: " + ex2.Message);
-					ProjectData.ClearProjectError();
 				}
 			}
 			if (DebugToolInstances > 0)
@@ -585,26 +562,21 @@ internal sealed class RunCommand
 		}
 		catch (Win32Exception ex3)
 		{
-			ProjectData.SetProjectError(ex3);
 			Win32Exception ex4 = ex3;
 			if (Operators.CompareString(ex4.HResult.ToString(), "0x80004005", TextCompare: false) == 0)
 			{
-				ProjectData.ClearProjectError();
 			}
 			else
 			{
-				ProjectData.ClearProjectError();
 			}
 		}
 		catch (Exception ex5)
 		{
-			ProjectData.SetProjectError(ex5);
 			Exception ex6 = ex5;
 			Log.WriteToLog("CloseDebugTool: " + ex6.Message);
 			StackTrace stackTrace = new StackTrace(ex6, fNeedFileInfo: true);
 			Log.WriteToLog(ex6.ToString() + stackTrace.ToString());
 			FrmMain.fmain.AddToListboxAndScroll("* " + ex6.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -624,13 +596,11 @@ internal sealed class RunCommand
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("Run_PowerCFG: " + ex2.Message);
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
 			FrmMain.fmain.AddToListboxAndScroll("* " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 }

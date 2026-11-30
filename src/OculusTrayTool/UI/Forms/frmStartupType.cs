@@ -201,10 +201,8 @@ public class frmStartupType : Form
 			}
 			catch (Exception ex)
 			{
-				ProjectData.SetProjectError(ex);
 				Exception ex2 = ex;
 				Log.WriteToLog("Could not enable 'Start with Windows', startup type' Regular': " + ex2.Message);
-				ProjectData.ClearProjectError();
 			}
 		}
 		if (RadioButton2.Checked)

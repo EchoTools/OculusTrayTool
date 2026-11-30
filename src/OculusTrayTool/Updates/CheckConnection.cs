@@ -23,10 +23,8 @@ internal sealed class CheckConnection
 		}
 		catch (Exception projectError)
 		{
-			ProjectData.SetProjectError(projectError);
 			HaveiConnection = false;
 			result = false;
-			ProjectData.ClearProjectError();
 		}
 		return result;
 	}

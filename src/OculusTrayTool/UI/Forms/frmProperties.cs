@@ -346,19 +346,15 @@ public class frmProperties : Form
 			}
 			catch (JsonReaderException ex)
 			{
-				ProjectData.SetProjectError(ex);
 				JsonReaderException ex2 = ex;
 				Interaction.MsgBox(ex2.Message, MsgBoxStyle.Exclamation, "JSON validation failed");
 				result = false;
-				ProjectData.ClearProjectError();
 			}
 			catch (Exception ex3)
 			{
-				ProjectData.SetProjectError(ex3);
 				Exception ex4 = ex3;
 				Interaction.MsgBox(ex4.ToString(), MsgBoxStyle.Exclamation, "JSON validation failed");
 				result = false;
-				ProjectData.ClearProjectError();
 			}
 		}
 		else

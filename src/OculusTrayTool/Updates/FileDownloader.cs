@@ -74,8 +74,6 @@ public class FileDownloader : IDisposable
 		}
 		catch (Exception projectError)
 		{
-			ProjectData.SetProjectError(projectError);
-			ProjectData.ClearProjectError();
 		}
 		m_speedStopwatch = new Stopwatch();
 		m_speedSampleArray = new double[11];
@@ -165,8 +163,6 @@ public class FileDownloader : IDisposable
 		}
 		catch (Exception projectError)
 		{
-			ProjectData.SetProjectError(projectError);
-			ProjectData.ClearProjectError();
 		}
 		return false;
 	}
@@ -191,10 +187,8 @@ public class FileDownloader : IDisposable
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception error = ex;
 			FileDownloadError?.Invoke(this, new FileDownloadErrorEventArgs(downloadFileNode, error));
-			ProjectData.ClearProjectError();
 		}
 		return false;
 	}
@@ -255,10 +249,8 @@ public class FileDownloader : IDisposable
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception error = ex;
 			FileDownloadError?.Invoke(this, new FileDownloadErrorEventArgs(downloadFileNode, error));
-			ProjectData.ClearProjectError();
 		}
 		finally
 		{

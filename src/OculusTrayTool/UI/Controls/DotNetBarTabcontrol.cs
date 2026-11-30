@@ -42,8 +42,6 @@ internal class DotNetBarTabcontrol : TabControl
 		}
 		catch (Exception projectError)
 		{
-			ProjectData.SetProjectError(projectError);
-			ProjectData.ClearProjectError();
 		}
 		graphics.Clear(Color.White);
 		graphics.FillRectangle(new SolidBrush(Color.FromArgb(246, 248, 252)), new Rectangle(0, 0, ItemSize.Height + 4, Height));
@@ -99,14 +97,12 @@ internal class DotNetBarTabcontrol : TabControl
 					}
 					catch (Exception ex)
 					{
-						ProjectData.SetProjectError(ex);
 						Exception ex2 = ex;
 						graphics.DrawString(TabPages[i].Text, new Font(Font.FontFamily, Font.Size, FontStyle.Bold), Brushes.DimGray, rectangle, new StringFormat
 						{
 							LineAlignment = StringAlignment.Center,
 							Alignment = StringAlignment.Center
 						});
-						ProjectData.ClearProjectError();
 					}
 				}
 				else
@@ -148,14 +144,12 @@ internal class DotNetBarTabcontrol : TabControl
 				}
 				catch (Exception ex3)
 				{
-					ProjectData.SetProjectError(ex3);
 					Exception ex4 = ex3;
 					graphics.DrawString(TabPages[i].Text, Font, Brushes.DimGray, rectangle2, new StringFormat
 					{
 						LineAlignment = StringAlignment.Center,
 						Alignment = StringAlignment.Center
 					});
-					ProjectData.ClearProjectError();
 				}
 			}
 			else

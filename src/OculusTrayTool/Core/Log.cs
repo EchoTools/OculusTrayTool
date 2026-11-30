@@ -36,9 +36,7 @@ internal sealed class Log
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -66,9 +64,7 @@ internal sealed class Log
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -96,9 +92,7 @@ internal sealed class Log
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
-			ProjectData.ClearProjectError();
 		}
 	}
 }

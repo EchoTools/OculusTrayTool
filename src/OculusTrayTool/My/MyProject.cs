@@ -680,7 +680,6 @@ internal sealed class MyProject
 				}
 				catch (TargetInvocationException ex) when (((Func<bool>)delegate
 				{
-					ProjectData.SetProjectError(ex);
 					return ex.InnerException != null;
 				}).Invoke())
 				{

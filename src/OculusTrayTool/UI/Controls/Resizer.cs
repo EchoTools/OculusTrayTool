@@ -52,10 +52,8 @@ public class Resizer
 			}
 			catch (Exception ex)
 			{
-				ProjectData.SetProjectError(ex);
 				Exception ex2 = ex;
 				Debug.Print(ex2.Message);
-				ProjectData.ClearProjectError();
 			}
 			if (control.Controls.Count > 0)
 			{
@@ -83,16 +81,12 @@ public class Resizer
 					}
 					catch (Exception projectError)
 					{
-						ProjectData.SetProjectError(projectError);
-						ProjectData.ClearProjectError();
 					}
 				}
 			}
 			catch (Exception ex)
 			{
-				ProjectData.SetProjectError(ex);
 				Exception ex2 = ex;
-				ProjectData.ClearProjectError();
 			}
 			if (control.Controls.Count > 0)
 			{

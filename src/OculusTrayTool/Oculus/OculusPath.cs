@@ -85,7 +85,6 @@ internal sealed class OculusPath
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Interaction.MsgBox("Could not get Oculus Library paths from the registry. Add them manually on the Advanced tab and restart the application", MsgBoxStyle.Exclamation, "Oculus Tray Tool");
 			FrmMain.fmain.AddToListboxAndScroll("Could not get Oculus Library path: " + ex2.Message);
@@ -93,7 +92,6 @@ internal sealed class OculusPath
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog("GetOculusSoftwarePath: " + ex2.ToString() + stackTrace.ToString());
 			result = list;
-			ProjectData.ClearProjectError();
 		}
 		return result;
 	}
@@ -173,12 +171,10 @@ internal sealed class OculusPath
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			MyProject.Forms.FrmMain.hasWarning = true;
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog("GetOculusPath: " + ex2.ToString() + stackTrace.ToString());
-			ProjectData.ClearProjectError();
 		}
 	}
 

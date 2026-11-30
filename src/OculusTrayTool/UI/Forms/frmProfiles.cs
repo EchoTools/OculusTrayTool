@@ -1941,10 +1941,8 @@ public class frmProfiles : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("ShowEdit: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -1982,10 +1980,8 @@ public class frmProfiles : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("ShowCreate: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -2101,11 +2097,9 @@ public class frmProfiles : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("LaunchApp(): " + ex2.Message);
 			Interaction.MsgBox("Could not launch app: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 		if (Globals.dbg)
 		{

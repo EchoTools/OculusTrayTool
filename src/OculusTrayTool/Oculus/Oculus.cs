@@ -98,11 +98,9 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("TryGetOculusPath: " + ex2.Message);
 			result = false;
-			ProjectData.ClearProjectError();
 			goto IL_0094;
 		}
 		result = true;
@@ -131,11 +129,9 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("TryGetExplorerUserSid: " + ex2.Message);
 			result = false;
-			ProjectData.ClearProjectError();
 			goto IL_0094;
 		}
 		result = false;
@@ -190,11 +186,9 @@ public class Oculus
 			}
 			catch (Exception ex)
 			{
-				ProjectData.SetProjectError(ex);
 				Exception ex2 = ex;
 				Log.WriteToLog("TryGetOculusSoftwarePathList: " + ex2.Message);
 				result = false;
-				ProjectData.ClearProjectError();
 				goto IL_01bb;
 			}
 			result = true;
@@ -253,11 +247,9 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("TryGetManifestFileNameAndAssetFolderList: " + ex2.Message);
 			result = false;
-			ProjectData.ClearProjectError();
 			goto IL_0191;
 		}
 		result = true;
@@ -298,11 +290,9 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("TryGetManifestFileNameAndAssetFolderList: " + ex2.Message);
 			result = false;
-			ProjectData.ClearProjectError();
 			goto IL_0139;
 		}
 		result = flag;
@@ -354,11 +344,9 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("TryCreateManifest: " + ex2.Message);
 			result = false;
-			ProjectData.ClearProjectError();
 			goto IL_0218;
 		}
 		result = true;
@@ -440,11 +428,9 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("TryCreateAssetManifest: " + ex2.Message);
 			result = false;
-			ProjectData.ClearProjectError();
 			goto IL_03e4;
 		}
 		result = true;
@@ -464,11 +450,9 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("TryExtractExeIcon: " + ex2.Message);
 			result = false;
-			ProjectData.ClearProjectError();
 			goto IL_0069;
 		}
 		result = true;
@@ -558,11 +542,9 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("TryGetApps: " + ex2.Message);
 			result = false;
-			ProjectData.ClearProjectError();
 			goto IL_0146;
 		}
 		result = true;
@@ -631,10 +613,8 @@ public class Oculus
 				}
 				catch (Exception ex)
 				{
-					ProjectData.SetProjectError(ex);
 					Exception ex2 = ex;
 					result2 = false;
-					ProjectData.ClearProjectError();
 					goto IL_0424;
 				}
 				finally
@@ -676,10 +656,8 @@ public class Oculus
 		}
 		catch (Exception ex3)
 		{
-			ProjectData.SetProjectError(ex3);
 			Exception ex4 = ex3;
 			result2 = false;
-			ProjectData.ClearProjectError();
 			goto IL_0424;
 		}
 		finally
@@ -775,10 +753,8 @@ public class Oculus
 				}
 				catch (Exception ex)
 				{
-					ProjectData.SetProjectError(ex);
 					Exception ex2 = ex;
 					result = false;
-					ProjectData.ClearProjectError();
 					goto IL_04a5;
 				}
 				finally
@@ -814,9 +790,7 @@ public class Oculus
 					}
 					catch (Exception ex3)
 					{
-						ProjectData.SetProjectError(ex3);
 						Exception ex4 = ex3;
-						ProjectData.ClearProjectError();
 					}
 					finally
 					{
@@ -830,10 +804,8 @@ public class Oculus
 		}
 		catch (Exception ex5)
 		{
-			ProjectData.SetProjectError(ex5);
 			Exception ex6 = ex5;
 			result = false;
-			ProjectData.ClearProjectError();
 			goto IL_04a5;
 		}
 		finally
@@ -872,11 +844,9 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("TryStartOculusService: " + ex2.Message);
 			result = false;
-			ProjectData.ClearProjectError();
 			goto IL_00b2;
 		}
 		result = true;
@@ -902,11 +872,9 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("TryStopOculusService: " + ex2.Message);
 			result = false;
-			ProjectData.ClearProjectError();
 			goto IL_00b2;
 		}
 		result = true;
@@ -925,11 +893,9 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("TryRestartOculusService: " + ex2.Message);
 			result = false;
-			ProjectData.ClearProjectError();
 			goto IL_003e;
 		}
 		result = true;
@@ -953,11 +919,9 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("TryLaunchHome: " + ex2.Message);
 			result = false;
-			ProjectData.ClearProjectError();
 			goto IL_0092;
 		}
 		result = true;
@@ -976,10 +940,8 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("IsHomeRunning: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 		return result;
 	}
@@ -1007,10 +969,8 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("TrySendHomeMinimized: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 		return false;
 	}
@@ -1037,10 +997,8 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("TrySendHomeToTray: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 		return false;
 	}
@@ -1065,11 +1023,9 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("TryRestoreHome: " + ex2.Message);
 			result = false;
-			ProjectData.ClearProjectError();
 			goto IL_0093;
 		}
 		result = false;
@@ -1100,11 +1056,9 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("TryCopyAppDatabase: " + ex2.Message);
 			result = false;
-			ProjectData.ClearProjectError();
 			goto IL_007d;
 		}
 		result = true;

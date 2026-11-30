@@ -4104,13 +4104,11 @@ public class FrmMain : Form
 				}
 				catch (Exception ex)
 				{
-					ProjectData.SetProjectError(ex);
 					Exception ex2 = ex;
 					Log.WriteToLog("Failed to create database copy: " + ex2.Message);
 					Interaction.MsgBox("Failed to create database copy: " + ex2.Message, MsgBoxStyle.Critical, "Error copying database");
 					AddToListboxAndScroll("Failed to create database copy: " + ex2.Message);
 					hasError = true;
-					ProjectData.ClearProjectError();
 					return;
 				}
 			}
@@ -4420,12 +4418,10 @@ public class FrmMain : Form
 			}
 			catch (Exception ex3)
 			{
-				ProjectData.SetProjectError(ex3);
 				Exception ex4 = ex3;
 				Log.WriteToLog("* Could not get default audio endpoint!");
 				AddToListboxAndScroll("* Could not get default audio endpoint, no enabled devices found!");
 				hasWarning = true;
-				ProjectData.ClearProjectError();
 			}
 			if (MySettingsProperty.Settings.RestartServiceAfterSleep)
 			{
@@ -4499,12 +4495,10 @@ public class FrmMain : Form
 		}
 		catch (Exception ex5)
 		{
-			ProjectData.SetProjectError(ex5);
 			Exception ex6 = ex5;
 			AddToListboxAndScroll("Exception on Startup: " + ex6.Message);
 			StackTrace stackTrace = new StackTrace(ex6, fNeedFileInfo: true);
 			Log.WriteToLog(ex6.ToString() + stackTrace.ToString());
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -4528,10 +4522,8 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("StartMinimizeHomeWatcher(): " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -4591,10 +4583,8 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("MinimizeHomeWatcher_EventArrived() :  " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -4774,9 +4764,7 @@ public class FrmMain : Form
 				}
 				catch (Exception ex3)
 				{
-					ProjectData.SetProjectError(ex3);
 					Exception ex4 = ex3;
-					ProjectData.ClearProjectError();
 				}
 			}
 			if (Resolution.ResChanged)
@@ -4804,13 +4792,11 @@ public class FrmMain : Form
 		}
 		catch (Exception ex5)
 		{
-			ProjectData.SetProjectError(ex5);
 			Exception ex6 = ex5;
 			Log.WriteToLog(ex6.Message);
 			NotifyIcon1.Visible = false;
 			NotifyIcon1.Dispose();
 			Environment.Exit(0);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -4860,10 +4846,8 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			ProjectData.EndApp();
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -4897,13 +4881,11 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			AddToListboxAndScroll("* Exception: Could not get Steam installation path: " + ex2.Message);
 			hasWarning = true;
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog("GetSteamPath: " + ex2.ToString() + stackTrace.ToString());
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -4968,13 +4950,11 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			AddToListboxAndScroll("* Exception: Could not get SteamVR path: " + ex2.Message);
 			hasWarning = true;
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog("GetSteamVR: " + ex2.ToString() + stackTrace.ToString());
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -5219,13 +5199,11 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			AddToListboxAndScroll("* Start with Windows: " + ex2.Message);
 			hasWarning = true;
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog("CheckStartWithWindows: " + ex2.ToString() + stackTrace.ToString());
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -5263,13 +5241,11 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			AddToListboxAndScroll("* Start with Windows: " + ex2.Message);
 			hasWarning = true;
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -5454,7 +5430,6 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			LabelServiceStatus.ForeColor = Color.Red;
 			LabelServiceStatus.Text = "N/A";
@@ -5475,7 +5450,6 @@ public class FrmMain : Form
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
 			Control.CheckForIllegalCrossThreadCalls = true;
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -5535,7 +5509,6 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			LabelServiceStatus.ForeColor = Color.Red;
 			LabelServiceStatus.Text = "N/A";
@@ -5544,7 +5517,6 @@ public class FrmMain : Form
 			hasError = true;
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -5637,13 +5609,11 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			AddToListboxAndScroll("* Disable Fresco Power Management: " + ex2.Message);
 			hasWarning = true;
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog("DisableFrescoPower: " + ex2.ToString() + stackTrace.ToString());
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -5710,10 +5680,8 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("ShowForm: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -5754,13 +5722,11 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			AddToListboxAndScroll("* Exception: " + ex2.Message);
 			hasWarning = true;
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -5911,11 +5877,9 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog("AppWork: " + ex2.ToString() + stackTrace.ToString());
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -5960,13 +5924,11 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			AddToListboxAndScroll("* Exception: " + ex2.Message);
 			hasWarning = true;
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -5989,13 +5951,11 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			AddToListboxAndScroll("* Exception: " + ex2.Message);
 			hasWarning = true;
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -6019,13 +5979,11 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			AddToListboxAndScroll("* Exception: " + ex2.Message);
 			hasWarning = true;
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -6049,13 +6007,11 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			AddToListboxAndScroll("* Exception: " + ex2.Message);
 			hasWarning = true;
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -6078,13 +6034,11 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			AddToListboxAndScroll("Exception: " + ex2.Message);
 			hasWarning = true;
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -6109,13 +6063,11 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			AddToListboxAndScroll("Exception: " + ex2.Message);
 			hasWarning = true;
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -6188,10 +6140,8 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("StartWatcherNoHome: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -6208,10 +6158,8 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("CreateWatcher: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -6241,10 +6189,8 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("StopWatcherNoHome: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -6413,12 +6359,10 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			AddToListboxAndScroll(ex2.Message);
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog("OculusHomeWatcher_Tick: " + ex2.ToString() + stackTrace.ToString());
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -6622,12 +6566,10 @@ public class FrmMain : Form
 			}
 			catch (Exception ex)
 			{
-				ProjectData.SetProjectError(ex);
 				Exception ex2 = ex;
 				AddToListboxAndScroll(ex2.Message);
 				StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 				Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
-				ProjectData.ClearProjectError();
 			}
 		}
 	}
@@ -6656,9 +6598,7 @@ public class FrmMain : Form
 			}
 			catch (Exception ex)
 			{
-				ProjectData.SetProjectError(ex);
 				Exception ex2 = ex;
-				ProjectData.ClearProjectError();
 				return;
 			}
 			if (Operators.CompareString(Path.GetFileNameWithoutExtension(runningApp), "OculusDash", TextCompare: false) == 0 && Operators.CompareString(MySettingsProperty.Settings.OVRSrvPrio, "Normal", TextCompare: false) != 0)
@@ -6851,14 +6791,12 @@ public class FrmMain : Form
 		}
 		catch (Exception ex3)
 		{
-			ProjectData.SetProjectError(ex3);
 			Exception ex4 = ex3;
 			Log.WriteToLog("Watcher_EventArrived: " + ex4.ToString());
 			if (OTTDB.numWMI > 0)
 			{
 				CreateWatcher();
 			}
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -6931,12 +6869,10 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			AddToListboxAndScroll(ex2.Message);
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog("ApplyCpuPrioTick: " + ex2.ToString() + stackTrace.ToString());
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -7029,12 +6965,10 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			AddToListboxAndScroll(ex2.Message);
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog("ApplyAswTick: " + ex2.ToString() + stackTrace.ToString());
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -7255,13 +7189,11 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			AddToListboxAndScroll("Exception: " + ex2.Message);
 			hasWarning = true;
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -7309,13 +7241,11 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			AddToListboxAndScroll("* Could not retrieve CPU ID: " + ex2.Message);
 			hasWarning = true;
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -7343,14 +7273,12 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("* Could not change CPU ID: " + ex2.Message);
 			AddToListboxAndScroll("* Could not change CPU ID: " + ex2.Message);
 			hasWarning = true;
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -7381,13 +7309,11 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			AddToListboxAndScroll("* Could not restore CPU ID: " + ex2.Message);
 			hasWarning = true;
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -7472,13 +7398,11 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			AddToListboxAndScroll("Exception: " + ex2.Message);
 			hasWarning = true;
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -7727,13 +7651,11 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			AddToListboxAndScroll("* Exception: " + ex2.Message);
 			hasWarning = true;
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -7760,13 +7682,11 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			AddToListboxAndScroll("* Exception: " + ex2.Message);
 			hasWarning = true;
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -7817,10 +7737,8 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("ChangeCPUPrioOVR(): " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -7873,10 +7791,8 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("ChangeCPUPrioDash(): " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -7916,10 +7832,8 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("Restore Home: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 		MySettingsProperty.Settings.SendHomeToTray = false;
 		HometoTrayTimer.Enabled = false;
@@ -8069,13 +7983,11 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			AddToListboxAndScroll("* Exception: " + ex2.Message);
 			hasWarning = true;
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -8102,13 +8014,11 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			AddToListboxAndScroll("* Exception: " + ex2.Message);
 			hasWarning = true;
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -8305,9 +8215,7 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -8387,12 +8295,10 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			ComboHomless.Text = "Disabled";
 			Interaction.MsgBox("Could not generate hash of " + Application.StartupPath + "\\Homeless\\Home2-Win64-Shipping.exe\r\n\r\n" + ex2.Message, MsgBoxStyle.Exclamation);
 			Log.WriteToLog("Could not generate hash of " + Application.StartupPath + "\\Homeless\\Home2-Win64-Shipping.exe: " + ex2.Message);
-			ProjectData.ClearProjectError();
 			return;
 		}
 		Log.WriteToLog("Generating SHA256 hash of original binary: " + OculusPath + "Support\\oculus-worlds\\Home2\\Binaries\\Win64\\Home2-Win64-Shipping.exe");
@@ -8404,12 +8310,10 @@ public class FrmMain : Form
 		}
 		catch (Exception ex3)
 		{
-			ProjectData.SetProjectError(ex3);
 			Exception ex4 = ex3;
 			ComboHomless.Text = "Disabled";
 			Interaction.MsgBox("Could not generate hash of " + OculusPath + "Support\\oculus-worlds\\Home2\\Binaries\\Win64\\Home2-Win64-Shipping.exe\r\n\r\n" + ex4.Message, MsgBoxStyle.Exclamation);
 			Log.WriteToLog("Could not generate hash of " + OculusPath + "Support\\oculus-worlds\\Home2\\Binaries\\Win64\\Home2-Win64-Shipping.exe: " + ex4.Message);
-			ProjectData.ClearProjectError();
 			return;
 		}
 		Log.WriteToLog("Backing up original Home2-Win64-Shipping.exe from " + OculusPath + "Support\\oculus-worlds\\Home2\\Binaries\\Win64");
@@ -8423,12 +8327,10 @@ public class FrmMain : Form
 		}
 		catch (Exception ex5)
 		{
-			ProjectData.SetProjectError(ex5);
 			Exception ex6 = ex5;
 			ComboHomless.Text = "Disabled";
 			Interaction.MsgBox("Could not create backup copy of " + OculusPath + "Support\\oculus-worlds\\Home2\\Binaries\\Win64\\Home2-Win64-Shipping.exe\r\n\r\n" + ex6.Message, MsgBoxStyle.Exclamation);
 			Log.WriteToLog("Could not create backup copy of " + OculusPath + "Support\\oculus-worlds\\Home2\\Binaries\\Win64\\Home2-Win64-Shipping.exe: " + ex6.Message);
-			ProjectData.ClearProjectError();
 			return;
 		}
 		if (!File.Exists(Application.StartupPath + "\\Homeless\\Backup\\Home2-Win64-Shipping.exe"))
@@ -8446,12 +8348,10 @@ public class FrmMain : Form
 		}
 		catch (Exception ex7)
 		{
-			ProjectData.SetProjectError(ex7);
 			Exception ex8 = ex7;
 			ComboHomless.Text = "Disabled";
 			Interaction.MsgBox("Could not rename " + OculusPath + "Support\\oculus-worlds\\Home2\\Binaries\\Win64\\Home2-Win64-Shipping.exe\r\n\r\n" + ex8.Message, MsgBoxStyle.Exclamation);
 			Log.WriteToLog("Could not rename " + OculusPath + "Support\\oculus-worlds\\Home2\\Binaries\\Win64\\Home2-Win64-Shipping.exe: " + ex8.Message);
-			ProjectData.ClearProjectError();
 			return;
 		}
 		Log.WriteToLog("Copying new file");
@@ -8461,12 +8361,10 @@ public class FrmMain : Form
 		}
 		catch (Exception ex9)
 		{
-			ProjectData.SetProjectError(ex9);
 			Exception ex10 = ex9;
 			ComboHomless.Text = "Disabled";
 			Interaction.MsgBox("Could not copy " + Application.StartupPath + "\\Homeless\\Home2-Win64-Shipping.exe to " + OculusPath + "Support\\oculus-worlds\\Home2\\Binaries\\Win64\\Home2-Win64-Shipping.exe\r\n\r\n" + ex10.Message, MsgBoxStyle.Exclamation);
 			Log.WriteToLog("Could not copy " + Application.StartupPath + "\\Homeless\\Home2-Win64-Shipping.exe to " + OculusPath + "Support\\oculus-worlds\\Home2\\Binaries\\Win64\\Home2-Win64-Shipping.exe: " + ex10.Message);
-			ProjectData.ClearProjectError();
 			return;
 		}
 		try
@@ -8494,12 +8392,10 @@ public class FrmMain : Form
 		}
 		catch (Exception ex11)
 		{
-			ProjectData.SetProjectError(ex11);
 			Exception ex12 = ex11;
 			ComboHomless.Text = "Disabled";
 			Interaction.MsgBox("Could not copy music to " + Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData) + "\\OculusTrayTool\\Music\\\r\n\r\n" + ex12.Message, MsgBoxStyle.Exclamation);
 			Log.WriteToLog("Could not copy music to " + Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData) + "\\OculusTrayTool\\Music\\: " + ex12.Message);
-			ProjectData.ClearProjectError();
 			return;
 		}
 		Log.WriteToLog("Installation complete");
@@ -8561,11 +8457,9 @@ public class FrmMain : Form
 			}
 			catch (Exception ex)
 			{
-				ProjectData.SetProjectError(ex);
 				Exception ex2 = ex;
 				ComboHomless.Text = "Enabled";
 				Log.WriteToLog("UninstallHomeless: " + ex2.Message);
-				ProjectData.ClearProjectError();
 			}
 			Log.WriteToLog("Uninstall complete");
 			MySettingsProperty.Settings.HomelessEnabled = ComboHomless.SelectedIndex;
@@ -8573,12 +8467,10 @@ public class FrmMain : Form
 		}
 		catch (Exception ex3)
 		{
-			ProjectData.SetProjectError(ex3);
 			Exception ex4 = ex3;
 			ComboHomless.Text = "Enabled";
 			Interaction.MsgBox("Could not rename " + OculusPath + "Support\\oculus-worlds\\Home2\\Binaries\\Win64\\Home2-Win64-Shipping.exe_ORG\r\n\r\n" + ex4.Message, MsgBoxStyle.Exclamation);
 			Log.WriteToLog("Could not rename " + OculusPath + "Support\\oculus-worlds\\Home2\\Binaries\\Win64\\Home2-Win64-Shipping.exe_ORG: " + ex4.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -8624,10 +8516,8 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("Restore Home: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 		if (MySettingsProperty.Settings.SendHomeToTray)
 		{
@@ -8657,10 +8547,8 @@ public class FrmMain : Form
 					}
 					catch (Exception ex)
 					{
-						ProjectData.SetProjectError(ex);
 						Exception ex2 = ex;
 						Log.WriteToLog("Could not launch " + OculusPath + "Support\\oculus-diagnostics\\OculusMirror.exe: " + ex2.Message);
-						ProjectData.ClearProjectError();
 					}
 					MinMaxApp.MaximizeApp("OculusMirror");
 				}
@@ -8853,10 +8741,8 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("Restore Home: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -8974,12 +8860,10 @@ public class FrmMain : Form
 				}
 				catch (Exception ex)
 				{
-					ProjectData.SetProjectError(ex);
 					Exception ex2 = ex;
 					Log.WriteToLog("Termination request for " + runningapp_displayname + "(" + runningAppExe + ") with PID " + Conversions.ToString(pid) + " failed: " + ex2.Message);
 					AddToListboxAndScroll("Termination request for " + runningapp_displayname + " with PID " + Conversions.ToString(pid) + " failed: " + ex2.Message);
 					pid = 0;
-					ProjectData.ClearProjectError();
 				}
 			}
 			if (Operators.CompareString(value, "Next HUD", TextCompare: false) == 0)
@@ -9491,12 +9375,10 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Cursor = Cursors.Default;
 			Log.WriteToLog("Could not set registry values for Quest Link: " + ex2.Message);
 			Interaction.MsgBox(ex2.Message, MsgBoxStyle.Critical, "Error setting registry values");
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -9585,10 +9467,8 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("Could not read Link values from registry: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -9764,13 +9644,11 @@ public class FrmMain : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			AddToListboxAndScroll("* Exception: " + ex2.Message);
 			hasWarning = true;
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
-			ProjectData.ClearProjectError();
 		}
 	}
 

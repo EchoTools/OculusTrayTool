@@ -89,10 +89,8 @@ internal sealed class GetDevices
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("GetAllAudioDevices: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -167,7 +165,6 @@ internal sealed class GetDevices
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			if (Operators.CompareString(ex2.HResult.ToString(), "-2147023728", TextCompare: false) == 0)
 			{
@@ -182,7 +179,6 @@ internal sealed class GetDevices
 			{
 				Log.WriteToLog("GetAllMicDevices: " + ex2.Message + " (" + ex2.HResult + ")");
 			}
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -196,11 +192,9 @@ internal sealed class GetDevices
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("GetDefaultMicDevice: " + ex2.Message);
 			result = "";
-			ProjectData.ClearProjectError();
 		}
 		return result;
 	}
@@ -215,11 +209,9 @@ internal sealed class GetDevices
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("GetDefaultMicDeviceName: " + ex2.Message);
 			result = "";
-			ProjectData.ClearProjectError();
 		}
 		return result;
 	}
@@ -234,11 +226,9 @@ internal sealed class GetDevices
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("GetDefaultAudioDevice: " + ex2.Message);
 			result = "";
-			ProjectData.ClearProjectError();
 		}
 		return result;
 	}
@@ -253,11 +243,9 @@ internal sealed class GetDevices
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("GetDefaultAudioDeviceName: " + ex2.Message);
 			result = "";
-			ProjectData.ClearProjectError();
 		}
 		return result;
 	}
@@ -272,11 +260,9 @@ internal sealed class GetDevices
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("GetDefaultAudioCommDevice: " + ex2.Message);
 			result = "";
-			ProjectData.ClearProjectError();
 		}
 		return result;
 	}
@@ -291,11 +277,9 @@ internal sealed class GetDevices
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("GetDefaultAudioCommDeviceName: " + ex2.Message);
 			result = "";
-			ProjectData.ClearProjectError();
 		}
 		return result;
 	}
@@ -310,11 +294,9 @@ internal sealed class GetDevices
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("GetDefaultMiCommDevice: " + ex2.Message);
 			result = "";
-			ProjectData.ClearProjectError();
 		}
 		return result;
 	}
@@ -329,11 +311,9 @@ internal sealed class GetDevices
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("GetDefaultMiCommDeviceName: " + ex2.Message);
 			result = "";
-			ProjectData.ClearProjectError();
 		}
 		return result;
 	}

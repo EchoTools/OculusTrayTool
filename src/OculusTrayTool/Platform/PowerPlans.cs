@@ -49,13 +49,11 @@ internal sealed class PowerPlans
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			FrmMain.fmain.AddToListboxAndScroll("* Exception in GetActivePowerPlan(): " + ex2.Message);
 			MyProject.Forms.FrmMain.hasWarning = true;
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -96,13 +94,11 @@ internal sealed class PowerPlans
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			FrmMain.fmain.AddToListboxAndScroll("* Exception in GetPowerPlans(): " + ex2.Message);
 			MyProject.Forms.FrmMain.hasWarning = true;
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -168,14 +164,12 @@ internal sealed class PowerPlans
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			FrmMain.fmain.AddToListboxAndScroll("* Exception in GetSetUsbSuspend(): " + ex2.Message);
 			MyProject.Forms.FrmMain.hasWarning = true;
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
 			Control.CheckForIllegalCrossThreadCalls = true;
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -208,7 +202,6 @@ internal sealed class PowerPlans
 			}
 			catch (Exception ex)
 			{
-				ProjectData.SetProjectError(ex);
 				Exception ex2 = ex;
 				try
 				{
@@ -221,13 +214,10 @@ internal sealed class PowerPlans
 				}
 				catch (Exception ex3)
 				{
-					ProjectData.SetProjectError(ex3);
 					Exception ex4 = ex3;
 					StackTrace stackTrace = new StackTrace(ex4, fNeedFileInfo: true);
 					Log.WriteToLog("Set Powerplan failed: " + ex4.ToString() + stackTrace.ToString());
-					ProjectData.ClearProjectError();
 				}
-				ProjectData.ClearProjectError();
 			}
 			MySettingsProperty.Settings.PowerPlanCurrent = name;
 			MySettingsProperty.Settings.Save();
@@ -235,12 +225,10 @@ internal sealed class PowerPlans
 		}
 		catch (Exception ex5)
 		{
-			ProjectData.SetProjectError(ex5);
 			Exception ex6 = ex5;
 			StackTrace stackTrace2 = new StackTrace(ex6, fNeedFileInfo: true);
 			Log.WriteToLog("SetActivePowerPlan: " + ex6.ToString() + stackTrace2.ToString());
 			FrmMain.fmain.PowerPlanTimer.Start();
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -316,13 +304,11 @@ internal sealed class PowerPlans
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			FrmMain.fmain.AddToListboxAndScroll("* Exception in CheckPowerState(): " + ex2.Message);
 			MyProject.Forms.FrmMain.hasWarning = true;
 			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
 			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
-			ProjectData.ClearProjectError();
 		}
 	}
 }

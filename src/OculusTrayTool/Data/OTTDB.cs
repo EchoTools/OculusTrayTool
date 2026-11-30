@@ -80,10 +80,8 @@ internal sealed class OTTDB
 						}
 						catch (Exception ex)
 						{
-							ProjectData.SetProjectError(ex);
 							Exception ex2 = ex;
 							Log.WriteToLog("Error creating table 'ignoredApps': " + ex2.Message);
-							ProjectData.ClearProjectError();
 						}
 					}
 				}
@@ -102,10 +100,8 @@ internal sealed class OTTDB
 						}
 						catch (Exception ex3)
 						{
-							ProjectData.SetProjectError(ex3);
 							Exception ex4 = ex3;
 							Log.WriteToLog("Error creating table 'knownApps': " + ex4.Message);
-							ProjectData.ClearProjectError();
 						}
 					}
 				}
@@ -124,10 +120,8 @@ internal sealed class OTTDB
 						}
 						catch (Exception ex5)
 						{
-							ProjectData.SetProjectError(ex5);
 							Exception ex6 = ex5;
 							Log.WriteToLog("Error creating table 'profiles': " + ex6.Message);
-							ProjectData.ClearProjectError();
 						}
 					}
 					else
@@ -144,10 +138,8 @@ internal sealed class OTTDB
 						}
 						catch (Exception ex7)
 						{
-							ProjectData.SetProjectError(ex7);
 							Exception ex8 = ex7;
 							Log.WriteToLog("Error adding missing column 'ASWDelay': " + ex8.Message);
-							ProjectData.ClearProjectError();
 						}
 						try
 						{
@@ -161,10 +153,8 @@ internal sealed class OTTDB
 						}
 						catch (Exception ex9)
 						{
-							ProjectData.SetProjectError(ex9);
 							Exception ex10 = ex9;
 							Log.WriteToLog("Error adding missing column 'CPUDelay': " + ex10.Message);
-							ProjectData.ClearProjectError();
 						}
 						try
 						{
@@ -178,10 +168,8 @@ internal sealed class OTTDB
 						}
 						catch (Exception ex11)
 						{
-							ProjectData.SetProjectError(ex11);
 							Exception ex12 = ex11;
 							Log.WriteToLog("Error adding missing column 'Mirror': " + ex12.Message);
-							ProjectData.ClearProjectError();
 						}
 						try
 						{
@@ -195,10 +183,8 @@ internal sealed class OTTDB
 						}
 						catch (Exception ex13)
 						{
-							ProjectData.SetProjectError(ex13);
 							Exception ex14 = ex13;
 							Log.WriteToLog("Error adding missing column 'GPUScaling': " + ex14.Message);
-							ProjectData.ClearProjectError();
 						}
 						try
 						{
@@ -212,10 +198,8 @@ internal sealed class OTTDB
 						}
 						catch (Exception ex15)
 						{
-							ProjectData.SetProjectError(ex15);
 							Exception ex16 = ex15;
 							Log.WriteToLog("Error adding missing column 'Comment': " + ex16.Message);
-							ProjectData.ClearProjectError();
 						}
 						try
 						{
@@ -229,10 +213,8 @@ internal sealed class OTTDB
 						}
 						catch (Exception ex17)
 						{
-							ProjectData.SetProjectError(ex17);
 							Exception ex18 = ex17;
 							Log.WriteToLog("Error adding missing column 'FOV': " + ex18.Message);
-							ProjectData.ClearProjectError();
 						}
 						try
 						{
@@ -246,10 +228,8 @@ internal sealed class OTTDB
 						}
 						catch (Exception ex19)
 						{
-							ProjectData.SetProjectError(ex19);
 							Exception ex20 = ex19;
 							Log.WriteToLog("Error adding missing column 'ForceMipMap': " + ex20.Message);
-							ProjectData.ClearProjectError();
 						}
 						try
 						{
@@ -263,10 +243,8 @@ internal sealed class OTTDB
 						}
 						catch (Exception ex21)
 						{
-							ProjectData.SetProjectError(ex21);
 							Exception ex22 = ex21;
 							Log.WriteToLog("Error adding missing column 'OffsetMipMap': " + ex22.Message);
-							ProjectData.ClearProjectError();
 						}
 						try
 						{
@@ -280,10 +258,8 @@ internal sealed class OTTDB
 						}
 						catch (Exception ex23)
 						{
-							ProjectData.SetProjectError(ex23);
 							Exception ex24 = ex23;
 							Log.WriteToLog("Error adding missing column 'Enabled': " + ex24.Message);
-							ProjectData.ClearProjectError();
 						}
 					}
 				}
@@ -302,10 +278,8 @@ internal sealed class OTTDB
 						}
 						catch (Exception ex25)
 						{
-							ProjectData.SetProjectError(ex25);
 							Exception ex26 = ex25;
 							Log.WriteToLog("Error creating table 'hiddenApps': " + ex26.Message);
-							ProjectData.ClearProjectError();
 						}
 					}
 				}
@@ -324,10 +298,8 @@ internal sealed class OTTDB
 						}
 						catch (Exception ex27)
 						{
-							ProjectData.SetProjectError(ex27);
 							Exception ex28 = ex27;
 							Log.WriteToLog("Error creating table 'customVoice': " + ex28.Message);
-							ProjectData.ClearProjectError();
 						}
 					}
 				}
@@ -346,10 +318,8 @@ internal sealed class OTTDB
 						}
 						catch (Exception ex29)
 						{
-							ProjectData.SetProjectError(ex29);
 							Exception ex30 = ex29;
 							Log.WriteToLog("Error creating table 'includedApps': " + ex30.Message);
-							ProjectData.ClearProjectError();
 						}
 					}
 				}
@@ -367,10 +337,8 @@ internal sealed class OTTDB
 					}
 					catch (Exception ex31)
 					{
-						ProjectData.SetProjectError(ex31);
 						Exception ex32 = ex31;
 						Log.WriteToLog("Error creating table 'LinkPresets': " + ex32.Message);
-						ProjectData.ClearProjectError();
 					}
 				}
 				try
@@ -385,10 +353,8 @@ internal sealed class OTTDB
 				}
 				catch (Exception ex33)
 				{
-					ProjectData.SetProjectError(ex33);
 					Exception ex34 = ex33;
 					Log.WriteToLog("Error adding missing column 'Bitrate': " + ex34.Message);
-					ProjectData.ClearProjectError();
 				}
 				try
 				{
@@ -402,10 +368,8 @@ internal sealed class OTTDB
 				}
 				catch (Exception ex35)
 				{
-					ProjectData.SetProjectError(ex35);
 					Exception ex36 = ex35;
 					Log.WriteToLog("Error adding missing column 'Sharpening': " + ex36.Message);
-					ProjectData.ClearProjectError();
 				}
 				try
 				{
@@ -419,20 +383,16 @@ internal sealed class OTTDB
 				}
 				catch (Exception ex37)
 				{
-					ProjectData.SetProjectError(ex37);
 					Exception ex38 = ex37;
 					Log.WriteToLog("Error adding missing column 'DBR': " + ex38.Message);
-					ProjectData.ClearProjectError();
 				}
 			}
 			Log.WriteToLog("Database is open for business");
 		}
 		catch (Exception ex39)
 		{
-			ProjectData.SetProjectError(ex39);
 			Exception ex40 = ex39;
 			Log.WriteToLog("OpenOttDb " + ex40.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -607,10 +567,8 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("GetProfiles(): " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -641,10 +599,8 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("AddProfile: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -668,10 +624,8 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("UpdateProfile: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -688,10 +642,8 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("RemoveProfile: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -709,10 +661,8 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("RemoveAllProfiles: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -727,10 +677,8 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("HideApp: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -745,10 +693,8 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("UnHideApp: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -885,10 +831,8 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("AddKnownApp: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -902,10 +846,8 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("AddIgnoreApp: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -919,10 +861,8 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("AddIncludedApp: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -942,10 +882,8 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("UpdateProfile: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 		return result;
 	}
@@ -960,10 +898,8 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("AddLinkPreset: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -983,10 +919,8 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("GetLinkPresetValueByName: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 		return result;
 	}
@@ -1007,10 +941,8 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("GetLinkPresetValueByValues: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 		return result;
 	}
@@ -1027,10 +959,8 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("RemoveLinkPresetValueByName: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 		string result = default;
 		return result;
@@ -1077,10 +1007,8 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("GetLinkPresetCurve: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 		List<string> result = default;
 		return result;
@@ -1130,13 +1058,11 @@ internal sealed class OTTDB
 			}
 			catch (Exception ex)
 			{
-				ProjectData.SetProjectError(ex);
 				Exception ex2 = ex;
 				if (Globals.dbg)
 				{
 					Log.WriteToLog("Table 'knownApps' does not exist yet, ignoring");
 				}
-				ProjectData.ClearProjectError();
 			}
 			try
 			{
@@ -1179,13 +1105,11 @@ internal sealed class OTTDB
 			}
 			catch (Exception ex3)
 			{
-				ProjectData.SetProjectError(ex3);
 				Exception ex4 = ex3;
 				if (Globals.dbg)
 				{
 					Log.WriteToLog("Table 'profiles' does not exist!");
 				}
-				ProjectData.ClearProjectError();
 			}
 			try
 			{
@@ -1213,13 +1137,11 @@ internal sealed class OTTDB
 			}
 			catch (Exception ex5)
 			{
-				ProjectData.SetProjectError(ex5);
 				Exception ex6 = ex5;
 				if (Globals.dbg)
 				{
 					Log.WriteToLog("Table 'profiles' does not exist!");
 				}
-				ProjectData.ClearProjectError();
 			}
 			if (num > 0)
 			{
@@ -1237,13 +1159,11 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex7)
 		{
-			ProjectData.SetProjectError(ex7);
 			Exception ex8 = ex7;
 			ott_cnn.Close();
 			MySettingsProperty.Settings.DBCheck = false;
 			MySettingsProperty.Settings.Save();
 			Log.WriteToLog("CheckDB: " + ex8.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 

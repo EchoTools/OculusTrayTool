@@ -1018,11 +1018,9 @@ public class FrmSetFallback : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("Error setting Audio fallback device: " + ex2.Message);
 			Interaction.MsgBox("Error setting Audio fallback device: " + ex2.Message, MsgBoxStyle.Critical, "Error");
-			ProjectData.ClearProjectError();
 		}
 		Close();
 	}

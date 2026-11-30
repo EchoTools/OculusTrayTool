@@ -1284,10 +1284,8 @@ public class frmEditAllSelected : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("Update all selected profiles: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 		Cursor = Cursors.Default;
 		Close();

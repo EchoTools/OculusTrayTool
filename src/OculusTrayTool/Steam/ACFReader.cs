@@ -40,11 +40,9 @@ public class ACFReader
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("TryProcessFolder: " + ex2.Message);
 			result = false;
-			ProjectData.ClearProjectError();
 			goto IL_007a;
 		}
 		result = true;
@@ -81,11 +79,9 @@ public class ACFReader
 			}
 			catch (Exception ex)
 			{
-				ProjectData.SetProjectError(ex);
 				Exception ex2 = ex;
 				Log.WriteToLog("TryProcessFile: " + ex2.Message);
 				result = false;
-				ProjectData.ClearProjectError();
 				goto IL_00c4;
 			}
 			result = true;
@@ -152,11 +148,9 @@ public class ACFReader
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("AcfToJson: " + ex2.Message);
 			result = false;
-			ProjectData.ClearProjectError();
 			goto IL_014f;
 		}
 		result = true;

@@ -1238,10 +1238,8 @@ public class frmImportSteamApps : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog(ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -1373,10 +1371,8 @@ public class frmImportSteamApps : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("ImportSelectedApps: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -1399,10 +1395,8 @@ public class frmImportSteamApps : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("RemoveSelectedApps: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -1497,10 +1491,8 @@ public class frmImportSteamApps : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("DownloadSelectedAssets: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -1527,11 +1519,9 @@ public class frmImportSteamApps : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("TryGetSelectedSteamList: " + ex2.Message);
 			result = false;
-			ProjectData.ClearProjectError();
 		}
 		return result;
 	}
@@ -1549,10 +1539,8 @@ public class frmImportSteamApps : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("Could not launch app: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -1612,10 +1600,8 @@ public class frmImportSteamApps : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("TryRemoveApp: " + ex2.Message);
-			ProjectData.ClearProjectError();
 		}
 		return result;
 	}

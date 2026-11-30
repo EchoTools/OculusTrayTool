@@ -518,11 +518,9 @@ public class frmHomeless : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("Could save settings: " + ex2.Message);
 			Interaction.MsgBox("Could save settings: " + ex2.Message, MsgBoxStyle.Critical, "Error saving settings");
-			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -564,11 +562,9 @@ public class frmHomeless : Form
 		}
 		catch (Exception ex)
 		{
-			ProjectData.SetProjectError(ex);
 			Exception ex2 = ex;
 			Log.WriteToLog("Could not add music file: " + ex2.Message);
 			Interaction.MsgBox("Could not add music file: " + ex2.Message, MsgBoxStyle.Critical, "Error adding music");
-			ProjectData.ClearProjectError();
 		}
 	}
 

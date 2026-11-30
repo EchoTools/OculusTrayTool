@@ -49,10 +49,8 @@ public struct ParentProcessUtilities
 		}
 		catch (ArgumentException ex)
 		{
-			ProjectData.SetProjectError(ex);
 			ArgumentException ex2 = ex;
 			result = null;
-			ProjectData.ClearProjectError();
 		}
 		return result;
 	}
