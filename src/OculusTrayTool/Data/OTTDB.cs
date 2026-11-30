@@ -676,7 +676,10 @@ internal sealed class OTTDB
 		try
 		{
 			SQLiteCommand sQLiteCommand = new SQLiteCommand(ott_cnn);
-			sQLiteCommand.CommandText = "insert or replace into hiddenApps (ID, DisplayName, LaunchFile, Location) values ((select ID from hiddenApps where LaunchFile = \"" + launchfile + "\" AND DisplayName = \"" + displayname + "\"), \"" + displayname + "\",\"" + launchfile + "\",\"" + location + "\")";
+			sQLiteCommand.CommandText = "insert or replace into hiddenApps (ID, DisplayName, LaunchFile, Location) values ((select ID from hiddenApps where LaunchFile = @launchfile AND DisplayName = @displayname), @displayname, @launchfile, @location)";
+			AddText(sQLiteCommand, "@launchfile", launchfile);
+			AddText(sQLiteCommand, "@displayname", displayname);
+			AddText(sQLiteCommand, "@location", location);
 			sQLiteCommand.ExecuteNonQuery();
 			Log.WriteToLog("App hidden: " + displayname);
 		}
@@ -691,7 +694,8 @@ internal sealed class OTTDB
 		try
 		{
 			SQLiteCommand sQLiteCommand = new SQLiteCommand(ott_cnn);
-			sQLiteCommand.CommandText = "DELETE from hiddenApps where DisplayName = \"" + displayname + "\"";
+			sQLiteCommand.CommandText = "DELETE from hiddenApps where DisplayName = @displayname";
+			AddText(sQLiteCommand, "@displayname", displayname);
 			sQLiteCommand.ExecuteNonQuery();
 			Log.WriteToLog("App Visible: " + displayname);
 		}
@@ -704,7 +708,10 @@ internal sealed class OTTDB
 	public static bool CheckHiddenApp(string launchfile, string displayname, string location)
 	{
 		SQLiteCommand sQLiteCommand = new SQLiteCommand(ott_cnn);
-		sQLiteCommand.CommandText = "select * from hiddenApps where DisplayName = \"" + displayname + "\" AND Location = \"" + location + "\" AND LaunchFile = \"" + launchfile + "\"";
+		sQLiteCommand.CommandText = "select * from hiddenApps where DisplayName = @displayname AND Location = @location AND LaunchFile = @launchfile";
+		AddText(sQLiteCommand, "@displayname", displayname);
+		AddText(sQLiteCommand, "@location", location);
+		AddText(sQLiteCommand, "@launchfile", launchfile);
 		if (Operators.ConditionalCompareObjectNotEqual(sQLiteCommand.ExecuteScalar(), 0, TextCompare: false))
 		{
 			return true;
@@ -777,14 +784,16 @@ internal sealed class OTTDB
 	public static void RemoveIgnoredApp(string name)
 	{
 		SQLiteCommand sQLiteCommand = new SQLiteCommand(ott_cnn);
-		sQLiteCommand.CommandText = "delete from ignoredApps where FileName = \"" + name + "\"";
+		sQLiteCommand.CommandText = "delete from ignoredApps where FileName = @filename";
+		AddText(sQLiteCommand, "@filename", name);
 		sQLiteCommand.ExecuteNonQuery();
 	}
 
 	public static void RemoveIncludedApp(string name)
 	{
 		SQLiteCommand sQLiteCommand = new SQLiteCommand(ott_cnn);
-		sQLiteCommand.CommandText = "delete from includedApps where FileName = \"" + name + "\"";
+		sQLiteCommand.CommandText = "delete from includedApps where FileName = @filename";
+		AddText(sQLiteCommand, "@filename", name);
 		sQLiteCommand.ExecuteNonQuery();
 	}
 
@@ -809,7 +818,8 @@ internal sealed class OTTDB
 	public static object GetknownAppDetails(string filename)
 	{
 		SQLiteCommand sQLiteCommand = new SQLiteCommand(ott_cnn);
-		sQLiteCommand.CommandText = "select DisplayName, LaunchFile, CompletePath, AssetFile from knownApps where FileName = \"" + filename + "\"";
+		sQLiteCommand.CommandText = "select DisplayName, LaunchFile, CompletePath, AssetFile from knownApps where FileName = @filename";
+		AddText(sQLiteCommand, "@filename", filename);
 		string result = default;
 		using (SQLiteDataReader sQLiteDataReader = sQLiteCommand.ExecuteReader())
 		{
@@ -829,7 +839,12 @@ internal sealed class OTTDB
 		try
 		{
 			SQLiteCommand sQLiteCommand = new SQLiteCommand(ott_cnn);
-			sQLiteCommand.CommandText = "insert into knownApps (FileName, DisplayName, LaunchFile, CompletePath, AssetFile) values (\"" + filename + "\",\"" + displayname + "\",\"" + launchfile + "\",\"" + completepath + "\",\"" + assetfile + "\")";
+			sQLiteCommand.CommandText = "insert into knownApps (FileName, DisplayName, LaunchFile, CompletePath, AssetFile) values (@filename, @displayname, @launchfile, @completepath, @assetfile)";
+			AddText(sQLiteCommand, "@filename", filename);
+			AddText(sQLiteCommand, "@displayname", displayname);
+			AddText(sQLiteCommand, "@launchfile", launchfile);
+			AddText(sQLiteCommand, "@completepath", completepath);
+			AddText(sQLiteCommand, "@assetfile", assetfile);
 			sQLiteCommand.ExecuteNonQuery();
 		}
 		catch (Exception ex)
@@ -843,7 +858,8 @@ internal sealed class OTTDB
 		try
 		{
 			SQLiteCommand sQLiteCommand = new SQLiteCommand(ott_cnn);
-			sQLiteCommand.CommandText = "insert into ignoredApps (FileName) values (\"" + filename + "\")";
+			sQLiteCommand.CommandText = "insert into ignoredApps (FileName) values (@filename)";
+			AddText(sQLiteCommand, "@filename", filename);
 			sQLiteCommand.ExecuteNonQuery();
 		}
 		catch (Exception ex)
@@ -857,7 +873,8 @@ internal sealed class OTTDB
 		try
 		{
 			SQLiteCommand sQLiteCommand = new SQLiteCommand(ott_cnn);
-			sQLiteCommand.CommandText = "insert into includedApps (FileName) values (\"" + filename + "\")";
+			sQLiteCommand.CommandText = "insert into includedApps (FileName) values (@filename)";
+			AddText(sQLiteCommand, "@filename", filename);
 			sQLiteCommand.ExecuteNonQuery();
 		}
 		catch (Exception ex)
