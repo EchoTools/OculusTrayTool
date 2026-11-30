@@ -11,35 +11,28 @@ public class frmStartupType : Form
 {
 	private IContainer components;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label1")]
 	private Label _Label1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("RadioButton1")]
 	private RadioButton _RadioButton1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("RadioButton2")]
 	private RadioButton _RadioButton2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("GroupBox1")]
 	private GroupBox _GroupBox1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button1")]
 	private Button _Button1;
 
 	internal virtual Label Label1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label1 = value;
@@ -48,13 +41,11 @@ public class frmStartupType : Form
 
 	internal virtual RadioButton RadioButton1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _RadioButton1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_RadioButton1 = value;
@@ -63,13 +54,11 @@ public class frmStartupType : Form
 
 	internal virtual RadioButton RadioButton2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _RadioButton2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_RadioButton2 = value;
@@ -78,13 +67,11 @@ public class frmStartupType : Form
 
 	internal virtual GroupBox GroupBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _GroupBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_GroupBox1 = value;
@@ -93,13 +80,11 @@ public class frmStartupType : Form
 
 	internal virtual Button Button1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button1_Click;

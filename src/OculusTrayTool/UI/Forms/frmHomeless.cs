@@ -16,67 +16,52 @@ public class frmHomeless : Form
 {
 	private IContainer components;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("GroupBox1")]
 	private GroupBox _GroupBox1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboMusic")]
 	private ComboBox _ComboMusic;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("NumericVolume")]
 	private NumericUpDown _NumericVolume;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label3")]
 	private Label _Label3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label2")]
 	private Label _Label2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label1")]
 	private Label _Label1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button1")]
 	private Button _Button1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button2")]
 	private Button _Button2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ColorDialog1")]
 	private ColorDialog _ColorDialog1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("BtnColor")]
 	private Button _BtnColor;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("TextBox1")]
 	private TextBox _TextBox1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("BtnBrowseMusic")]
 	private Button _BtnBrowseMusic;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("CheckBox1")]
 	private CheckBox _CheckBox1;
 
 	internal virtual GroupBox GroupBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _GroupBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_GroupBox1 = value;
@@ -85,13 +70,11 @@ public class frmHomeless : Form
 
 	internal virtual ComboBox ComboMusic
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboMusic;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ComboMusic_SelectedIndexChanged;
@@ -111,13 +94,11 @@ public class frmHomeless : Form
 
 	internal virtual NumericUpDown NumericVolume
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _NumericVolume;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_NumericVolume = value;
@@ -126,13 +107,11 @@ public class frmHomeless : Form
 
 	internal virtual Label Label3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label3 = value;
@@ -141,13 +120,11 @@ public class frmHomeless : Form
 
 	internal virtual Label Label2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label2 = value;
@@ -156,13 +133,11 @@ public class frmHomeless : Form
 
 	internal virtual Label Label1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label1 = value;
@@ -171,13 +146,11 @@ public class frmHomeless : Form
 
 	internal virtual Button Button1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button1_Click;
@@ -197,13 +170,11 @@ public class frmHomeless : Form
 
 	internal virtual Button Button2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button2_Click;
@@ -223,13 +194,11 @@ public class frmHomeless : Form
 
 	internal virtual ColorDialog ColorDialog1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ColorDialog1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ColorDialog1 = value;
@@ -238,13 +207,11 @@ public class frmHomeless : Form
 
 	internal virtual Button BtnColor
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _BtnColor;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button3_Click;
@@ -264,13 +231,11 @@ public class frmHomeless : Form
 
 	internal virtual TextBox TextBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _TextBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_TextBox1 = value;
@@ -279,13 +244,11 @@ public class frmHomeless : Form
 
 	internal virtual Button BtnBrowseMusic
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _BtnBrowseMusic;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = BtnBrowseMusic_Click;
@@ -305,13 +268,11 @@ public class frmHomeless : Form
 
 	internal virtual CheckBox CheckBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _CheckBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = CheckBox1_CheckedChanged;

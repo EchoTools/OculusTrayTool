@@ -13,19 +13,16 @@ public class frmDownloading : Form
 
 	private IContainer components;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label1")]
 	private Label _Label1;
 
 	internal virtual Label Label1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label1 = value;

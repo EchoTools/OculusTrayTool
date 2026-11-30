@@ -10,43 +10,34 @@ public class frmAddVoiceProfile : Form
 {
 	private IContainer components;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label1")]
 	private Label _Label1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("TextBox1")]
 	private TextBox _TextBox1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label2")]
 	private Label _Label2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboBox1")]
 	private ComboBox _ComboBox1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("GroupBox1")]
 	private GroupBox _GroupBox1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button1")]
 	private Button _Button1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button2")]
 	private Button _Button2;
 
 	internal virtual Label Label1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label1 = value;
@@ -55,13 +46,11 @@ public class frmAddVoiceProfile : Form
 
 	internal virtual TextBox TextBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _TextBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_TextBox1 = value;
@@ -70,13 +59,11 @@ public class frmAddVoiceProfile : Form
 
 	internal virtual Label Label2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label2 = value;
@@ -85,13 +72,11 @@ public class frmAddVoiceProfile : Form
 
 	internal virtual ComboBox ComboBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ComboBox1 = value;
@@ -100,13 +85,11 @@ public class frmAddVoiceProfile : Form
 
 	internal virtual GroupBox GroupBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _GroupBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_GroupBox1 = value;
@@ -115,13 +98,11 @@ public class frmAddVoiceProfile : Form
 
 	internal virtual Button Button1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button1_Click;
@@ -141,13 +122,11 @@ public class frmAddVoiceProfile : Form
 
 	internal virtual Button Button2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button2_Click;

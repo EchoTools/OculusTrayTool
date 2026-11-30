@@ -11,35 +11,28 @@ public class frmUpdateToast : Form
 {
 	private IContainer components;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label1")]
 	private Label _Label1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label2")]
 	private Label _Label2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Timer1")]
 	private Timer _Timer1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Timer2")]
 	private Timer _Timer2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("PictureBox2")]
 	private PictureBox _PictureBox2;
 
 	internal virtual Label Label1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Label1_Click;
@@ -59,13 +52,11 @@ public class frmUpdateToast : Form
 
 	internal virtual Label Label2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Label2_Click;
@@ -85,13 +76,11 @@ public class frmUpdateToast : Form
 
 	internal virtual Timer Timer1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Timer1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Timer1_Tick;
@@ -111,13 +100,11 @@ public class frmUpdateToast : Form
 
 	internal virtual Timer Timer2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Timer2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Timer2_Tick;
@@ -137,13 +124,11 @@ public class frmUpdateToast : Form
 
 	internal virtual PictureBox PictureBox2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _PictureBox2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_PictureBox2 = value;

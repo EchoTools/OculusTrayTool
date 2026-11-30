@@ -49,7 +49,6 @@ public class FrmMain : Form
 
 	public delegate void SetToolTipDelegate(string text, Control crtl);
 
-	[CompilerGenerated]
 	internal sealed class _Closure_0024__136_002D0
 	{
 		public string _0024VB_0024Local_fov;
@@ -84,7 +83,6 @@ public class FrmMain : Form
 		}
 	}
 
-	[CompilerGenerated]
 	internal sealed class _Closure_0024__136_002D1
 	{
 		public short _0024VB_0024Local_yRes;
@@ -184,11 +182,9 @@ public class FrmMain : Form
 
 	public List<string> OculusSoftwarePaths;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Watcher")]
 	private ManagementEventWatcher _Watcher;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("MinimizeHomeWatcher")]
 	private ManagementEventWatcher _MinimizeHomeWatcher;
 
@@ -254,7 +250,6 @@ public class FrmMain : Form
 
 	public int pid;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("kbHook")]
 	private KeyboardHook _kbHook;
 
@@ -276,671 +271,505 @@ public class FrmMain : Form
 
 	private IContainer components;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("GroupBox1")]
 	private GroupBox _GroupBox1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("CheckStartMin")]
 	private CheckBox _CheckStartMin;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("CheckStartWindows")]
 	private CheckBox _CheckStartWindows;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("NotifyIcon1")]
 	private NotifyIcon _NotifyIcon1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ButtonStartOVR")]
 	private Button _ButtonStartOVR;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("LabelServiceStatus")]
 	private Label _LabelServiceStatus;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ContextMenuStrip1")]
 	private ContextMenuStrip _ContextMenuStrip1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolStripMenuItem1")]
 	private ToolStripMenuItem _ToolStripMenuItem1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolStripMenuItem2")]
 	private ToolStripMenuItem _ToolStripMenuItem2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ListBox1")]
 	private ListBox _ListBox1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolTip")]
 	private ToolTip _ToolTip;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ButtonStopOVR")]
 	private Button _ButtonStopOVR;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("CheckStartService")]
 	private CheckBox _CheckStartService;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("CheckLaunchHome")]
 	private CheckBox _CheckLaunchHome;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("CheckStopService")]
 	private CheckBox _CheckStopService;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("GroupBox4")]
 	private GroupBox _GroupBox4;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ButtonRestartOVR")]
 	private Button _ButtonRestartOVR;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label11")]
 	private Label _Label11;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("CheckLaunchHomeTool")]
 	private CheckBox _CheckLaunchHomeTool;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("CheckCloseHome")]
 	private CheckBox _CheckCloseHome;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("CheckBoxAltTab")]
 	private CheckBox _CheckBoxAltTab;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("CheckRiftAudio")]
 	private CheckBox _CheckRiftAudio;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("OculusHomeWatcher")]
 	private System.Windows.Forms.Timer _OculusHomeWatcher;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolStripMenuItem3")]
 	private ToolStripMenuItem _ToolStripMenuItem3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolStripSeparator1")]
 	private ToolStripSeparator _ToolStripSeparator1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label8")]
 	private Label _Label8;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("CheckSpoofCPU")]
 	private CheckBox _CheckSpoofCPU;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolStripStartOVR")]
 	private ToolStripMenuItem _ToolStripStartOVR;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolStripStopOVR")]
 	private ToolStripMenuItem _ToolStripStopOVR;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolStripRestartOVR")]
 	private ToolStripMenuItem _ToolStripRestartOVR;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolStripSeparator2")]
 	private ToolStripSeparator _ToolStripSeparator2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("GroupBox6")]
 	private GroupBox _GroupBox6;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ContextMenuStrip2")]
 	private ContextMenuStrip _ContextMenuStrip2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolStripMenuItem4")]
 	private ToolStripMenuItem _ToolStripMenuItem4;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("NotificationTimer")]
 	private System.Windows.Forms.Timer _NotificationTimer;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("DotNetBarTabcontrol1")]
 	private DotNetBarTabcontrol _DotNetBarTabcontrol1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("TabPage1")]
 	private TabPage _TabPage1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label6")]
 	private Label _Label6;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("BtnVoice")]
 	private Button _BtnVoice;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label1")]
 	private Label _Label1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboSSstart")]
 	private ComboBox _ComboSSstart;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("BtnProfiles")]
 	private Button _BtnProfiles;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label7")]
 	private Label _Label7;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboVoice")]
 	private ComboBox _ComboVoice;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("TabPage2")]
 	private TabPage _TabPage2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("HotKeysCheckBox")]
 	private CheckBox _HotKeysCheckBox;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("TabPage3")]
 	private TabPage _TabPage3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("GroupBox2")]
 	private GroupBox _GroupBox2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboUSBsusp")]
 	private ComboBox _ComboUSBsusp;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label2")]
 	private Label _Label2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboPowerPlanStart")]
 	private ComboBox _ComboPowerPlanStart;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("TabPage4")]
 	private TabPage _TabPage4;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("TabPage5")]
 	private TabPage _TabPage5;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("TabPage6")]
 	private TabPage _TabPage6;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("CheckMinimizeOnX")]
 	private CheckBox _CheckMinimizeOnX;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("GroupBox9")]
 	private GroupBox _GroupBox9;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("GroupBox14")]
 	private GroupBox _GroupBox14;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("DbLayoutPanel2")]
 	private DBLayoutPanel _DbLayoutPanel2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("DbLayoutPanel4")]
 	private DBLayoutPanel _DbLayoutPanel4;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("DbLayoutPanel5")]
 	private DBLayoutPanel _DbLayoutPanel5;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("TrackBar1")]
 	private TrackBar _TrackBar1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label14")]
 	private Label _Label14;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("DbLayoutPanel6")]
 	private DBLayoutPanel _DbLayoutPanel6;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("DbLayoutPanel7")]
 	private DBLayoutPanel _DbLayoutPanel7;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("DbLayoutPanel8")]
 	private DBLayoutPanel _DbLayoutPanel8;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("GroupBox3")]
 	private GroupBox _GroupBox3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ImageList1")]
 	private ImageList _ImageList1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("HometoTrayTimer")]
 	private System.Windows.Forms.Timer _HometoTrayTimer;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("CheckSendHomeToTray")]
 	private CheckBox _CheckSendHomeToTray;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("CheckSendHomeToTrayOnStart")]
 	private CheckBox _CheckSendHomeToTrayOnStart;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("TabPage7")]
 	private TabPage _TabPage7;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("GroupBox7")]
 	private GroupBox _GroupBox7;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("DbLayoutPanel1")]
 	private DBLayoutPanel _DbLayoutPanel1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button4")]
 	private Button _Button4;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("CheckStartWatcher")]
 	private CheckBox _CheckStartWatcher;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button1")]
 	private Button _Button1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button5")]
 	private Button _Button5;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("CheckSensorPower")]
 	private CheckBox _CheckSensorPower;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboPowerPlanExit")]
 	private ComboBox _ComboPowerPlanExit;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label22")]
 	private Label _Label22;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("BtnConfigureAudio")]
 	private Button _BtnConfigureAudio;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboApplyPlan")]
 	private ComboBox _ComboApplyPlan;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label4")]
 	private Label _Label4;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label23")]
 	private Label _Label23;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label3")]
 	private Label _Label3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("LabelVer")]
 	private Label _LabelVer;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label12")]
 	private Label _Label12;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button9")]
 	private Button _Button9;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button8")]
 	private Button _Button8;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("LabelDownloadStatus")]
 	private Label _LabelDownloadStatus;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("PictureBox2")]
 	private PictureBox _PictureBox2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("CheckBoxCheckForUpdates")]
 	private CheckBox _CheckBoxCheckForUpdates;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label5")]
 	private Label _Label5;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label15")]
 	private Label _Label15;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("NumericFOVh")]
 	private NumericUpDown _NumericFOVh;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button2")]
 	private Button _Button2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label16")]
 	private Label _Label16;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboHomless")]
 	private ComboBox _ComboHomless;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("BtnHomless")]
 	private Button _BtnHomless;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("UpdateTimer")]
 	private System.Windows.Forms.Timer _UpdateTimer;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolStripMenuShowHome")]
 	private ToolStripMenuItem _ToolStripMenuShowHome;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label9")]
 	private Label _Label9;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboVisualHUD")]
 	private ComboBox _ComboVisualHUD;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label17")]
 	private Label _Label17;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboMirrorHome")]
 	private ComboBox _ComboMirrorHome;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("CheckRestartSleep")]
 	private CheckBox _CheckRestartSleep;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("BtnSteamImport")]
 	private Button _BtnSteamImport;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("NotifyIcon3")]
 	private NotifyIcon _NotifyIcon3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("BtnConfigureHotKeys")]
 	private Button _BtnConfigureHotKeys;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ClearLogToolStripMenuItem")]
 	private ToolStripMenuItem _ClearLogToolStripMenuItem;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("OpenLogToolStripMenuItem")]
 	private ToolStripMenuItem _OpenLogToolStripMenuItem;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label18")]
 	private Label _Label18;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label24")]
 	private Label _Label24;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label25")]
 	private Label _Label25;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label26")]
 	private Label _Label26;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label27")]
 	private Label _Label27;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label28")]
 	private Label _Label28;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label29")]
 	private Label _Label29;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("BtnLibrary")]
 	private Button _BtnLibrary;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("PowerPlanTimer")]
 	private System.Windows.Forms.Timer _PowerPlanTimer;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("TabPage8")]
 	private TabPage _TabPage8;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("GroupBox5")]
 	private GroupBox _GroupBox5;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label10")]
 	private Label _Label10;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboBox3")]
 	private ComboBox _ComboBox3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboBox2")]
 	private ComboBox _ComboBox2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label31")]
 	private Label _Label31;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label30")]
 	private Label _Label30;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboBox4")]
 	private ComboBox _ComboBox4;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label32")]
 	private Label _Label32;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button10")]
 	private Button _Button10;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button11")]
 	private Button _Button11;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("DbLayoutPanel3")]
 	private DBLayoutPanel _DbLayoutPanel3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button12")]
 	private Button _Button12;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("BtnRemoveAllProfiles")]
 	private Button _BtnRemoveAllProfiles;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboBox1")]
 	private ComboBox _ComboBox1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label35")]
 	private Label _Label35;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboBox5")]
 	private ComboBox _ComboBox5;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("SplitContainer1")]
 	private SplitContainer _SplitContainer1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("NumericFOVv")]
 	private NumericUpDown _NumericFOVv;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label36")]
 	private Label _Label36;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboBox6")]
 	private ComboBox _ComboBox6;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label19")]
 	private Label _Label19;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboOVRPrio")]
 	private ComboBox _ComboOVRPrio;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button3")]
 	private Button _Button3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label20")]
 	private Label _Label20;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboBox7")]
 	private ComboBox _ComboBox7;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label21")]
 	private Label _Label21;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button6")]
 	private Button _Button6;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("PictureBox3")]
 	private PictureBox _PictureBox3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label34")]
 	private Label _Label34;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label33")]
 	private Label _Label33;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboBox8")]
 	private ComboBox _ComboBox8;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label37")]
 	private Label _Label37;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboBox9")]
 	private ComboBox _ComboBox9;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label38")]
 	private Label _Label38;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboBox10")]
 	private ComboBox _ComboBox10;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboBox11")]
 	private ComboBox _ComboBox11;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label39")]
 	private Label _Label39;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("PictureBox6")]
 	private PictureBox _PictureBox6;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("PictureBox5")]
 	private PictureBox _PictureBox5;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("PictureBox4")]
 	private PictureBox _PictureBox4;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("PictureBox7")]
 	private PictureBox _PictureBox7;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("PictureBox8")]
 	private PictureBox _PictureBox8;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("CheckStopServiceHome")]
 	private CheckBox _CheckStopServiceHome;
 
 	protected virtual ManagementEventWatcher Watcher
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Watcher;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventArrivedEventHandler value2 = Watcher_EventArrived;
@@ -960,13 +789,11 @@ public class FrmMain : Form
 
 	public virtual ManagementEventWatcher MinimizeHomeWatcher
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _MinimizeHomeWatcher;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventArrivedEventHandler value2 = MinimizeHomeWatcher_EventArrived;
@@ -986,13 +813,11 @@ public class FrmMain : Form
 
 	public virtual KeyboardHook kbHook
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _kbHook;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			KeyboardHook.KeyDownEventHandler obj = kbHook_KeyDown;
@@ -1013,13 +838,11 @@ public class FrmMain : Form
 
 	internal virtual GroupBox GroupBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _GroupBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_GroupBox1 = value;
@@ -1028,13 +851,11 @@ public class FrmMain : Form
 
 	internal virtual CheckBox CheckStartMin
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _CheckStartMin;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = CheckStartMin_CheckedChanged;
@@ -1054,13 +875,11 @@ public class FrmMain : Form
 
 	internal virtual CheckBox CheckStartWindows
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _CheckStartWindows;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = CheckStartWindows_CheckedChanged;
@@ -1080,13 +899,11 @@ public class FrmMain : Form
 
 	internal virtual NotifyIcon NotifyIcon1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _NotifyIcon1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = NotifyIcon1_DoubleClick;
@@ -1106,13 +923,11 @@ public class FrmMain : Form
 
 	internal virtual Button ButtonStartOVR
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ButtonStartOVR;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ButtonStartOVR_Click;
@@ -1132,13 +947,11 @@ public class FrmMain : Form
 
 	internal virtual Label LabelServiceStatus
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _LabelServiceStatus;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_LabelServiceStatus = value;
@@ -1147,13 +960,11 @@ public class FrmMain : Form
 
 	internal virtual ContextMenuStrip ContextMenuStrip1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ContextMenuStrip1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ContextMenuStrip1 = value;
@@ -1162,13 +973,11 @@ public class FrmMain : Form
 
 	internal virtual ToolStripMenuItem ToolStripMenuItem1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolStripMenuItem1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ToolStripMenuItem1_Click;
@@ -1188,13 +997,11 @@ public class FrmMain : Form
 
 	internal virtual ToolStripMenuItem ToolStripMenuItem2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolStripMenuItem2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ToolStripMenuItem2_Click;
@@ -1214,13 +1021,11 @@ public class FrmMain : Form
 
 	internal virtual ListBox ListBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ListBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ListBox1 = value;
@@ -1229,13 +1034,11 @@ public class FrmMain : Form
 
 	internal virtual ToolTip ToolTip
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolTip;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ToolTip = value;
@@ -1244,13 +1047,11 @@ public class FrmMain : Form
 
 	internal virtual Button ButtonStopOVR
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ButtonStopOVR;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ButtonStopOVR_Click;
@@ -1270,13 +1071,11 @@ public class FrmMain : Form
 
 	internal virtual CheckBox CheckStartService
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _CheckStartService;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = CheckStartService_CheckedChanged;
@@ -1296,13 +1095,11 @@ public class FrmMain : Form
 
 	internal virtual CheckBox CheckLaunchHome
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _CheckLaunchHome;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = CheckLaunchHome_CheckedChanged;
@@ -1322,13 +1119,11 @@ public class FrmMain : Form
 
 	internal virtual CheckBox CheckStopService
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _CheckStopService;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = CheckStopService_CheckedChanged;
@@ -1348,13 +1143,11 @@ public class FrmMain : Form
 
 	internal virtual GroupBox GroupBox4
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _GroupBox4;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_GroupBox4 = value;
@@ -1363,13 +1156,11 @@ public class FrmMain : Form
 
 	internal virtual Button ButtonRestartOVR
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ButtonRestartOVR;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ButtonRestartOVR_Click;
@@ -1389,13 +1180,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label11
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label11;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label11 = value;
@@ -1404,13 +1193,11 @@ public class FrmMain : Form
 
 	internal virtual CheckBox CheckLaunchHomeTool
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _CheckLaunchHomeTool;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = CheckLaunchHomeTool_CheckedChanged;
@@ -1430,13 +1217,11 @@ public class FrmMain : Form
 
 	internal virtual CheckBox CheckCloseHome
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _CheckCloseHome;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = CheckCloseHome_CheckedChanged;
@@ -1456,13 +1241,11 @@ public class FrmMain : Form
 
 	internal virtual CheckBox CheckBoxAltTab
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _CheckBoxAltTab;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = CheckBoxAltTab_CheckedChanged;
@@ -1482,13 +1265,11 @@ public class FrmMain : Form
 
 	internal virtual CheckBox CheckRiftAudio
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _CheckRiftAudio;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = CheckRiftAudio_CheckedChanged;
@@ -1508,13 +1289,11 @@ public class FrmMain : Form
 
 	internal virtual System.Windows.Forms.Timer OculusHomeWatcher
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _OculusHomeWatcher;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = OculusHomeWatcher_Tick;
@@ -1534,13 +1313,11 @@ public class FrmMain : Form
 
 	internal virtual ToolStripMenuItem ToolStripMenuItem3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolStripMenuItem3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ToolStripMenuItem3_Click;
@@ -1560,13 +1337,11 @@ public class FrmMain : Form
 
 	internal virtual ToolStripSeparator ToolStripSeparator1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolStripSeparator1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ToolStripSeparator1 = value;
@@ -1575,13 +1350,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label8
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label8;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label8 = value;
@@ -1590,13 +1363,11 @@ public class FrmMain : Form
 
 	internal virtual CheckBox CheckSpoofCPU
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _CheckSpoofCPU;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = CheckSpoofCPU_CheckedChanged;
@@ -1616,13 +1387,11 @@ public class FrmMain : Form
 
 	internal virtual ToolStripMenuItem ToolStripStartOVR
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolStripStartOVR;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ToolStripStartOVR_Click;
@@ -1642,13 +1411,11 @@ public class FrmMain : Form
 
 	internal virtual ToolStripMenuItem ToolStripStopOVR
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolStripStopOVR;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ToolStripMenuItem5_Click;
@@ -1668,13 +1435,11 @@ public class FrmMain : Form
 
 	internal virtual ToolStripMenuItem ToolStripRestartOVR
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolStripRestartOVR;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ToolStripMenuItem6_Click;
@@ -1694,13 +1459,11 @@ public class FrmMain : Form
 
 	internal virtual ToolStripSeparator ToolStripSeparator2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolStripSeparator2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ToolStripSeparator2 = value;
@@ -1709,13 +1472,11 @@ public class FrmMain : Form
 
 	internal virtual GroupBox GroupBox6
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _GroupBox6;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_GroupBox6 = value;
@@ -1724,13 +1485,11 @@ public class FrmMain : Form
 
 	internal virtual ContextMenuStrip ContextMenuStrip2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ContextMenuStrip2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ContextMenuStrip2 = value;
@@ -1739,13 +1498,11 @@ public class FrmMain : Form
 
 	internal virtual ToolStripMenuItem ToolStripMenuItem4
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolStripMenuItem4;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ToolStripMenuItem4_Click;
@@ -1765,13 +1522,11 @@ public class FrmMain : Form
 
 	internal virtual System.Windows.Forms.Timer NotificationTimer
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _NotificationTimer;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = NotificationTimer_Tick;
@@ -1791,13 +1546,11 @@ public class FrmMain : Form
 
 	internal virtual DotNetBarTabcontrol DotNetBarTabcontrol1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _DotNetBarTabcontrol1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = DotNetBarTabcontrol1_SelectedIndexChanged;
@@ -1817,13 +1570,11 @@ public class FrmMain : Form
 
 	internal virtual TabPage TabPage1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _TabPage1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_TabPage1 = value;
@@ -1832,13 +1583,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label6
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label6;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label6 = value;
@@ -1847,13 +1596,11 @@ public class FrmMain : Form
 
 	internal virtual Button BtnVoice
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _BtnVoice;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = BtnVoice_Click;
@@ -1873,13 +1620,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label1 = value;
@@ -1888,13 +1633,11 @@ public class FrmMain : Form
 
 	internal virtual ComboBox ComboSSstart
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboSSstart;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ComboSSstart_SelectedIndexChanged;
@@ -1917,13 +1660,11 @@ public class FrmMain : Form
 
 	internal virtual Button BtnProfiles
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _BtnProfiles;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = BtnProfiles_Click;
@@ -1943,13 +1684,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label7
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label7;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label7 = value;
@@ -1958,13 +1697,11 @@ public class FrmMain : Form
 
 	internal virtual ComboBox ComboVoice
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboVoice;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ComboVoice_SelectedIndexChanged;
@@ -1984,13 +1721,11 @@ public class FrmMain : Form
 
 	internal virtual TabPage TabPage2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _TabPage2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_TabPage2 = value;
@@ -1999,13 +1734,11 @@ public class FrmMain : Form
 
 	internal virtual CheckBox HotKeysCheckBox
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _HotKeysCheckBox;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = HotKeysCheckBox_CheckedChanged;
@@ -2025,13 +1758,11 @@ public class FrmMain : Form
 
 	internal virtual TabPage TabPage3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _TabPage3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_TabPage3 = value;
@@ -2040,13 +1771,11 @@ public class FrmMain : Form
 
 	internal virtual GroupBox GroupBox2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _GroupBox2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_GroupBox2 = value;
@@ -2055,13 +1784,11 @@ public class FrmMain : Form
 
 	internal virtual ComboBox ComboUSBsusp
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboUSBsusp;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ComboUSBsusp_SelectedIndexChanged;
@@ -2081,13 +1808,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label2 = value;
@@ -2096,13 +1821,11 @@ public class FrmMain : Form
 
 	internal virtual ComboBox ComboPowerPlanStart
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboPowerPlanStart;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ComboPowerPlan_SelectedIndexChanged;
@@ -2122,13 +1845,11 @@ public class FrmMain : Form
 
 	internal virtual TabPage TabPage4
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _TabPage4;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_TabPage4 = value;
@@ -2137,13 +1858,11 @@ public class FrmMain : Form
 
 	internal virtual TabPage TabPage5
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _TabPage5;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_TabPage5 = value;
@@ -2152,13 +1871,11 @@ public class FrmMain : Form
 
 	internal virtual TabPage TabPage6
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _TabPage6;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_TabPage6 = value;
@@ -2167,13 +1884,11 @@ public class FrmMain : Form
 
 	internal virtual CheckBox CheckMinimizeOnX
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _CheckMinimizeOnX;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = CheckMinimizeOnX_CheckedChanged;
@@ -2193,13 +1908,11 @@ public class FrmMain : Form
 
 	internal virtual GroupBox GroupBox9
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _GroupBox9;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_GroupBox9 = value;
@@ -2208,13 +1921,11 @@ public class FrmMain : Form
 
 	internal virtual GroupBox GroupBox14
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _GroupBox14;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_GroupBox14 = value;
@@ -2223,13 +1934,11 @@ public class FrmMain : Form
 
 	internal virtual DBLayoutPanel DbLayoutPanel2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _DbLayoutPanel2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_DbLayoutPanel2 = value;
@@ -2238,13 +1947,11 @@ public class FrmMain : Form
 
 	internal virtual DBLayoutPanel DbLayoutPanel4
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _DbLayoutPanel4;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_DbLayoutPanel4 = value;
@@ -2253,13 +1960,11 @@ public class FrmMain : Form
 
 	internal virtual DBLayoutPanel DbLayoutPanel5
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _DbLayoutPanel5;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_DbLayoutPanel5 = value;
@@ -2268,13 +1973,11 @@ public class FrmMain : Form
 
 	internal virtual TrackBar TrackBar1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _TrackBar1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = TrackBar1_Scroll;
@@ -2294,13 +1997,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label14
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label14;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label14 = value;
@@ -2309,13 +2010,11 @@ public class FrmMain : Form
 
 	internal virtual DBLayoutPanel DbLayoutPanel6
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _DbLayoutPanel6;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_DbLayoutPanel6 = value;
@@ -2324,13 +2023,11 @@ public class FrmMain : Form
 
 	internal virtual DBLayoutPanel DbLayoutPanel7
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _DbLayoutPanel7;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_DbLayoutPanel7 = value;
@@ -2339,13 +2036,11 @@ public class FrmMain : Form
 
 	internal virtual DBLayoutPanel DbLayoutPanel8
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _DbLayoutPanel8;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_DbLayoutPanel8 = value;
@@ -2354,13 +2049,11 @@ public class FrmMain : Form
 
 	internal virtual GroupBox GroupBox3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _GroupBox3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_GroupBox3 = value;
@@ -2369,13 +2062,11 @@ public class FrmMain : Form
 
 	internal virtual ImageList ImageList1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ImageList1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ImageList1 = value;
@@ -2384,13 +2075,11 @@ public class FrmMain : Form
 
 	internal virtual System.Windows.Forms.Timer HometoTrayTimer
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _HometoTrayTimer;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = HometoTrayTimer_Tick;
@@ -2410,13 +2099,11 @@ public class FrmMain : Form
 
 	internal virtual CheckBox CheckSendHomeToTray
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _CheckSendHomeToTray;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = CheckSendHomeToTray_CheckedChanged;
@@ -2436,13 +2123,11 @@ public class FrmMain : Form
 
 	internal virtual CheckBox CheckSendHomeToTrayOnStart
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _CheckSendHomeToTrayOnStart;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = CheckSendHomeToTrayOnStart_CheckedChanged;
@@ -2462,13 +2147,11 @@ public class FrmMain : Form
 
 	internal virtual TabPage TabPage7
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _TabPage7;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_TabPage7 = value;
@@ -2477,13 +2160,11 @@ public class FrmMain : Form
 
 	internal virtual GroupBox GroupBox7
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _GroupBox7;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_GroupBox7 = value;
@@ -2492,13 +2173,11 @@ public class FrmMain : Form
 
 	internal virtual DBLayoutPanel DbLayoutPanel1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _DbLayoutPanel1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_DbLayoutPanel1 = value;
@@ -2507,13 +2186,11 @@ public class FrmMain : Form
 
 	internal virtual Button Button4
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button4;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button4_Click;
@@ -2533,13 +2210,11 @@ public class FrmMain : Form
 
 	internal virtual CheckBox CheckStartWatcher
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _CheckStartWatcher;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = CheckStartWatcher_CheckedChanged;
@@ -2559,13 +2234,11 @@ public class FrmMain : Form
 
 	internal virtual Button Button1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button1_Click;
@@ -2585,13 +2258,11 @@ public class FrmMain : Form
 
 	internal virtual Button Button5
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button5;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button5_Click;
@@ -2611,13 +2282,11 @@ public class FrmMain : Form
 
 	internal virtual CheckBox CheckSensorPower
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _CheckSensorPower;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = CheckSensorPower_CheckedChanged;
@@ -2637,13 +2306,11 @@ public class FrmMain : Form
 
 	internal virtual ComboBox ComboPowerPlanExit
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboPowerPlanExit;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ComboPowerPlanExit_SelectedIndexChanged;
@@ -2663,13 +2330,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label22
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label22;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label22 = value;
@@ -2678,13 +2343,11 @@ public class FrmMain : Form
 
 	internal virtual Button BtnConfigureAudio
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _BtnConfigureAudio;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = BtnConfigureAudio_Click;
@@ -2704,13 +2367,11 @@ public class FrmMain : Form
 
 	internal virtual ComboBox ComboApplyPlan
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboApplyPlan;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ComboApplyPlan_SelectedIndexChanged;
@@ -2730,13 +2391,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label4
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label4;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label4 = value;
@@ -2745,13 +2404,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label23
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label23;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label23 = value;
@@ -2760,13 +2417,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label3 = value;
@@ -2775,13 +2430,11 @@ public class FrmMain : Form
 
 	internal virtual Label LabelVer
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _LabelVer;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_LabelVer = value;
@@ -2790,13 +2443,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label12
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label12;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label12 = value;
@@ -2805,13 +2456,11 @@ public class FrmMain : Form
 
 	internal virtual Button Button9
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button9;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button9_Click;
@@ -2831,13 +2480,11 @@ public class FrmMain : Form
 
 	internal virtual Button Button8
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button8;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button8_Click;
@@ -2857,13 +2504,11 @@ public class FrmMain : Form
 
 	internal virtual Label LabelDownloadStatus
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _LabelDownloadStatus;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_LabelDownloadStatus = value;
@@ -2872,13 +2517,11 @@ public class FrmMain : Form
 
 	internal virtual PictureBox PictureBox2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _PictureBox2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = PictureBox2_Click;
@@ -2898,13 +2541,11 @@ public class FrmMain : Form
 
 	internal virtual CheckBox CheckBoxCheckForUpdates
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _CheckBoxCheckForUpdates;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = CheckBoxCheckForUpdates_CheckedChanged;
@@ -2924,13 +2565,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label5
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label5;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label5 = value;
@@ -2939,13 +2578,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label15
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label15;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label15 = value;
@@ -2954,13 +2591,11 @@ public class FrmMain : Form
 
 	internal virtual NumericUpDown NumericFOVh
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _NumericFOVh;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_NumericFOVh = value;
@@ -2969,13 +2604,11 @@ public class FrmMain : Form
 
 	internal virtual Button Button2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button2_Click;
@@ -2995,13 +2628,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label16
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label16;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label16 = value;
@@ -3010,13 +2641,11 @@ public class FrmMain : Form
 
 	internal virtual ComboBox ComboHomless
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboHomless;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ComboHomless_SelectedIndexChanged;
@@ -3036,13 +2665,11 @@ public class FrmMain : Form
 
 	internal virtual Button BtnHomless
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _BtnHomless;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = BtnHomless_Click;
@@ -3062,13 +2689,11 @@ public class FrmMain : Form
 
 	internal virtual System.Windows.Forms.Timer UpdateTimer
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _UpdateTimer;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = UpdateTimer_Tick;
@@ -3088,13 +2713,11 @@ public class FrmMain : Form
 
 	internal virtual ToolStripMenuItem ToolStripMenuShowHome
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolStripMenuShowHome;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ToolStripMenuShowHome_Click;
@@ -3114,13 +2737,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label9
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label9;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label9 = value;
@@ -3129,13 +2750,11 @@ public class FrmMain : Form
 
 	internal virtual ComboBox ComboVisualHUD
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboVisualHUD;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ComboVisualHUD_SelectedIndexChanged;
@@ -3155,13 +2774,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label17
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label17;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label17 = value;
@@ -3170,13 +2787,11 @@ public class FrmMain : Form
 
 	internal virtual ComboBox ComboMirrorHome
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboMirrorHome;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ComboMirrorHome_SelectedIndexChanged;
@@ -3196,13 +2811,11 @@ public class FrmMain : Form
 
 	internal virtual CheckBox CheckRestartSleep
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _CheckRestartSleep;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = CheckRestartSleep_CheckedChanged;
@@ -3222,13 +2835,11 @@ public class FrmMain : Form
 
 	internal virtual Button BtnSteamImport
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _BtnSteamImport;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = BtnSteamImport_Click;
@@ -3248,13 +2859,11 @@ public class FrmMain : Form
 
 	internal virtual NotifyIcon NotifyIcon3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _NotifyIcon3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			MouseEventHandler value2 = NotifyIcon3_MouseDown;
@@ -3274,13 +2883,11 @@ public class FrmMain : Form
 
 	internal virtual Button BtnConfigureHotKeys
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _BtnConfigureHotKeys;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = BtnConfigureHotKeys_Click;
@@ -3300,13 +2907,11 @@ public class FrmMain : Form
 
 	internal virtual ToolStripMenuItem ClearLogToolStripMenuItem
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ClearLogToolStripMenuItem;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ClearLogToolStripMenuItem_Click;
@@ -3326,13 +2931,11 @@ public class FrmMain : Form
 
 	internal virtual ToolStripMenuItem OpenLogToolStripMenuItem
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _OpenLogToolStripMenuItem;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = OpenLogToolStripMenuItem_Click;
@@ -3352,13 +2955,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label18
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label18;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label18 = value;
@@ -3367,13 +2968,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label24
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label24;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label24 = value;
@@ -3382,13 +2981,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label25
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label25;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label25 = value;
@@ -3397,13 +2994,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label26
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label26;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label26 = value;
@@ -3412,13 +3007,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label27
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label27;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label27 = value;
@@ -3427,13 +3020,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label28
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label28;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label28 = value;
@@ -3442,13 +3033,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label29
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label29;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label29 = value;
@@ -3457,13 +3046,11 @@ public class FrmMain : Form
 
 	internal virtual Button BtnLibrary
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _BtnLibrary;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = BtnLibrary_Click;
@@ -3483,13 +3070,11 @@ public class FrmMain : Form
 
 	internal virtual System.Windows.Forms.Timer PowerPlanTimer
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _PowerPlanTimer;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = PowerPlanTimer_Tick;
@@ -3509,13 +3094,11 @@ public class FrmMain : Form
 
 	internal virtual TabPage TabPage8
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _TabPage8;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_TabPage8 = value;
@@ -3524,13 +3107,11 @@ public class FrmMain : Form
 
 	internal virtual GroupBox GroupBox5
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _GroupBox5;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_GroupBox5 = value;
@@ -3539,13 +3120,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label10
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label10;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label10 = value;
@@ -3554,13 +3133,11 @@ public class FrmMain : Form
 
 	internal virtual ComboBox ComboBox3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboBox3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			KeyPressEventHandler value2 = ComboBox3_KeyPress;
@@ -3580,13 +3157,11 @@ public class FrmMain : Form
 
 	internal virtual ComboBox ComboBox2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboBox2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ComboBox2 = value;
@@ -3595,13 +3170,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label31
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label31;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label31 = value;
@@ -3610,13 +3183,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label30
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label30;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label30 = value;
@@ -3625,13 +3196,11 @@ public class FrmMain : Form
 
 	internal virtual ComboBox ComboBox4
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboBox4;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ComboBox4_SelectedIndexChanged;
@@ -3651,13 +3220,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label32
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label32;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label32 = value;
@@ -3666,13 +3233,11 @@ public class FrmMain : Form
 
 	internal virtual Button Button10
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button10;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button10_Click;
@@ -3692,13 +3257,11 @@ public class FrmMain : Form
 
 	internal virtual Button Button11
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button11;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button11_Click;
@@ -3718,13 +3281,11 @@ public class FrmMain : Form
 
 	internal virtual DBLayoutPanel DbLayoutPanel3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _DbLayoutPanel3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_DbLayoutPanel3 = value;
@@ -3733,13 +3294,11 @@ public class FrmMain : Form
 
 	internal virtual Button Button12
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button12;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button12_Click;
@@ -3759,13 +3318,11 @@ public class FrmMain : Form
 
 	internal virtual Button BtnRemoveAllProfiles
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _BtnRemoveAllProfiles;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = BtnRemoveAllProfiles_Click;
@@ -3788,13 +3345,11 @@ public class FrmMain : Form
 
 	internal virtual ComboBox ComboBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ComboBox1_SelectedIndexChanged;
@@ -3814,13 +3369,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label35
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label35;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label35 = value;
@@ -3829,13 +3382,11 @@ public class FrmMain : Form
 
 	internal virtual ComboBox ComboBox5
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboBox5;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ComboBox5_SelectedIndexChanged;
@@ -3855,13 +3406,11 @@ public class FrmMain : Form
 
 	internal virtual SplitContainer SplitContainer1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _SplitContainer1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_SplitContainer1 = value;
@@ -3870,13 +3419,11 @@ public class FrmMain : Form
 
 	internal virtual NumericUpDown NumericFOVv
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _NumericFOVv;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_NumericFOVv = value;
@@ -3885,13 +3432,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label36
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label36;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label36 = value;
@@ -3900,13 +3445,11 @@ public class FrmMain : Form
 
 	internal virtual ComboBox ComboBox6
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboBox6;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ComboBox6 = value;
@@ -3915,13 +3458,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label19
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label19;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label19 = value;
@@ -3930,13 +3471,11 @@ public class FrmMain : Form
 
 	internal virtual ComboBox ComboOVRPrio
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboOVRPrio;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ComboOVRPrio_SelectedIndexChanged;
@@ -3956,13 +3495,11 @@ public class FrmMain : Form
 
 	internal virtual Button Button3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button3_Click;
@@ -3982,13 +3519,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label20
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label20;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label20 = value;
@@ -3997,13 +3532,11 @@ public class FrmMain : Form
 
 	internal virtual ComboBox ComboBox7
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboBox7;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ComboBox7 = value;
@@ -4012,13 +3545,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label21
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label21;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label21 = value;
@@ -4027,13 +3558,11 @@ public class FrmMain : Form
 
 	internal virtual Button Button6
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button6;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button6_Click;
@@ -4053,13 +3582,11 @@ public class FrmMain : Form
 
 	internal virtual PictureBox PictureBox3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _PictureBox3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_PictureBox3 = value;
@@ -4068,13 +3595,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label34
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label34;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label34 = value;
@@ -4083,13 +3608,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label33
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label33;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label33 = value;
@@ -4098,13 +3621,11 @@ public class FrmMain : Form
 
 	internal virtual ComboBox ComboBox8
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboBox8;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ComboBox8_SelectedIndexChanged;
@@ -4124,13 +3645,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label37
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label37;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label37 = value;
@@ -4139,13 +3658,11 @@ public class FrmMain : Form
 
 	internal virtual ComboBox ComboBox9
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboBox9;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ComboBox9_SelectedIndexChanged;
@@ -4165,13 +3682,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label38
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label38;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label38 = value;
@@ -4180,13 +3695,11 @@ public class FrmMain : Form
 
 	internal virtual ComboBox ComboBox10
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboBox10;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ComboBox10 = value;
@@ -4195,13 +3708,11 @@ public class FrmMain : Form
 
 	internal virtual ComboBox ComboBox11
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboBox11;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ComboBox11 = value;
@@ -4210,13 +3721,11 @@ public class FrmMain : Form
 
 	internal virtual Label Label39
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label39;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label39 = value;
@@ -4225,13 +3734,11 @@ public class FrmMain : Form
 
 	internal virtual PictureBox PictureBox6
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _PictureBox6;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_PictureBox6 = value;
@@ -4240,13 +3747,11 @@ public class FrmMain : Form
 
 	internal virtual PictureBox PictureBox5
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _PictureBox5;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_PictureBox5 = value;
@@ -4255,13 +3760,11 @@ public class FrmMain : Form
 
 	internal virtual PictureBox PictureBox4
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _PictureBox4;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_PictureBox4 = value;
@@ -4270,13 +3773,11 @@ public class FrmMain : Form
 
 	internal virtual PictureBox PictureBox7
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _PictureBox7;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_PictureBox7 = value;
@@ -4285,13 +3786,11 @@ public class FrmMain : Form
 
 	internal virtual PictureBox PictureBox8
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _PictureBox8;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_PictureBox8 = value;
@@ -4300,13 +3799,11 @@ public class FrmMain : Form
 
 	internal virtual CheckBox CheckStopServiceHome
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _CheckStopServiceHome;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = CheckStopServiceHome_CheckedChanged;

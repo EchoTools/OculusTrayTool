@@ -11,51 +11,40 @@ public class frmEditVoiceCommand : Form
 {
 	private IContainer components;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label1")]
 	private Label _Label1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("TextBoxPhrase")]
 	private TextBox _TextBoxPhrase;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label2")]
 	private Label _Label2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("LabelAction")]
 	private Label _LabelAction;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboEnabled")]
 	private ComboBox _ComboEnabled;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label3")]
 	private Label _Label3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("GroupBox1")]
 	private GroupBox _GroupBox1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button1")]
 	private Button _Button1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button2")]
 	private Button _Button2;
 
 	internal virtual Label Label1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label1 = value;
@@ -64,13 +53,11 @@ public class frmEditVoiceCommand : Form
 
 	internal virtual TextBox TextBoxPhrase
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _TextBoxPhrase;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_TextBoxPhrase = value;
@@ -79,13 +66,11 @@ public class frmEditVoiceCommand : Form
 
 	internal virtual Label Label2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label2 = value;
@@ -94,13 +79,11 @@ public class frmEditVoiceCommand : Form
 
 	internal virtual Label LabelAction
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _LabelAction;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_LabelAction = value;
@@ -109,13 +92,11 @@ public class frmEditVoiceCommand : Form
 
 	internal virtual ComboBox ComboEnabled
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboEnabled;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ComboEnabled = value;
@@ -124,13 +105,11 @@ public class frmEditVoiceCommand : Form
 
 	internal virtual Label Label3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label3 = value;
@@ -139,13 +118,11 @@ public class frmEditVoiceCommand : Form
 
 	internal virtual GroupBox GroupBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _GroupBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_GroupBox1 = value;
@@ -154,13 +131,11 @@ public class frmEditVoiceCommand : Form
 
 	internal virtual Button Button1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button1_Click;
@@ -180,13 +155,11 @@ public class frmEditVoiceCommand : Form
 
 	internal virtual Button Button2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button2_Click;

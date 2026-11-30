@@ -15,35 +15,27 @@ public class frmProperties : Form
 {
 	private IContainer components;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("RichTextBox1")]
 	private RichTextBox _RichTextBox1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("GroupBox1")]
 	private GroupBox _GroupBox1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("LabelProperties")]
 	private Label _LabelProperties;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button1")]
 	private Button _Button1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("CheckBox1")]
 	private CheckBox _CheckBox1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button2")]
 	private Button _Button2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("LabelProperties2")]
 	private Label _LabelProperties2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("TextBox1")]
 	private TextBox _TextBox1;
 
@@ -51,13 +43,11 @@ public class frmProperties : Form
 
 	internal virtual RichTextBox RichTextBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _RichTextBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_RichTextBox1 = value;
@@ -66,13 +56,11 @@ public class frmProperties : Form
 
 	internal virtual GroupBox GroupBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _GroupBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_GroupBox1 = value;
@@ -81,13 +69,11 @@ public class frmProperties : Form
 
 	internal virtual Label LabelProperties
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _LabelProperties;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_LabelProperties = value;
@@ -96,13 +82,11 @@ public class frmProperties : Form
 
 	internal virtual Button Button1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button1_Click;
@@ -122,13 +106,11 @@ public class frmProperties : Form
 
 	internal virtual CheckBox CheckBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _CheckBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_CheckBox1 = value;
@@ -137,13 +119,11 @@ public class frmProperties : Form
 
 	internal virtual Button Button2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button2_Click;
@@ -163,13 +143,11 @@ public class frmProperties : Form
 
 	internal virtual Label LabelProperties2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _LabelProperties2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_LabelProperties2 = value;
@@ -178,13 +156,11 @@ public class frmProperties : Form
 
 	internal virtual TextBox TextBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _TextBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_TextBox1 = value;

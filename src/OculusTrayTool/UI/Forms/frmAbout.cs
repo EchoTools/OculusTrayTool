@@ -12,23 +12,18 @@ public class frmAbout : Form
 {
 	private IContainer components;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("LinkLabel1")]
 	private LinkLabel _LinkLabel1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("GroupBox1")]
 	private GroupBox _GroupBox1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label1")]
 	private Label _Label1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label4")]
 	private Label _Label4;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label2")]
 	private Label _Label2;
 
@@ -36,13 +31,11 @@ public class frmAbout : Form
 
 	internal virtual LinkLabel LinkLabel1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _LinkLabel1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			LinkLabelLinkClickedEventHandler value2 = LinkLabel1_LinkClicked;
@@ -62,13 +55,11 @@ public class frmAbout : Form
 
 	internal virtual GroupBox GroupBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _GroupBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_GroupBox1 = value;
@@ -77,13 +68,11 @@ public class frmAbout : Form
 
 	internal virtual Label Label1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label1 = value;
@@ -92,13 +81,11 @@ public class frmAbout : Form
 
 	internal virtual Label Label4
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label4;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label4 = value;
@@ -107,13 +94,11 @@ public class frmAbout : Form
 
 	internal virtual Label Label2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label2 = value;

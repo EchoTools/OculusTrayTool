@@ -8,7 +8,6 @@ using Microsoft.VisualBasic.CompilerServices;
 namespace OculusTrayTool.My.Resources;
 
 [StandardModule]
-[CompilerGenerated]
 [HideModuleName]
 internal sealed class Resources
 {

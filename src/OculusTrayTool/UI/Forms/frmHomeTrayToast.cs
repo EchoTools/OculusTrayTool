@@ -11,39 +11,31 @@ public class frmHomeTrayToast : Form
 {
 	private IContainer components;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label2")]
 	private Label _Label2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label1")]
 	private Label _Label1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("PictureBox1")]
 	private PictureBox _PictureBox1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Timer1")]
 	private Timer _Timer1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Timer2")]
 	private Timer _Timer2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolTip1")]
 	private ToolTip _ToolTip1;
 
 	internal virtual Label Label2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Label2_Click;
@@ -63,13 +55,11 @@ public class frmHomeTrayToast : Form
 
 	internal virtual Label Label1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Label1_Click;
@@ -89,13 +79,11 @@ public class frmHomeTrayToast : Form
 
 	internal virtual PictureBox PictureBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _PictureBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = PictureBox1_Click;
@@ -115,13 +103,11 @@ public class frmHomeTrayToast : Form
 
 	internal virtual Timer Timer1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Timer1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Timer1_Tick;
@@ -141,13 +127,11 @@ public class frmHomeTrayToast : Form
 
 	internal virtual Timer Timer2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Timer2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Timer2_Tick;
@@ -167,13 +151,11 @@ public class frmHomeTrayToast : Form
 
 	internal virtual ToolTip ToolTip1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolTip1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ToolTip1 = value;

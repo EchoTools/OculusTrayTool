@@ -1,12 +1,10 @@
 using System.Globalization;
 using System.Resources;
-using System.Runtime.CompilerServices;
 using Microsoft.VisualBasic;
 using Microsoft.VisualBasic.CompilerServices;
 
 namespace SteamVR.My.Resources;
 
-[CompilerGenerated]
 [StandardModule]
 [HideModuleName]
 internal sealed class Resources

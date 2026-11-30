@@ -10,23 +10,19 @@ public class frmRemoveProgress : Form
 {
 	private IContainer components;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ListBox1")]
 	private ListBox _ListBox1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button1")]
 	private Button _Button1;
 
 	internal virtual ListBox ListBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ListBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ListBox1 = value;
@@ -35,13 +31,11 @@ public class frmRemoveProgress : Form
 
 	internal virtual Button Button1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button1_Click;

@@ -20,239 +20,180 @@ public class frmProfiles : Form
 {
 	private IContainer components;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ListView1")]
 	private ListView _ListView1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ColumnHeader1")]
 	private ColumnHeader _ColumnHeader1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ColumnHeader2")]
 	private ColumnHeader _ColumnHeader2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ColumnHeader3")]
 	private ColumnHeader _ColumnHeader3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button2")]
 	private Button _Button2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolTip1")]
 	private ToolTip _ToolTip1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ColumnHeader4")]
 	private ColumnHeader _ColumnHeader4;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("GroupBox2")]
 	private GroupBox _GroupBox2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label2")]
 	private Label _Label2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("CheckVoiceConfirm")]
 	private CheckBox _CheckVoiceConfirm;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ContextMenuStrip1")]
 	private ContextMenuStrip _ContextMenuStrip1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolStripMenuItem1")]
 	private ToolStripMenuItem _ToolStripMenuItem1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolStripMenuItem2")]
 	private ToolStripMenuItem _ToolStripMenuItem2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolStripMenuItem3")]
 	private ToolStripMenuItem _ToolStripMenuItem3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolStripMenuItem4")]
 	private ToolStripMenuItem _ToolStripMenuItem4;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolStripMenuItem5")]
 	private ToolStripMenuItem _ToolStripMenuItem5;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolStripSeparator1")]
 	private ToolStripSeparator _ToolStripSeparator1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolStripSeparator2")]
 	private ToolStripSeparator _ToolStripSeparator2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("LaunchAppToolStripMenuItem")]
 	private ToolStripMenuItem _LaunchAppToolStripMenuItem;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("LaunchAppWithOptionsToolStripMenuItem")]
 	private ToolStripMenuItem _LaunchAppWithOptionsToolStripMenuItem;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button1")]
 	private Button _Button1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolStripMenuItem6")]
 	private ToolStripMenuItem _ToolStripMenuItem6;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolStripSeparator3")]
 	private ToolStripSeparator _ToolStripSeparator3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("RemoveAllSelectedProfilesToolStripMenuItem")]
 	private ToolStripMenuItem _RemoveAllSelectedProfilesToolStripMenuItem;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label1")]
 	private Label _Label1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboResolution")]
 	private ComboBox _ComboResolution;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label11")]
 	private Label _Label11;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label10")]
 	private Label _Label10;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label9")]
 	private Label _Label9;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label8")]
 	private Label _Label8;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label7")]
 	private Label _Label7;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label6")]
 	private Label _Label6;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label5")]
 	private Label _Label5;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label4")]
 	private Label _Label4;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label3")]
 	private Label _Label3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label13")]
 	private Label _Label13;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label12")]
 	private Label _Label12;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label15")]
 	private Label _Label15;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label14")]
 	private Label _Label14;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("DbLayoutPanel1")]
 	private DBLayoutPanel _DbLayoutPanel1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label29")]
 	private Label _Label29;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label16")]
 	private Label _Label16;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label17")]
 	private Label _Label17;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label18")]
 	private Label _Label18;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label19")]
 	private Label _Label19;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label20")]
 	private Label _Label20;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label22")]
 	private Label _Label22;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label23")]
 	private Label _Label23;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label24")]
 	private Label _Label24;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label25")]
 	private Label _Label25;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label26")]
 	private Label _Label26;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label27")]
 	private Label _Label27;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label28")]
 	private Label _Label28;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label30")]
 	private Label _Label30;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button3")]
 	private Button _Button3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label31")]
 	private Label _Label31;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label32")]
 	private Label _Label32;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("TextBox1")]
 	private TextBox _TextBox1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ColumnHeader5")]
 	private ColumnHeader _ColumnHeader5;
 
@@ -270,13 +211,11 @@ public class frmProfiles : Form
 
 	internal virtual ListView ListView1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ListView1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ListView1_DoubleClick;
@@ -314,13 +253,11 @@ public class frmProfiles : Form
 
 	internal virtual ColumnHeader ColumnHeader1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ColumnHeader1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ColumnHeader1 = value;
@@ -329,13 +266,11 @@ public class frmProfiles : Form
 
 	internal virtual ColumnHeader ColumnHeader2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ColumnHeader2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ColumnHeader2 = value;
@@ -344,13 +279,11 @@ public class frmProfiles : Form
 
 	internal virtual ColumnHeader ColumnHeader3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ColumnHeader3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ColumnHeader3 = value;
@@ -359,13 +292,11 @@ public class frmProfiles : Form
 
 	internal virtual Button Button2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button2_Click;
@@ -385,13 +316,11 @@ public class frmProfiles : Form
 
 	internal virtual ToolTip ToolTip1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolTip1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ToolTip1 = value;
@@ -400,13 +329,11 @@ public class frmProfiles : Form
 
 	internal virtual ColumnHeader ColumnHeader4
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ColumnHeader4;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ColumnHeader4 = value;
@@ -415,13 +342,11 @@ public class frmProfiles : Form
 
 	internal virtual GroupBox GroupBox2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _GroupBox2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_GroupBox2 = value;
@@ -430,13 +355,11 @@ public class frmProfiles : Form
 
 	internal virtual Label Label2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label2 = value;
@@ -445,13 +368,11 @@ public class frmProfiles : Form
 
 	internal virtual CheckBox CheckVoiceConfirm
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _CheckVoiceConfirm;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = CheckVoiceConfirm_CheckedChanged;
@@ -471,13 +392,11 @@ public class frmProfiles : Form
 
 	internal virtual ContextMenuStrip ContextMenuStrip1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ContextMenuStrip1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			CancelEventHandler value2 = ContextMenuStrip1_Opening;
@@ -500,13 +419,11 @@ public class frmProfiles : Form
 
 	internal virtual ToolStripMenuItem ToolStripMenuItem1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolStripMenuItem1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ToolStripMenuItem1 = value;
@@ -515,13 +432,11 @@ public class frmProfiles : Form
 
 	internal virtual ToolStripMenuItem ToolStripMenuItem2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolStripMenuItem2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ToolStripMenuItem2 = value;
@@ -530,13 +445,11 @@ public class frmProfiles : Form
 
 	internal virtual ToolStripMenuItem ToolStripMenuItem3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolStripMenuItem3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ToolStripMenuItem3_Click;
@@ -556,13 +469,11 @@ public class frmProfiles : Form
 
 	internal virtual ToolStripMenuItem ToolStripMenuItem4
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolStripMenuItem4;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ToolStripMenuItem4_Click;
@@ -582,13 +493,11 @@ public class frmProfiles : Form
 
 	internal virtual ToolStripMenuItem ToolStripMenuItem5
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolStripMenuItem5;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ToolStripMenuItem5_Click;
@@ -608,13 +517,11 @@ public class frmProfiles : Form
 
 	internal virtual ToolStripSeparator ToolStripSeparator1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolStripSeparator1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ToolStripSeparator1 = value;
@@ -623,13 +530,11 @@ public class frmProfiles : Form
 
 	internal virtual ToolStripSeparator ToolStripSeparator2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolStripSeparator2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ToolStripSeparator2 = value;
@@ -638,13 +543,11 @@ public class frmProfiles : Form
 
 	internal virtual ToolStripMenuItem LaunchAppToolStripMenuItem
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _LaunchAppToolStripMenuItem;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = LaunchAppToolStripMenuItem_Click;
@@ -664,13 +567,11 @@ public class frmProfiles : Form
 
 	internal virtual ToolStripMenuItem LaunchAppWithOptionsToolStripMenuItem
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _LaunchAppWithOptionsToolStripMenuItem;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = LaunchAppWithOptionsToolStripMenuItem_Click;
@@ -690,13 +591,11 @@ public class frmProfiles : Form
 
 	internal virtual Button Button1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button1_Click;
@@ -716,13 +615,11 @@ public class frmProfiles : Form
 
 	internal virtual ToolStripMenuItem ToolStripMenuItem6
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolStripMenuItem6;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ToolStripMenuItem6_Click;
@@ -742,13 +639,11 @@ public class frmProfiles : Form
 
 	internal virtual ToolStripSeparator ToolStripSeparator3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolStripSeparator3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ToolStripSeparator3 = value;
@@ -757,13 +652,11 @@ public class frmProfiles : Form
 
 	internal virtual ToolStripMenuItem RemoveAllSelectedProfilesToolStripMenuItem
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _RemoveAllSelectedProfilesToolStripMenuItem;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_RemoveAllSelectedProfilesToolStripMenuItem = value;
@@ -772,13 +665,11 @@ public class frmProfiles : Form
 
 	internal virtual Label Label1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label1 = value;
@@ -787,13 +678,11 @@ public class frmProfiles : Form
 
 	internal virtual ComboBox ComboResolution
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboResolution;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ComboResolution_SelectedIndexChanged;
@@ -813,13 +702,11 @@ public class frmProfiles : Form
 
 	internal virtual Label Label11
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label11;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label11 = value;
@@ -828,13 +715,11 @@ public class frmProfiles : Form
 
 	internal virtual Label Label10
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label10;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label10 = value;
@@ -843,13 +728,11 @@ public class frmProfiles : Form
 
 	internal virtual Label Label9
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label9;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label9 = value;
@@ -858,13 +741,11 @@ public class frmProfiles : Form
 
 	internal virtual Label Label8
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label8;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label8 = value;
@@ -873,13 +754,11 @@ public class frmProfiles : Form
 
 	internal virtual Label Label7
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label7;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label7 = value;
@@ -888,13 +767,11 @@ public class frmProfiles : Form
 
 	internal virtual Label Label6
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label6;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label6 = value;
@@ -903,13 +780,11 @@ public class frmProfiles : Form
 
 	internal virtual Label Label5
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label5;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label5 = value;
@@ -918,13 +793,11 @@ public class frmProfiles : Form
 
 	internal virtual Label Label4
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label4;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label4 = value;
@@ -933,13 +806,11 @@ public class frmProfiles : Form
 
 	internal virtual Label Label3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label3 = value;
@@ -948,13 +819,11 @@ public class frmProfiles : Form
 
 	internal virtual Label Label13
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label13;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label13 = value;
@@ -963,13 +832,11 @@ public class frmProfiles : Form
 
 	internal virtual Label Label12
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label12;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label12 = value;
@@ -978,13 +845,11 @@ public class frmProfiles : Form
 
 	internal virtual Label Label15
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label15;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label15 = value;
@@ -993,13 +858,11 @@ public class frmProfiles : Form
 
 	internal virtual Label Label14
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label14;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label14 = value;
@@ -1008,13 +871,11 @@ public class frmProfiles : Form
 
 	internal virtual DBLayoutPanel DbLayoutPanel1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _DbLayoutPanel1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_DbLayoutPanel1 = value;
@@ -1023,13 +884,11 @@ public class frmProfiles : Form
 
 	internal virtual Label Label29
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label29;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label29 = value;
@@ -1038,13 +897,11 @@ public class frmProfiles : Form
 
 	internal virtual Label Label16
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label16;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label16 = value;
@@ -1053,13 +910,11 @@ public class frmProfiles : Form
 
 	internal virtual Label Label17
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label17;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label17 = value;
@@ -1068,13 +923,11 @@ public class frmProfiles : Form
 
 	internal virtual Label Label18
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label18;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label18 = value;
@@ -1083,13 +936,11 @@ public class frmProfiles : Form
 
 	internal virtual Label Label19
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label19;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label19 = value;
@@ -1098,13 +949,11 @@ public class frmProfiles : Form
 
 	internal virtual Label Label20
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label20;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label20 = value;
@@ -1113,13 +962,11 @@ public class frmProfiles : Form
 
 	internal virtual Label Label22
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label22;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label22 = value;
@@ -1128,13 +975,11 @@ public class frmProfiles : Form
 
 	internal virtual Label Label23
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label23;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label23 = value;
@@ -1143,13 +988,11 @@ public class frmProfiles : Form
 
 	internal virtual Label Label24
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label24;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label24 = value;
@@ -1158,13 +1001,11 @@ public class frmProfiles : Form
 
 	internal virtual Label Label25
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label25;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label25 = value;
@@ -1173,13 +1014,11 @@ public class frmProfiles : Form
 
 	internal virtual Label Label26
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label26;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label26 = value;
@@ -1188,13 +1027,11 @@ public class frmProfiles : Form
 
 	internal virtual Label Label27
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label27;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label27 = value;
@@ -1203,13 +1040,11 @@ public class frmProfiles : Form
 
 	internal virtual Label Label28
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label28;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label28 = value;
@@ -1218,13 +1053,11 @@ public class frmProfiles : Form
 
 	internal virtual Label Label30
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label30;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label30 = value;
@@ -1233,13 +1066,11 @@ public class frmProfiles : Form
 
 	internal virtual Button Button3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button3_Click;
@@ -1259,13 +1090,11 @@ public class frmProfiles : Form
 
 	internal virtual Label Label31
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label31;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label31 = value;
@@ -1274,13 +1103,11 @@ public class frmProfiles : Form
 
 	internal virtual Label Label32
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label32;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label32 = value;
@@ -1289,13 +1116,11 @@ public class frmProfiles : Form
 
 	internal virtual TextBox TextBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _TextBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_TextBox1 = value;
@@ -1304,13 +1129,11 @@ public class frmProfiles : Form
 
 	internal virtual ColumnHeader ColumnHeader5
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ColumnHeader5;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ColumnHeader5 = value;

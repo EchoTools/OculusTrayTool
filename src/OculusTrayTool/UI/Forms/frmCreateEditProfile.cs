@@ -49,203 +49,153 @@ public class frmCreateEditProfile : Form
 
 	private IContainer components;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboCPU")]
 	private ComboBox _ComboCPU;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("TextDisplayName")]
 	private TextBox _TextDisplayName;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboASW")]
 	private ComboBox _ComboASW;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label1")]
 	private Label _Label1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label2")]
 	private Label _Label2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label3")]
 	private Label _Label3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label4")]
 	private Label _Label4;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label5")]
 	private Label _Label5;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboMethod")]
 	private ComboBox _ComboMethod;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("GroupBox1")]
 	private GroupBox _GroupBox1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("PictureBox5")]
 	private PictureBox _PictureBox5;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("PictureBox4")]
 	private PictureBox _PictureBox4;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("PictureBox3")]
 	private PictureBox _PictureBox3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("PictureBox2")]
 	private PictureBox _PictureBox2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("PictureBox1")]
 	private PictureBox _PictureBox1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolTip1")]
 	private ToolTip _ToolTip1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button1")]
 	private Button _Button1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button2")]
 	private Button _Button2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("NumericUpDown1")]
 	private NumericUpDown _NumericUpDown1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("PictureBox6")]
 	private PictureBox _PictureBox6;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label6")]
 	private Label _Label6;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("NumericUpDown2")]
 	private NumericUpDown _NumericUpDown2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("PictureBox7")]
 	private PictureBox _PictureBox7;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label7")]
 	private Label _Label7;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("PictureBox8")]
 	private PictureBox _PictureBox8;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("TextBoxPath")]
 	private TextBox _TextBoxPath;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label8")]
 	private Label _Label8;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button3")]
 	private Button _Button3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboBox1")]
 	private ComboBox _ComboBox1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboMirror")]
 	private ComboBox _ComboMirror;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label9")]
 	private Label _Label9;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("PictureBox9")]
 	private PictureBox _PictureBox9;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("PictureBox10")]
 	private PictureBox _PictureBox10;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboAGPS")]
 	private ComboBox _ComboAGPS;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label10")]
 	private Label _Label10;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboSS")]
 	private ComboBox _ComboSS;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("TextBoxComment")]
 	private TextBox _TextBoxComment;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label11")]
 	private Label _Label11;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label12")]
 	private Label _Label12;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label14")]
 	private Label _Label14;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label13")]
 	private Label _Label13;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("NumericUpDown3")]
 	private NumericUpDown _NumericUpDown3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("NumericUpDown4")]
 	private NumericUpDown _NumericUpDown4;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("PictureBox11")]
 	private PictureBox _PictureBox11;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label33")]
 	private Label _Label33;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboBox8")]
 	private ComboBox _ComboBox8;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboBox9")]
 	private ComboBox _ComboBox9;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label37")]
 	private Label _Label37;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboBoxEnabled")]
 	private ComboBox _ComboBoxEnabled;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label15")]
 	private Label _Label15;
 
@@ -261,13 +211,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual ComboBox ComboCPU
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboCPU;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ComboCPU = value;
@@ -276,13 +224,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual TextBox TextDisplayName
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _TextDisplayName;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_TextDisplayName = value;
@@ -291,13 +237,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual ComboBox ComboASW
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboASW;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ComboASW = value;
@@ -306,13 +250,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual Label Label1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label1 = value;
@@ -321,13 +263,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual Label Label2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label2 = value;
@@ -336,13 +276,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual Label Label3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label3 = value;
@@ -351,13 +289,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual Label Label4
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label4;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label4 = value;
@@ -366,13 +302,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual Label Label5
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label5;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label5 = value;
@@ -381,13 +315,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual ComboBox ComboMethod
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboMethod;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ComboMethod = value;
@@ -396,13 +328,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual GroupBox GroupBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _GroupBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_GroupBox1 = value;
@@ -411,13 +341,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual PictureBox PictureBox5
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _PictureBox5;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_PictureBox5 = value;
@@ -426,13 +354,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual PictureBox PictureBox4
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _PictureBox4;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_PictureBox4 = value;
@@ -441,13 +367,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual PictureBox PictureBox3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _PictureBox3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_PictureBox3 = value;
@@ -456,13 +380,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual PictureBox PictureBox2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _PictureBox2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_PictureBox2 = value;
@@ -471,13 +393,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual PictureBox PictureBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _PictureBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_PictureBox1 = value;
@@ -486,13 +406,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual ToolTip ToolTip1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolTip1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ToolTip1 = value;
@@ -501,13 +419,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual Button Button1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button1_Click;
@@ -527,13 +443,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual Button Button2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button2_Click;
@@ -553,13 +467,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual NumericUpDown NumericUpDown1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _NumericUpDown1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_NumericUpDown1 = value;
@@ -568,13 +480,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual PictureBox PictureBox6
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _PictureBox6;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_PictureBox6 = value;
@@ -583,13 +493,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual Label Label6
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label6;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label6 = value;
@@ -598,13 +506,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual NumericUpDown NumericUpDown2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _NumericUpDown2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_NumericUpDown2 = value;
@@ -613,13 +519,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual PictureBox PictureBox7
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _PictureBox7;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_PictureBox7 = value;
@@ -628,13 +532,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual Label Label7
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label7;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label7 = value;
@@ -643,13 +545,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual PictureBox PictureBox8
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _PictureBox8;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_PictureBox8 = value;
@@ -658,13 +558,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual TextBox TextBoxPath
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _TextBoxPath;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_TextBoxPath = value;
@@ -673,13 +571,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual Label Label8
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label8;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label8 = value;
@@ -688,13 +584,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual Button Button3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button3_Click;
@@ -714,13 +608,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual ComboBox ComboBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ComboBox1_SelectedIndexChanged;
@@ -743,13 +635,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual ComboBox ComboMirror
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboMirror;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ComboMirror = value;
@@ -758,13 +648,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual Label Label9
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label9;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label9 = value;
@@ -773,13 +661,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual PictureBox PictureBox9
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _PictureBox9;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_PictureBox9 = value;
@@ -788,13 +674,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual PictureBox PictureBox10
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _PictureBox10;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_PictureBox10 = value;
@@ -803,13 +687,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual ComboBox ComboAGPS
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboAGPS;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ComboAGPS = value;
@@ -818,13 +700,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual Label Label10
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label10;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label10 = value;
@@ -833,13 +713,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual ComboBox ComboSS
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboSS;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			KeyPressEventHandler value2 = ComboSS_KeyPress;
@@ -859,13 +737,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual TextBox TextBoxComment
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _TextBoxComment;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_TextBoxComment = value;
@@ -874,13 +750,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual Label Label11
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label11;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label11 = value;
@@ -889,13 +763,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual Label Label12
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label12;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label12 = value;
@@ -904,13 +776,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual Label Label14
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label14;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label14 = value;
@@ -919,13 +789,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual Label Label13
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label13;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label13 = value;
@@ -934,13 +802,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual NumericUpDown NumericUpDown3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _NumericUpDown3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_NumericUpDown3 = value;
@@ -949,13 +815,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual NumericUpDown NumericUpDown4
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _NumericUpDown4;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_NumericUpDown4 = value;
@@ -964,13 +828,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual PictureBox PictureBox11
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _PictureBox11;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_PictureBox11 = value;
@@ -979,13 +841,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual Label Label33
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label33;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label33 = value;
@@ -994,13 +854,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual ComboBox ComboBox8
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboBox8;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ComboBox8 = value;
@@ -1009,13 +867,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual ComboBox ComboBox9
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboBox9;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ComboBox9 = value;
@@ -1024,13 +880,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual Label Label37
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label37;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label37 = value;
@@ -1039,13 +893,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual ComboBox ComboBoxEnabled
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboBoxEnabled;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ComboBoxEnabled = value;
@@ -1054,13 +906,11 @@ public class frmCreateEditProfile : Form
 
 	internal virtual Label Label15
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label15;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label15 = value;

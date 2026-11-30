@@ -10,55 +10,42 @@ public class frmAddCustomVoice : Form
 {
 	private IContainer components;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label2")]
 	private Label _Label2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("TextBoxSpokenCommand")]
 	private TextBox _TextBoxSpokenCommand;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label4")]
 	private Label _Label4;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("TextBoxButtonCombo")]
 	private TextBox _TextBoxButtonCombo;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button2")]
 	private Button _Button2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("OpenFileDialog1")]
 	private OpenFileDialog _OpenFileDialog1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("GroupBox1")]
 	private GroupBox _GroupBox1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button1")]
 	private Button _Button1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label3")]
 	private Label _Label3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("TextBoxSeconds")]
 	private TextBox _TextBoxSeconds;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label1")]
 	private Label _Label1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("RadioButton2")]
 	private RadioButton _RadioButton2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("RadioButton1")]
 	private RadioButton _RadioButton1;
 
@@ -70,13 +57,11 @@ public class frmAddCustomVoice : Form
 
 	internal virtual Label Label2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label2 = value;
@@ -85,13 +70,11 @@ public class frmAddCustomVoice : Form
 
 	internal virtual TextBox TextBoxSpokenCommand
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _TextBoxSpokenCommand;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_TextBoxSpokenCommand = value;
@@ -100,13 +83,11 @@ public class frmAddCustomVoice : Form
 
 	internal virtual Label Label4
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label4;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label4 = value;
@@ -115,13 +96,11 @@ public class frmAddCustomVoice : Form
 
 	internal virtual TextBox TextBoxButtonCombo
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _TextBoxButtonCombo;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_TextBoxButtonCombo = value;
@@ -130,13 +109,11 @@ public class frmAddCustomVoice : Form
 
 	internal virtual Button Button2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button2_Click;
@@ -156,13 +133,11 @@ public class frmAddCustomVoice : Form
 
 	internal virtual OpenFileDialog OpenFileDialog1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _OpenFileDialog1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_OpenFileDialog1 = value;
@@ -171,13 +146,11 @@ public class frmAddCustomVoice : Form
 
 	internal virtual GroupBox GroupBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _GroupBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_GroupBox1 = value;
@@ -186,13 +159,11 @@ public class frmAddCustomVoice : Form
 
 	internal virtual Button Button1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button1_Click;
@@ -212,13 +183,11 @@ public class frmAddCustomVoice : Form
 
 	internal virtual Label Label3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label3 = value;
@@ -227,13 +196,11 @@ public class frmAddCustomVoice : Form
 
 	internal virtual TextBox TextBoxSeconds
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _TextBoxSeconds;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			KeyPressEventHandler value2 = TextBoxSeconds_KeyPress;
@@ -253,13 +220,11 @@ public class frmAddCustomVoice : Form
 
 	internal virtual Label Label1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label1 = value;
@@ -268,13 +233,11 @@ public class frmAddCustomVoice : Form
 
 	internal virtual RadioButton RadioButton2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _RadioButton2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_RadioButton2 = value;
@@ -283,13 +246,11 @@ public class frmAddCustomVoice : Form
 
 	internal virtual RadioButton RadioButton1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _RadioButton1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_RadioButton1 = value;

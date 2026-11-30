@@ -21,171 +21,129 @@ public class frmImportSteamApps : Form
 
 	private IContainer components;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("lvwAppList")]
 	private ListView _lvwAppList;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("colAppId")]
 	private ColumnHeader _colAppId;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("colName")]
 	private ColumnHeader _colName;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("colType")]
 	private ColumnHeader _colType;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("colGenre")]
 	private ColumnHeader _colGenre;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("colPublisher")]
 	private ColumnHeader _colPublisher;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("colDeveloper")]
 	private ColumnHeader _colDeveloper;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("colExecutable")]
 	private ColumnHeader _colExecutable;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("colArguments")]
 	private ColumnHeader _colArguments;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("colOSList")]
 	private ColumnHeader _colOSList;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("colReleaseDate")]
 	private ColumnHeader _colReleaseDate;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("colDescription")]
 	private ColumnHeader _colDescription;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("tsApps")]
 	private ToolStrip _tsApps;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ssApps")]
 	private StatusStrip _ssApps;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("tsbImportApps")]
 	private ToolStripButton _tsbImportApps;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("tsbDownloadAssets")]
 	private ToolStripButton _tsbDownloadAssets;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("colLibraryFolder")]
 	private ColumnHeader _colLibraryFolder;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("colInstallDir")]
 	private ColumnHeader _colInstallDir;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("cmsApps")]
 	private ContextMenuStrip _cmsApps;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("tsmiOpenFileLocation")]
 	private ToolStripMenuItem _tsmiOpenFileLocation;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("tsmiLaunchApp")]
 	private ToolStripMenuItem _tsmiLaunchApp;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("tsbRemoveApps")]
 	private ToolStripButton _tsbRemoveApps;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("colInstalled")]
 	private ColumnHeader _colInstalled;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("imApps")]
 	private ImageList _imApps;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("tsbRefresh")]
 	private ToolStripButton _tsbRefresh;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("toolStripSeparator3")]
 	private ToolStripSeparator _toolStripSeparator3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("tsbSelectAll")]
 	private ToolStripButton _tsbSelectAll;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("tsbClear")]
 	private ToolStripButton _tsbClear;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("toolStripSeparator1")]
 	private ToolStripSeparator _toolStripSeparator1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("toolStripSeparator2")]
 	private ToolStripSeparator _toolStripSeparator2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("tsbStartService")]
 	private ToolStripButton _tsbStartService;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("tsbStopService")]
 	private ToolStripButton _tsbStopService;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("toolStripSeparator4")]
 	private ToolStripSeparator _toolStripSeparator4;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("tscbVrManifest")]
 	private ToolStripCheckBox _tscbVrManifest;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("tstbSearch")]
 	private ToolStripSpringTextBox _tstbSearch;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("tsbSearch")]
 	private ToolStripButton _tsbSearch;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("tsbRestartService")]
 	private ToolStripButton _tsbRestartService;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("tslSearch")]
 	private ToolStripLabel _tslSearch;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("toolStripSeparator5")]
 	private ToolStripSeparator _toolStripSeparator5;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("panel1")]
 	private Panel _panel1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("pictureBox1")]
 	private PictureBox _pictureBox1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("tsslHeadsoftLogo")]
 	private ToolStripStatusLabel _tsslHeadsoftLogo;
 
@@ -193,13 +151,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ListView lvwAppList
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _lvwAppList;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			ColumnClickEventHandler value2 = lvwAppList_ColumnClick;
@@ -219,13 +175,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ColumnHeader colAppId
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _colAppId;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_colAppId = value;
@@ -234,13 +188,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ColumnHeader colName
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _colName;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_colName = value;
@@ -249,13 +201,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ColumnHeader colType
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _colType;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_colType = value;
@@ -264,13 +214,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ColumnHeader colGenre
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _colGenre;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_colGenre = value;
@@ -279,13 +227,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ColumnHeader colPublisher
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _colPublisher;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_colPublisher = value;
@@ -294,13 +240,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ColumnHeader colDeveloper
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _colDeveloper;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_colDeveloper = value;
@@ -309,13 +253,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ColumnHeader colExecutable
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _colExecutable;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_colExecutable = value;
@@ -324,13 +266,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ColumnHeader colArguments
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _colArguments;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_colArguments = value;
@@ -339,13 +279,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ColumnHeader colOSList
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _colOSList;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_colOSList = value;
@@ -354,13 +292,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ColumnHeader colReleaseDate
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _colReleaseDate;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_colReleaseDate = value;
@@ -369,13 +305,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ColumnHeader colDescription
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _colDescription;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_colDescription = value;
@@ -384,13 +318,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ToolStrip tsApps
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _tsApps;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_tsApps = value;
@@ -399,13 +331,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual StatusStrip ssApps
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ssApps;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ssApps = value;
@@ -414,13 +344,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ToolStripButton tsbImportApps
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _tsbImportApps;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = tsbImportApps_Click;
@@ -440,13 +368,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ToolStripButton tsbDownloadAssets
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _tsbDownloadAssets;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = tsbDownloadAssets_Click;
@@ -466,13 +392,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ColumnHeader colLibraryFolder
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _colLibraryFolder;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_colLibraryFolder = value;
@@ -481,13 +405,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ColumnHeader colInstallDir
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _colInstallDir;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_colInstallDir = value;
@@ -496,13 +418,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ContextMenuStrip cmsApps
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _cmsApps;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_cmsApps = value;
@@ -511,13 +431,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ToolStripMenuItem tsmiOpenFileLocation
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _tsmiOpenFileLocation;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = tsmiOpenFileLocation_Click;
@@ -537,13 +455,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ToolStripMenuItem tsmiLaunchApp
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _tsmiLaunchApp;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = tsmiLaunchApp_Click;
@@ -563,13 +479,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ToolStripButton tsbRemoveApps
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _tsbRemoveApps;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = tsbRemoveApps_Click;
@@ -589,13 +503,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ColumnHeader colInstalled
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _colInstalled;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_colInstalled = value;
@@ -604,13 +516,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ImageList imApps
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _imApps;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_imApps = value;
@@ -619,13 +529,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ToolStripButton tsbRefresh
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _tsbRefresh;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = tsbRefresh_Click;
@@ -645,13 +553,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ToolStripSeparator toolStripSeparator3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _toolStripSeparator3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_toolStripSeparator3 = value;
@@ -660,13 +566,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ToolStripButton tsbSelectAll
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _tsbSelectAll;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = tsbSelectAll_Click;
@@ -686,13 +590,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ToolStripButton tsbClear
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _tsbClear;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = tsbClear_Click;
@@ -712,13 +614,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ToolStripSeparator toolStripSeparator1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _toolStripSeparator1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_toolStripSeparator1 = value;
@@ -727,13 +627,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ToolStripSeparator toolStripSeparator2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _toolStripSeparator2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_toolStripSeparator2 = value;
@@ -742,13 +640,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ToolStripButton tsbStartService
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _tsbStartService;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = tsbStartService_Click;
@@ -768,13 +664,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ToolStripButton tsbStopService
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _tsbStopService;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = tsbStopService_Click;
@@ -794,13 +688,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ToolStripSeparator toolStripSeparator4
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _toolStripSeparator4;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_toolStripSeparator4 = value;
@@ -809,13 +701,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ToolStripCheckBox tscbVrManifest
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _tscbVrManifest;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler obj = tscbVrManifest_CheckedChanged;
@@ -835,13 +725,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ToolStripSpringTextBox tstbSearch
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _tstbSearch;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_tstbSearch = value;
@@ -850,13 +738,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ToolStripButton tsbSearch
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _tsbSearch;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = tsbSearch_Click;
@@ -876,13 +762,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ToolStripButton tsbRestartService
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _tsbRestartService;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = tsbRestartService_Click;
@@ -902,13 +786,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ToolStripLabel tslSearch
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _tslSearch;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_tslSearch = value;
@@ -917,13 +799,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ToolStripSeparator toolStripSeparator5
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _toolStripSeparator5;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_toolStripSeparator5 = value;
@@ -932,13 +812,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual Panel panel1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _panel1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_panel1 = value;
@@ -947,13 +825,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual PictureBox pictureBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _pictureBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = pictureBox1_Click;
@@ -973,13 +849,11 @@ public class frmImportSteamApps : Form
 
 	internal virtual ToolStripStatusLabel tsslHeadsoftLogo
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _tsslHeadsoftLogo;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = tsslHeadsoftLogo_Click;

@@ -6,10 +6,8 @@ using System.Xml.Linq;
 
 namespace SteamVR.My;
 
-[CompilerGenerated]
 internal sealed class InternalXmlHelper
 {
-	[CompilerGenerated]
 	private sealed class RemoveNamespaceAttributesClosure
 	{
 		private readonly string[] m_inScopePrefixes;

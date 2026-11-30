@@ -15,43 +15,34 @@ public class FrmIgnoredApps : Form
 {
 	private IContainer components;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("GroupBox1")]
 	private GroupBox _GroupBox1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ListView1")]
 	private ListView _ListView1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ColumnHeader1")]
 	private ColumnHeader _ColumnHeader1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ColumnHeader2")]
 	private ColumnHeader _ColumnHeader2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ColumnHeader3")]
 	private ColumnHeader _ColumnHeader3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button1")]
 	private Button _Button1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button2")]
 	private Button _Button2;
 
 	internal virtual GroupBox GroupBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _GroupBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_GroupBox1 = value;
@@ -60,13 +51,11 @@ public class FrmIgnoredApps : Form
 
 	internal virtual ListView ListView1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ListView1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ListView1 = value;
@@ -75,13 +64,11 @@ public class FrmIgnoredApps : Form
 
 	internal virtual ColumnHeader ColumnHeader1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ColumnHeader1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ColumnHeader1 = value;
@@ -90,13 +77,11 @@ public class FrmIgnoredApps : Form
 
 	internal virtual ColumnHeader ColumnHeader2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ColumnHeader2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ColumnHeader2 = value;
@@ -105,13 +90,11 @@ public class FrmIgnoredApps : Form
 
 	internal virtual ColumnHeader ColumnHeader3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ColumnHeader3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ColumnHeader3 = value;
@@ -120,13 +103,11 @@ public class FrmIgnoredApps : Form
 
 	internal virtual Button Button1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button1_Click;
@@ -146,13 +127,11 @@ public class FrmIgnoredApps : Form
 
 	internal virtual Button Button2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button2_Click;

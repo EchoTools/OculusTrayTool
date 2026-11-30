@@ -18,155 +18,117 @@ public class frmVoiceSettings : Form
 
 	private IContainer components;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("GroupBox1")]
 	private GroupBox _GroupBox1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button1")]
 	private Button _Button1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label2")]
 	private Label _Label2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolTip1")]
 	private ToolTip _ToolTip1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button3")]
 	private Button _Button3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("LabelConfidencePercent")]
 	private Label _LabelConfidencePercent;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label1")]
 	private Label _Label1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("TrackBar1")]
 	private TrackBar _TrackBar1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("DotNetBarTabcontrol1")]
 	private DotNetBarTabcontrol _DotNetBarTabcontrol1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("TabPage1")]
 	private TabPage _TabPage1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ListView1")]
 	private ListView _ListView1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ColumnHeader1")]
 	private ColumnHeader _ColumnHeader1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ColumnHeader2")]
 	private ColumnHeader _ColumnHeader2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ColumnHeader3")]
 	private ColumnHeader _ColumnHeader3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("TabPage2")]
 	private TabPage _TabPage2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ListView2")]
 	private ListView _ListView2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ColumnHeader4")]
 	private ColumnHeader _ColumnHeader4;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ColumnHeader5")]
 	private ColumnHeader _ColumnHeader5;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("TabPage3")]
 	private TabPage _TabPage3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("LabelExplain")]
 	private Label _LabelExplain;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("CheckBox1")]
 	private CheckBox _CheckBox1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label3")]
 	private Label _Label3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("CheckBox2")]
 	private CheckBox _CheckBox2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("CheckBox4")]
 	private CheckBox _CheckBox4;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("CheckBox3")]
 	private CheckBox _CheckBox3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label4")]
 	private Label _Label4;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboDevice")]
 	private ComboBox _ComboDevice;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ButtonListen")]
 	private Button _ButtonListen;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ImageList1")]
 	private ImageList _ImageList1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("LabelKey")]
 	private Label _LabelKey;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("GroupBox2")]
 	private GroupBox _GroupBox2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("CheckBox5")]
 	private CheckBox _CheckBox5;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("CheckBox6")]
 	private CheckBox _CheckBox6;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("CheckBox7")]
 	private CheckBox _CheckBox7;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboBox1")]
 	private ComboBox _ComboBox1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label5")]
 	private Label _Label5;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button4")]
 	private Button _Button4;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button2")]
 	private Button _Button2;
 
@@ -182,13 +144,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual GroupBox GroupBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _GroupBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_GroupBox1 = value;
@@ -197,13 +157,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual Button Button1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button1_Click;
@@ -223,13 +181,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual Label Label2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label2 = value;
@@ -238,13 +194,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual ToolTip ToolTip1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolTip1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ToolTip1 = value;
@@ -253,13 +207,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual Button Button3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button3_Click;
@@ -279,13 +231,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual Label LabelConfidencePercent
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _LabelConfidencePercent;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_LabelConfidencePercent = value;
@@ -294,13 +244,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual Label Label1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label1 = value;
@@ -309,13 +257,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual TrackBar TrackBar1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _TrackBar1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = TrackBar1_Scroll;
@@ -338,13 +284,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual DotNetBarTabcontrol DotNetBarTabcontrol1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _DotNetBarTabcontrol1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_DotNetBarTabcontrol1 = value;
@@ -353,13 +297,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual TabPage TabPage1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _TabPage1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_TabPage1 = value;
@@ -368,13 +310,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual ListView ListView1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ListView1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			MouseEventHandler value2 = ListView1_MouseClick;
@@ -394,13 +334,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual ColumnHeader ColumnHeader1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ColumnHeader1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ColumnHeader1 = value;
@@ -409,13 +347,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual ColumnHeader ColumnHeader2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ColumnHeader2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ColumnHeader2 = value;
@@ -424,13 +360,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual ColumnHeader ColumnHeader3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ColumnHeader3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ColumnHeader3 = value;
@@ -439,13 +373,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual TabPage TabPage2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _TabPage2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_TabPage2 = value;
@@ -454,13 +386,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual ListView ListView2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ListView2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ListView2 = value;
@@ -469,13 +399,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual ColumnHeader ColumnHeader4
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ColumnHeader4;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ColumnHeader4 = value;
@@ -484,13 +412,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual ColumnHeader ColumnHeader5
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ColumnHeader5;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ColumnHeader5 = value;
@@ -499,13 +425,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual TabPage TabPage3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _TabPage3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_TabPage3 = value;
@@ -514,13 +438,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual Label LabelExplain
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _LabelExplain;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_LabelExplain = value;
@@ -529,13 +451,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual CheckBox CheckBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _CheckBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = CheckBox1_CheckedChanged;
@@ -558,13 +478,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual Label Label3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label3 = value;
@@ -573,13 +491,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual CheckBox CheckBox2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _CheckBox2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = CheckBox2_CheckedChanged;
@@ -602,13 +518,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual CheckBox CheckBox4
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _CheckBox4;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = CheckBox4_CheckedChanged;
@@ -631,13 +545,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual CheckBox CheckBox3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _CheckBox3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = CheckBox3_CheckedChanged;
@@ -660,13 +572,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual Label Label4
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label4;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label4 = value;
@@ -675,13 +585,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual ComboBox ComboDevice
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboDevice;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ComboDevice_SelectedIndexChanged;
@@ -704,13 +612,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual Button ButtonListen
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ButtonListen;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ButtonListen_Click;
@@ -730,13 +636,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual ImageList ImageList1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ImageList1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ImageList1 = value;
@@ -745,13 +649,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual Label LabelKey
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _LabelKey;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_LabelKey = value;
@@ -760,13 +662,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual GroupBox GroupBox2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _GroupBox2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_GroupBox2 = value;
@@ -775,13 +675,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual CheckBox CheckBox5
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _CheckBox5;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = CheckBox5_CheckedChanged;
@@ -804,13 +702,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual CheckBox CheckBox6
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _CheckBox6;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = CheckBox6_CheckedChanged;
@@ -833,13 +729,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual CheckBox CheckBox7
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _CheckBox7;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = CheckBox7_CheckedChanged;
@@ -859,13 +753,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual ComboBox ComboBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ComboBox1_SelectedIndexChanged;
@@ -888,13 +780,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual Label Label5
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label5;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label5 = value;
@@ -903,13 +793,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual Button Button4
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button4;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button4_Click;
@@ -929,13 +817,11 @@ public class frmVoiceSettings : Form
 
 	internal virtual Button Button2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button2_Click;

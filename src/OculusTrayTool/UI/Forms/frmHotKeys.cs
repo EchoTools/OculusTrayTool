@@ -13,63 +13,48 @@ public class frmHotKeys : Form
 {
 	private IContainer components;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ListView1")]
 	private ListView _ListView1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ColumnHeader1")]
 	private ColumnHeader _ColumnHeader1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ColumnHeader3")]
 	private ColumnHeader _ColumnHeader3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("GroupBox3")]
 	private GroupBox _GroupBox3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("GroupBox1")]
 	private GroupBox _GroupBox1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboFunction")]
 	private ComboBox _ComboFunction;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button1")]
 	private Button _Button1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ContextMenuStrip1")]
 	private ContextMenuStrip _ContextMenuStrip1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("DeleteHotKeyToolStripMenuItem")]
 	private ToolStripMenuItem _DeleteHotKeyToolStripMenuItem;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("CheckBox1")]
 	private CheckBox _CheckBox1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label1")]
 	private Label _Label1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button2")]
 	private Button _Button2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button3")]
 	private Button _Button3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolTip1")]
 	private ToolTip _ToolTip1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button4")]
 	private Button _Button4;
 
@@ -83,13 +68,11 @@ public class frmHotKeys : Form
 
 	internal virtual ListView ListView1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ListView1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			MouseEventHandler value2 = ListView1_MouseMove;
@@ -112,13 +95,11 @@ public class frmHotKeys : Form
 
 	internal virtual ColumnHeader ColumnHeader1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ColumnHeader1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ColumnHeader1 = value;
@@ -127,13 +108,11 @@ public class frmHotKeys : Form
 
 	internal virtual ColumnHeader ColumnHeader3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ColumnHeader3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ColumnHeader3 = value;
@@ -142,13 +121,11 @@ public class frmHotKeys : Form
 
 	internal virtual GroupBox GroupBox3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _GroupBox3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_GroupBox3 = value;
@@ -157,13 +134,11 @@ public class frmHotKeys : Form
 
 	internal virtual GroupBox GroupBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _GroupBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_GroupBox1 = value;
@@ -172,13 +147,11 @@ public class frmHotKeys : Form
 
 	internal virtual ComboBox ComboFunction
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboFunction;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			KeyPressEventHandler value2 = ComboFunction_KeyPress;
@@ -198,13 +171,11 @@ public class frmHotKeys : Form
 
 	internal virtual Button Button1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button1_Click;
@@ -224,13 +195,11 @@ public class frmHotKeys : Form
 
 	internal virtual ContextMenuStrip ContextMenuStrip1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ContextMenuStrip1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			CancelEventHandler value2 = ContextMenuStrip1_Opening;
@@ -250,13 +219,11 @@ public class frmHotKeys : Form
 
 	internal virtual ToolStripMenuItem DeleteHotKeyToolStripMenuItem
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _DeleteHotKeyToolStripMenuItem;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = DeleteHotKeyToolStripMenuItem_Click;
@@ -276,13 +243,11 @@ public class frmHotKeys : Form
 
 	internal virtual CheckBox CheckBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _CheckBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = CheckBox1_CheckedChanged;
@@ -302,13 +267,11 @@ public class frmHotKeys : Form
 
 	internal virtual Label Label1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label1 = value;
@@ -317,13 +280,11 @@ public class frmHotKeys : Form
 
 	internal virtual Button Button2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button2_Click;
@@ -343,13 +304,11 @@ public class frmHotKeys : Form
 
 	internal virtual Button Button3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button3_Click;
@@ -369,13 +328,11 @@ public class frmHotKeys : Form
 
 	internal virtual ToolTip ToolTip1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolTip1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ToolTip1 = value;
@@ -384,13 +341,11 @@ public class frmHotKeys : Form
 
 	internal virtual Button Button4
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button4;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button4_Click;

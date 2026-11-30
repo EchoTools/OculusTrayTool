@@ -56,7 +56,6 @@ internal sealed class MyProject
 	[ComVisible(false)]
 	internal sealed class ThreadSafeObjectProvider<T> where T : new()
 	{
-		[CompilerGenerated]
 		[ThreadStatic]
 		private static T m_ThreadStaticValue;
 

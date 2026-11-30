@@ -35,151 +35,114 @@ public class frmLibrary : Form
 
 	private IContainer components;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ListView1")]
 	private ListView _ListView1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolTip1")]
 	private ToolTip _ToolTip1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ContextMenuStrip1")]
 	private ContextMenuStrip _ContextMenuStrip1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolStripMenuItem3")]
 	private ToolStripMenuItem _ToolStripMenuItem3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolStripMenuItem2")]
 	private ToolStripMenuItem _ToolStripMenuItem2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolStripMenuItem4")]
 	private ToolStripMenuItem _ToolStripMenuItem4;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolStripMenuItem7")]
 	private ToolStripMenuItem _ToolStripMenuItem7;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolStripMenuItem8")]
 	private ToolStripMenuItem _ToolStripMenuItem8;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("PicturePlay")]
 	private PictureBox _PicturePlay;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ContextMenuStrip2")]
 	private ContextMenuStrip _ContextMenuStrip2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ReEnableAppToolStripMenuItem")]
 	private ToolStripMenuItem _ReEnableAppToolStripMenuItem;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("GroupBox1")]
 	private GroupBox _GroupBox1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("TextBox1")]
 	private TextBox _TextBox1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button2")]
 	private Button _Button2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label6")]
 	private Label _Label6;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolStripMenuItem1")]
 	private ToolStripMenuItem _ToolStripMenuItem1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolStripMenuItem9")]
 	private ToolStripMenuItem _ToolStripMenuItem9;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolStripSeparator1")]
 	private ToolStripSeparator _ToolStripSeparator1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolStripSeparator2")]
 	private ToolStripSeparator _ToolStripSeparator2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("GroupBox2")]
 	private GroupBox _GroupBox2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ShowAppInLibraryAndProfilesToolStripMenuItem")]
 	private ToolStripMenuItem _ShowAppInLibraryAndProfilesToolStripMenuItem;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("DotNetBarTabcontrol1")]
 	private DotNetBarTabcontrol _DotNetBarTabcontrol1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("TabPage1")]
 	private TabPage _TabPage1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("MenuStrip1")]
 	private MenuStrip _MenuStrip1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("OptionsToolStripMenuItem")]
 	private ToolStripMenuItem _OptionsToolStripMenuItem;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("AddSteamVRToolStripMenuItem")]
 	private ToolStripMenuItem _AddSteamVRToolStripMenuItem;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ShowToolStripMenuItem")]
 	private ToolStripMenuItem _ShowToolStripMenuItem;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ShowRemoved3rdPartyAppsToolStripMenuItem")]
 	private ToolStripMenuItem _ShowRemoved3rdPartyAppsToolStripMenuItem;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("SortingToolStripMenuItem")]
 	private ToolStripMenuItem _SortingToolStripMenuItem;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("AscendingToolStripMenuItem")]
 	private ToolStripMenuItem _AscendingToolStripMenuItem;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("DescendingToolStripMenuItem")]
 	private ToolStripMenuItem _DescendingToolStripMenuItem;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("RefreshLibraryToolStripMenuItem")]
 	private ToolStripMenuItem _RefreshLibraryToolStripMenuItem;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ShowIgnoredAppsToolStripMenuItem")]
 	private ToolStripMenuItem _ShowIgnoredAppsToolStripMenuItem;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolStripMenuItem5")]
 	private ToolStripMenuItem _ToolStripMenuItem5;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolStripMenuItem6")]
 	private ToolStripMenuItem _ToolStripMenuItem6;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ToolStripSeparator3")]
 	private ToolStripSeparator _ToolStripSeparator3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("RemoveProfileToolStripMenuItem")]
 	private ToolStripMenuItem _RemoveProfileToolStripMenuItem;
 
@@ -213,7 +176,6 @@ public class frmLibrary : Form
 
 	public int IconsLocalDBVersion;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Client")]
 	private WebClient _Client;
 
@@ -253,13 +215,11 @@ public class frmLibrary : Form
 
 	internal virtual ListView ListView1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ListView1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			MouseEventHandler value2 = ListView1_MouseMove;
@@ -279,13 +239,11 @@ public class frmLibrary : Form
 
 	internal virtual ToolTip ToolTip1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolTip1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ToolTip1 = value;
@@ -294,13 +252,11 @@ public class frmLibrary : Form
 
 	internal virtual ContextMenuStrip ContextMenuStrip1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ContextMenuStrip1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			CancelEventHandler value2 = ContextMenuStrip1_Opening;
@@ -323,13 +279,11 @@ public class frmLibrary : Form
 
 	internal virtual ToolStripMenuItem ToolStripMenuItem3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolStripMenuItem3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ToolStripMenuItem3 = value;
@@ -338,13 +292,11 @@ public class frmLibrary : Form
 
 	internal virtual ToolStripMenuItem ToolStripMenuItem2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolStripMenuItem2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ToolStripMenuItem2_Click;
@@ -364,13 +316,11 @@ public class frmLibrary : Form
 
 	internal virtual ToolStripMenuItem ToolStripMenuItem4
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolStripMenuItem4;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ToolStripMenuItem4_Click;
@@ -390,13 +340,11 @@ public class frmLibrary : Form
 
 	internal virtual ToolStripMenuItem ToolStripMenuItem7
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolStripMenuItem7;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ToolStripMenuItem7_Click;
@@ -416,13 +364,11 @@ public class frmLibrary : Form
 
 	internal virtual ToolStripMenuItem ToolStripMenuItem8
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolStripMenuItem8;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ToolStripMenuItem8_Click;
@@ -442,13 +388,11 @@ public class frmLibrary : Form
 
 	internal virtual PictureBox PicturePlay
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _PicturePlay;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			MouseEventHandler value2 = PicturePlay_MouseUp;
@@ -468,13 +412,11 @@ public class frmLibrary : Form
 
 	internal virtual ContextMenuStrip ContextMenuStrip2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ContextMenuStrip2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			CancelEventHandler value2 = ContextMenuStrip2_Opening;
@@ -494,13 +436,11 @@ public class frmLibrary : Form
 
 	internal virtual ToolStripMenuItem ReEnableAppToolStripMenuItem
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ReEnableAppToolStripMenuItem;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ReEnableAppToolStripMenuItem = value;
@@ -509,13 +449,11 @@ public class frmLibrary : Form
 
 	internal virtual GroupBox GroupBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _GroupBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_GroupBox1 = value;
@@ -524,13 +462,11 @@ public class frmLibrary : Form
 
 	internal virtual TextBox TextBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _TextBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			KeyEventHandler value2 = TextBox1_KeyDown;
@@ -550,13 +486,11 @@ public class frmLibrary : Form
 
 	internal virtual Button Button2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button2_Click;
@@ -576,13 +510,11 @@ public class frmLibrary : Form
 
 	internal virtual Label Label6
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label6;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label6 = value;
@@ -591,13 +523,11 @@ public class frmLibrary : Form
 
 	internal virtual ToolStripMenuItem ToolStripMenuItem1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolStripMenuItem1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ToolStripMenuItem1_Click;
@@ -617,13 +547,11 @@ public class frmLibrary : Form
 
 	internal virtual ToolStripMenuItem ToolStripMenuItem9
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolStripMenuItem9;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ToolStripMenuItem9_Click;
@@ -643,13 +571,11 @@ public class frmLibrary : Form
 
 	internal virtual ToolStripSeparator ToolStripSeparator1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolStripSeparator1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ToolStripSeparator1 = value;
@@ -658,13 +584,11 @@ public class frmLibrary : Form
 
 	internal virtual ToolStripSeparator ToolStripSeparator2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolStripSeparator2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ToolStripSeparator2 = value;
@@ -673,13 +597,11 @@ public class frmLibrary : Form
 
 	internal virtual GroupBox GroupBox2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _GroupBox2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_GroupBox2 = value;
@@ -688,13 +610,11 @@ public class frmLibrary : Form
 
 	internal virtual ToolStripMenuItem ShowAppInLibraryAndProfilesToolStripMenuItem
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ShowAppInLibraryAndProfilesToolStripMenuItem;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ShowAppInLibraryAndProfilesToolStripMenuItem_Click;
@@ -714,13 +634,11 @@ public class frmLibrary : Form
 
 	internal virtual DotNetBarTabcontrol DotNetBarTabcontrol1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _DotNetBarTabcontrol1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_DotNetBarTabcontrol1 = value;
@@ -729,13 +647,11 @@ public class frmLibrary : Form
 
 	internal virtual TabPage TabPage1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _TabPage1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_TabPage1 = value;
@@ -744,13 +660,11 @@ public class frmLibrary : Form
 
 	internal virtual MenuStrip MenuStrip1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _MenuStrip1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_MenuStrip1 = value;
@@ -759,13 +673,11 @@ public class frmLibrary : Form
 
 	internal virtual ToolStripMenuItem OptionsToolStripMenuItem
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _OptionsToolStripMenuItem;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_OptionsToolStripMenuItem = value;
@@ -774,13 +686,11 @@ public class frmLibrary : Form
 
 	internal virtual ToolStripMenuItem AddSteamVRToolStripMenuItem
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _AddSteamVRToolStripMenuItem;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = AddSteamVRToolStripMenuItem_Click;
@@ -800,13 +710,11 @@ public class frmLibrary : Form
 
 	internal virtual ToolStripMenuItem ShowToolStripMenuItem
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ShowToolStripMenuItem;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ShowToolStripMenuItem_Click;
@@ -826,13 +734,11 @@ public class frmLibrary : Form
 
 	internal virtual ToolStripMenuItem ShowRemoved3rdPartyAppsToolStripMenuItem
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ShowRemoved3rdPartyAppsToolStripMenuItem;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ShowRemoved3rdPartyAppsToolStripMenuItem = value;
@@ -841,13 +747,11 @@ public class frmLibrary : Form
 
 	internal virtual ToolStripMenuItem SortingToolStripMenuItem
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _SortingToolStripMenuItem;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_SortingToolStripMenuItem = value;
@@ -856,13 +760,11 @@ public class frmLibrary : Form
 
 	internal virtual ToolStripMenuItem AscendingToolStripMenuItem
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _AscendingToolStripMenuItem;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = AscendingToolStripMenuItem_Click;
@@ -882,13 +784,11 @@ public class frmLibrary : Form
 
 	internal virtual ToolStripMenuItem DescendingToolStripMenuItem
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _DescendingToolStripMenuItem;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = DescendingToolStripMenuItem_Click;
@@ -908,13 +808,11 @@ public class frmLibrary : Form
 
 	internal virtual ToolStripMenuItem RefreshLibraryToolStripMenuItem
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _RefreshLibraryToolStripMenuItem;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = RefreshLibraryToolStripMenuItem_Click;
@@ -934,13 +832,11 @@ public class frmLibrary : Form
 
 	internal virtual ToolStripMenuItem ShowIgnoredAppsToolStripMenuItem
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ShowIgnoredAppsToolStripMenuItem;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ShowIgnoredAppsToolStripMenuItem_Click;
@@ -960,13 +856,11 @@ public class frmLibrary : Form
 
 	internal virtual ToolStripMenuItem ToolStripMenuItem5
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolStripMenuItem5;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ToolStripMenuItem5_Click;
@@ -986,13 +880,11 @@ public class frmLibrary : Form
 
 	internal virtual ToolStripMenuItem ToolStripMenuItem6
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolStripMenuItem6;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ToolStripMenuItem6_Click;
@@ -1012,13 +904,11 @@ public class frmLibrary : Form
 
 	internal virtual ToolStripSeparator ToolStripSeparator3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ToolStripSeparator3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ToolStripSeparator3 = value;
@@ -1027,13 +917,11 @@ public class frmLibrary : Form
 
 	internal virtual ToolStripMenuItem RemoveProfileToolStripMenuItem
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _RemoveProfileToolStripMenuItem;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = RemoveProfileToolStripMenuItem_Click;
@@ -1053,13 +941,11 @@ public class frmLibrary : Form
 
 	protected virtual WebClient Client
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Client;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Client = value;

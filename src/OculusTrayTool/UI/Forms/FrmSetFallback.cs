@@ -13,123 +13,93 @@ public class FrmSetFallback : Form
 {
 	private IContainer components;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("GroupBox1")]
 	private GroupBox _GroupBox1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboMicFallback")]
 	private ComboBox _ComboMicFallback;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboAudioFallback")]
 	private ComboBox _ComboAudioFallback;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label2")]
 	private Label _Label2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label1")]
 	private Label _Label1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button1")]
 	private Button _Button1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button2")]
 	private Button _Button2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboBox2")]
 	private ComboBox _ComboBox2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboBox1")]
 	private ComboBox _ComboBox1;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label4")]
 	private Label _Label4;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label3")]
 	private Label _Label3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Button3")]
 	private Button _Button3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboCommFallback")]
 	private ComboBox _ComboCommFallback;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label6")]
 	private Label _Label6;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("GroupBox3")]
 	private GroupBox _GroupBox3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("GroupBox2")]
 	private GroupBox _GroupBox2;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label5")]
 	private Label _Label5;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboCommMicFallback")]
 	private ComboBox _ComboCommMicFallback;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label7")]
 	private Label _Label7;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboBox3")]
 	private ComboBox _ComboBox3;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label8")]
 	private Label _Label8;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboBox4")]
 	private ComboBox _ComboBox4;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label9")]
 	private Label _Label9;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("GroupBox4")]
 	private GroupBox _GroupBox4;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("GroupBox5")]
 	private GroupBox _GroupBox5;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label10")]
 	private Label _Label10;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboBox5")]
 	private ComboBox _ComboBox5;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("ComboBox6")]
 	private ComboBox _ComboBox6;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label11")]
 	private Label _Label11;
 
-	[CompilerGenerated]
 	[AccessedThroughProperty("Label12")]
 	private Label _Label12;
 
@@ -139,13 +109,11 @@ public class FrmSetFallback : Form
 
 	internal virtual GroupBox GroupBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _GroupBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_GroupBox1 = value;
@@ -154,13 +122,11 @@ public class FrmSetFallback : Form
 
 	internal virtual ComboBox ComboMicFallback
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboMicFallback;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ComboMicFallback = value;
@@ -169,13 +135,11 @@ public class FrmSetFallback : Form
 
 	internal virtual ComboBox ComboAudioFallback
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboAudioFallback;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ComboAudioFallback = value;
@@ -184,13 +148,11 @@ public class FrmSetFallback : Form
 
 	internal virtual Label Label2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label2 = value;
@@ -199,13 +161,11 @@ public class FrmSetFallback : Form
 
 	internal virtual Label Label1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label1 = value;
@@ -214,13 +174,11 @@ public class FrmSetFallback : Form
 
 	internal virtual Button Button1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button1_Click;
@@ -240,13 +198,11 @@ public class FrmSetFallback : Form
 
 	internal virtual Button Button2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button2_Click;
@@ -266,13 +222,11 @@ public class FrmSetFallback : Form
 
 	internal virtual ComboBox ComboBox2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboBox2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ComboBox2_SelectedIndexChanged;
@@ -292,13 +246,11 @@ public class FrmSetFallback : Form
 
 	internal virtual ComboBox ComboBox1
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboBox1;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = ComboBox1_SelectedIndexChanged;
@@ -318,13 +270,11 @@ public class FrmSetFallback : Form
 
 	internal virtual Label Label4
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label4;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label4 = value;
@@ -333,13 +283,11 @@ public class FrmSetFallback : Form
 
 	internal virtual Label Label3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label3 = value;
@@ -348,13 +296,11 @@ public class FrmSetFallback : Form
 
 	internal virtual Button Button3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Button3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			EventHandler value2 = Button3_Click;
@@ -374,13 +320,11 @@ public class FrmSetFallback : Form
 
 	internal virtual ComboBox ComboCommFallback
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboCommFallback;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ComboCommFallback = value;
@@ -389,13 +333,11 @@ public class FrmSetFallback : Form
 
 	internal virtual Label Label6
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label6;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label6 = value;
@@ -404,13 +346,11 @@ public class FrmSetFallback : Form
 
 	internal virtual GroupBox GroupBox3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _GroupBox3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_GroupBox3 = value;
@@ -419,13 +359,11 @@ public class FrmSetFallback : Form
 
 	internal virtual GroupBox GroupBox2
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _GroupBox2;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_GroupBox2 = value;
@@ -434,13 +372,11 @@ public class FrmSetFallback : Form
 
 	internal virtual Label Label5
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label5;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label5 = value;
@@ -449,13 +385,11 @@ public class FrmSetFallback : Form
 
 	internal virtual ComboBox ComboCommMicFallback
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboCommMicFallback;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ComboCommMicFallback = value;
@@ -464,13 +398,11 @@ public class FrmSetFallback : Form
 
 	internal virtual Label Label7
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label7;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label7 = value;
@@ -479,13 +411,11 @@ public class FrmSetFallback : Form
 
 	internal virtual ComboBox ComboBox3
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboBox3;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ComboBox3 = value;
@@ -494,13 +424,11 @@ public class FrmSetFallback : Form
 
 	internal virtual Label Label8
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label8;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label8 = value;
@@ -509,13 +437,11 @@ public class FrmSetFallback : Form
 
 	internal virtual ComboBox ComboBox4
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboBox4;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ComboBox4 = value;
@@ -524,13 +450,11 @@ public class FrmSetFallback : Form
 
 	internal virtual Label Label9
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label9;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label9 = value;
@@ -539,13 +463,11 @@ public class FrmSetFallback : Form
 
 	internal virtual GroupBox GroupBox4
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _GroupBox4;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_GroupBox4 = value;
@@ -554,13 +476,11 @@ public class FrmSetFallback : Form
 
 	internal virtual GroupBox GroupBox5
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _GroupBox5;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_GroupBox5 = value;
@@ -569,13 +489,11 @@ public class FrmSetFallback : Form
 
 	internal virtual Label Label10
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label10;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label10 = value;
@@ -584,13 +502,11 @@ public class FrmSetFallback : Form
 
 	internal virtual ComboBox ComboBox5
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboBox5;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ComboBox5 = value;
@@ -599,13 +515,11 @@ public class FrmSetFallback : Form
 
 	internal virtual ComboBox ComboBox6
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _ComboBox6;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_ComboBox6 = value;
@@ -614,13 +528,11 @@ public class FrmSetFallback : Form
 
 	internal virtual Label Label11
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label11;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label11 = value;
@@ -629,13 +541,11 @@ public class FrmSetFallback : Form
 
 	internal virtual Label Label12
 	{
-		[CompilerGenerated]
 		get
 		{
 			return _Label12;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
-		[CompilerGenerated]
 		set
 		{
 			_Label12 = value;
