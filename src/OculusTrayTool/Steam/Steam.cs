@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Net;
-using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading;
 using Microsoft.VisualBasic.CompilerServices;
@@ -917,7 +916,7 @@ public class Steam
 	public bool TryDownloadAppHeader(ulong appId, object tag, DownloadProgressChangedEventHandler downloadProgressChanged, EventHandler<DataDownloadEventArgs> downloadComplete)
 	{
 		string url = $"https://steamcdn-a.akamaihd.net/steam/apps/{appId}/header.jpg";
-		return TryDownloadFile(url, RuntimeHelpers.GetObjectValue(tag), downloadProgressChanged, downloadComplete);
+		return TryDownloadFile(url, tag, downloadProgressChanged, downloadComplete);
 	}
 
 	public static bool TryDownloadFile(string url, object tag, DownloadProgressChangedEventHandler downloadProgressChanged, EventHandler<DataDownloadEventArgs> downloadComplete)
@@ -936,8 +935,8 @@ public class Steam
 					}
 					object[] array = (object[])e.UserState;
 					Uri uri2 = (Uri)array[0];
-					object objectValue2 = RuntimeHelpers.GetObjectValue(array[1]);
-					object objectValue3 = RuntimeHelpers.GetObjectValue(array[2]);
+					object objectValue2 = array[1];
+					object objectValue3 = array[2];
 					string text = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
 					string text2 = Path.Combine(text, Path.GetFileName(uri2.LocalPath));
 					if (!Directory.Exists(text))
@@ -951,7 +950,7 @@ public class Steam
 					File.WriteAllBytes(text2, e.Result);
 					if (downloadComplete != null)
 					{
-						downloadComplete(null, new DataDownloadEventArgs(text2, RuntimeHelpers.GetObjectValue(objectValue3)));
+						downloadComplete(null, new DataDownloadEventArgs(text2, objectValue3));
 					}
 					object obj2 = objectValue2;
 					ObjectFlowControl.CheckForSyncLockOnValueType(obj2);
@@ -959,7 +958,7 @@ public class Steam
 					try
 					{
 						Monitor.Enter(obj2, ref lockTaken2);
-						Monitor.Pulse(RuntimeHelpers.GetObjectValue(objectValue2));
+						Monitor.Pulse(objectValue2);
 					}
 					finally
 					{
@@ -970,7 +969,7 @@ public class Steam
 					}
 				};
 				Uri uri = new Uri(url);
-				object objectValue = RuntimeHelpers.GetObjectValue(new object());
+				object objectValue = new object();
 				object obj = objectValue;
 				ObjectFlowControl.CheckForSyncLockOnValueType(obj);
 				bool lockTaken = false;
@@ -978,7 +977,7 @@ public class Steam
 				{
 					Monitor.Enter(obj, ref lockTaken);
 					webClient.DownloadDataAsync(uri, new object[3] { uri, objectValue, tag });
-					Monitor.Wait(RuntimeHelpers.GetObjectValue(objectValue));
+					Monitor.Wait(objectValue);
 				}
 				finally
 				{
@@ -1024,11 +1023,11 @@ public class Steam
 						File.WriteAllBytes(text2, e.Result);
 						if (downloadComplete != null)
 						{
-							downloadComplete(null, new DataDownloadEventArgs(text2, RuntimeHelpers.GetObjectValue(tag)));
+							downloadComplete(null, new DataDownloadEventArgs(text2, tag));
 						}
 					}
 				};
-				webClient.DownloadDataAsync(address, RuntimeHelpers.GetObjectValue(tag));
+				webClient.DownloadDataAsync(address, tag);
 			}
 			return true;
 		}
@@ -1059,7 +1058,7 @@ public class Steam
 						File.WriteAllBytes(text, e.Result);
 						if (downloadComplete != null)
 						{
-							downloadComplete(null, new DataDownloadEventArgs(text, RuntimeHelpers.GetObjectValue(tag)));
+							downloadComplete(null, new DataDownloadEventArgs(text, tag));
 						}
 					}
 				};

@@ -1351,9 +1351,9 @@ public class frmImportSteamApps : Form
 						{
 							object[] array = (object[])_e.UserState;
 							Uri uri = (Uri)array[0];
-							object objectValue = RuntimeHelpers.GetObjectValue(array[1]);
-							object objectValue2 = RuntimeHelpers.GetObjectValue(array[2]);
-							frmProcessing2.UpdateProgressBar(_e.ProgressPercentage, $"Downloading '{RuntimeHelpers.GetObjectValue(objectValue2)}'...");
+							object objectValue = array[1];
+							object objectValue2 = array[2];
+							frmProcessing2.UpdateProgressBar(_e.ProgressPercentage, $"Downloading '{objectValue2}'...");
 						});
 					}
 				}
@@ -1406,7 +1406,7 @@ public class frmImportSteamApps : Form
 			{
 				return;
 			}
-			object objectValue = RuntimeHelpers.GetObjectValue(new object());
+			object objectValue = new object();
 			frmProcessing frmProcessing2 = new frmProcessing();
 			BackgroundWorker backgroundWorker = new BackgroundWorker();
 			backgroundWorker.WorkerReportsProgress = false;
@@ -1450,7 +1450,7 @@ public class frmImportSteamApps : Form
 					try
 					{
 						Monitor.Enter(obj2, ref lockTaken2);
-						Monitor.Pulse(RuntimeHelpers.GetObjectValue(objectValue));
+						Monitor.Pulse(objectValue);
 					}
 					finally
 					{
@@ -1467,7 +1467,7 @@ public class frmImportSteamApps : Form
 				{
 					Monitor.Enter(obj, ref lockTaken);
 					fileDownloader.Start();
-					Monitor.Wait(RuntimeHelpers.GetObjectValue(objectValue));
+					Monitor.Wait(objectValue);
 				}
 				finally
 				{

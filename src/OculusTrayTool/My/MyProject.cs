@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections;
 using System.Reflection;
-using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using Microsoft.VisualBasic;
@@ -706,7 +705,7 @@ internal sealed class MyProject
 
 		public override bool Equals(object o)
 		{
-			return base.Equals(RuntimeHelpers.GetObjectValue(o));
+			return base.Equals(o);
 		}
 
 		public override int GetHashCode()
@@ -730,7 +729,7 @@ internal sealed class MyProject
 	{
 		public override bool Equals(object o)
 		{
-			return base.Equals(RuntimeHelpers.GetObjectValue(o));
+			return base.Equals(o);
 		}
 
 		public override int GetHashCode()

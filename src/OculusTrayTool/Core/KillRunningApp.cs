@@ -1,7 +1,6 @@
 using System;
 using System.Diagnostics;
 using System.Management;
-using System.Runtime.CompilerServices;
 using Microsoft.VisualBasic.CompilerServices;
 
 namespace OculusTrayTool;
@@ -65,7 +64,7 @@ internal sealed class KillRunningApp
 			Log.WriteToLog("Killing " + Conversions.ToString(managementObjectCollection.Count) + " processes started by process with Id \"" + Conversions.ToString(parentProcessId) + "\".");
 			foreach (ManagementBaseObject item in managementObjectCollection)
 			{
-				int num = Convert.ToInt32(RuntimeHelpers.GetObjectValue(item["ProcessId"]));
+				int num = Convert.ToInt32(item["ProcessId"]);
 				if (num != Process.GetCurrentProcess().Id)
 				{
 					killChildrenProcessesOf(((uint)num));

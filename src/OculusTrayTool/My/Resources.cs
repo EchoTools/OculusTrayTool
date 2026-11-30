@@ -1,7 +1,6 @@
 ﻿using System.Drawing;
 using System.Globalization;
 using System.Resources;
-using System.Runtime.CompilerServices;
 using Microsoft.VisualBasic;
 using Microsoft.VisualBasic.CompilerServices;
 
@@ -44,7 +43,7 @@ internal sealed class Resources
 	{
 		get
 		{
-			object objectValue = RuntimeHelpers.GetObjectValue(ResourceManager.GetObject("App_Blue_16", resourceCulture));
+			object objectValue = ResourceManager.GetObject("App_Blue_16", resourceCulture);
 			return (Bitmap)objectValue;
 		}
 	}
@@ -53,7 +52,7 @@ internal sealed class Resources
 	{
 		get
 		{
-			object objectValue = RuntimeHelpers.GetObjectValue(ResourceManager.GetObject("App_Blue_256", resourceCulture));
+			object objectValue = ResourceManager.GetObject("App_Blue_256", resourceCulture);
 			return (Bitmap)objectValue;
 		}
 	}
@@ -62,7 +61,7 @@ internal sealed class Resources
 	{
 		get
 		{
-			object objectValue = RuntimeHelpers.GetObjectValue(ResourceManager.GetObject("App_Blue_32", resourceCulture));
+			object objectValue = ResourceManager.GetObject("App_Blue_32", resourceCulture);
 			return (Bitmap)objectValue;
 		}
 	}
@@ -71,7 +70,7 @@ internal sealed class Resources
 	{
 		get
 		{
-			object objectValue = RuntimeHelpers.GetObjectValue(ResourceManager.GetObject("close_16", resourceCulture));
+			object objectValue = ResourceManager.GetObject("close_16", resourceCulture);
 			return (Bitmap)objectValue;
 		}
 	}
@@ -80,7 +79,7 @@ internal sealed class Resources
 	{
 		get
 		{
-			object objectValue = RuntimeHelpers.GetObjectValue(ResourceManager.GetObject("Icon_Delete", resourceCulture));
+			object objectValue = ResourceManager.GetObject("Icon_Delete", resourceCulture);
 			return (Bitmap)objectValue;
 		}
 	}
@@ -89,7 +88,7 @@ internal sealed class Resources
 	{
 		get
 		{
-			object objectValue = RuntimeHelpers.GetObjectValue(ResourceManager.GetObject("Icon_Edit", resourceCulture));
+			object objectValue = ResourceManager.GetObject("Icon_Edit", resourceCulture);
 			return (Bitmap)objectValue;
 		}
 	}
@@ -98,7 +97,7 @@ internal sealed class Resources
 	{
 		get
 		{
-			object objectValue = RuntimeHelpers.GetObjectValue(ResourceManager.GetObject("Icon_Exit", resourceCulture));
+			object objectValue = ResourceManager.GetObject("Icon_Exit", resourceCulture);
 			return (Bitmap)objectValue;
 		}
 	}
@@ -107,7 +106,7 @@ internal sealed class Resources
 	{
 		get
 		{
-			object objectValue = RuntimeHelpers.GetObjectValue(ResourceManager.GetObject("Icon_Help", resourceCulture));
+			object objectValue = ResourceManager.GetObject("Icon_Help", resourceCulture);
 			return (Bitmap)objectValue;
 		}
 	}
@@ -116,7 +115,7 @@ internal sealed class Resources
 	{
 		get
 		{
-			object objectValue = RuntimeHelpers.GetObjectValue(ResourceManager.GetObject("Icon_Service&Startup2", resourceCulture));
+			object objectValue = ResourceManager.GetObject("Icon_Service&Startup2", resourceCulture);
 			return (Bitmap)objectValue;
 		}
 	}
@@ -125,7 +124,7 @@ internal sealed class Resources
 	{
 		get
 		{
-			object objectValue = RuntimeHelpers.GetObjectValue(ResourceManager.GetObject("Icon_View", resourceCulture));
+			object objectValue = ResourceManager.GetObject("Icon_View", resourceCulture);
 			return (Bitmap)objectValue;
 		}
 	}
@@ -134,7 +133,7 @@ internal sealed class Resources
 	{
 		get
 		{
-			object objectValue = RuntimeHelpers.GetObjectValue(ResourceManager.GetObject("play", resourceCulture));
+			object objectValue = ResourceManager.GetObject("play", resourceCulture);
 			return (Bitmap)objectValue;
 		}
 	}
@@ -143,7 +142,7 @@ internal sealed class Resources
 	{
 		get
 		{
-			object objectValue = RuntimeHelpers.GetObjectValue(ResourceManager.GetObject("play2", resourceCulture));
+			object objectValue = ResourceManager.GetObject("play2", resourceCulture);
 			return (Bitmap)objectValue;
 		}
 	}
@@ -152,7 +151,7 @@ internal sealed class Resources
 	{
 		get
 		{
-			object objectValue = RuntimeHelpers.GetObjectValue(ResourceManager.GetObject("refresh_16", resourceCulture));
+			object objectValue = ResourceManager.GetObject("refresh_16", resourceCulture);
 			return (Bitmap)objectValue;
 		}
 	}
@@ -161,7 +160,7 @@ internal sealed class Resources
 	{
 		get
 		{
-			object objectValue = RuntimeHelpers.GetObjectValue(ResourceManager.GetObject("removed_app", resourceCulture));
+			object objectValue = ResourceManager.GetObject("removed_app", resourceCulture);
 			return (Bitmap)objectValue;
 		}
 	}
@@ -170,7 +169,7 @@ internal sealed class Resources
 	{
 		get
 		{
-			object objectValue = RuntimeHelpers.GetObjectValue(ResourceManager.GetObject("Service_Restart", resourceCulture));
+			object objectValue = ResourceManager.GetObject("Service_Restart", resourceCulture);
 			return (Bitmap)objectValue;
 		}
 	}
@@ -179,7 +178,7 @@ internal sealed class Resources
 	{
 		get
 		{
-			object objectValue = RuntimeHelpers.GetObjectValue(ResourceManager.GetObject("Service_Start", resourceCulture));
+			object objectValue = ResourceManager.GetObject("Service_Start", resourceCulture);
 			return (Bitmap)objectValue;
 		}
 	}
@@ -188,7 +187,7 @@ internal sealed class Resources
 	{
 		get
 		{
-			object objectValue = RuntimeHelpers.GetObjectValue(ResourceManager.GetObject("Service_Stop", resourceCulture));
+			object objectValue = ResourceManager.GetObject("Service_Stop", resourceCulture);
 			return (Bitmap)objectValue;
 		}
 	}
@@ -197,7 +196,7 @@ internal sealed class Resources
 	{
 		get
 		{
-			object objectValue = RuntimeHelpers.GetObjectValue(ResourceManager.GetObject("Untitled", resourceCulture));
+			object objectValue = ResourceManager.GetObject("Untitled", resourceCulture);
 			return (Bitmap)objectValue;
 		}
 	}
@@ -206,7 +205,7 @@ internal sealed class Resources
 	{
 		get
 		{
-			object objectValue = RuntimeHelpers.GetObjectValue(ResourceManager.GetObject("Untitled1", resourceCulture));
+			object objectValue = ResourceManager.GetObject("Untitled1", resourceCulture);
 			return (Bitmap)objectValue;
 		}
 	}
@@ -215,7 +214,7 @@ internal sealed class Resources
 	{
 		get
 		{
-			object objectValue = RuntimeHelpers.GetObjectValue(ResourceManager.GetObject("Untitled2", resourceCulture));
+			object objectValue = ResourceManager.GetObject("Untitled2", resourceCulture);
 			return (Bitmap)objectValue;
 		}
 	}
@@ -224,7 +223,7 @@ internal sealed class Resources
 	{
 		get
 		{
-			object objectValue = RuntimeHelpers.GetObjectValue(ResourceManager.GetObject("Very-Basic-Not-Listen-icon", resourceCulture));
+			object objectValue = ResourceManager.GetObject("Very-Basic-Not-Listen-icon", resourceCulture);
 			return (Bitmap)objectValue;
 		}
 	}

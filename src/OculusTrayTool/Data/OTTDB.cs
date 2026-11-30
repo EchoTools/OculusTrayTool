@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.SQLite;
 using System.IO;
-using System.Runtime.CompilerServices;
 using System.Windows.Forms;
 using Microsoft.VisualBasic.CompilerServices;
 using OculusTrayTool.My;
@@ -944,7 +943,7 @@ internal sealed class OTTDB
 				{
 					while (sQLiteDataReader.Read())
 					{
-						FrmMain.fmain.ComboBox4.Items.Add(RuntimeHelpers.GetObjectValue(sQLiteDataReader[0]));
+						FrmMain.fmain.ComboBox4.Items.Add(sQLiteDataReader[0]);
 						list.Add(Conversions.ToString(sQLiteDataReader[0]));
 					}
 				}

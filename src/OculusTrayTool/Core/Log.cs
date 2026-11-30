@@ -1,6 +1,5 @@
 using System;
 using System.IO;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows.Forms;
 using Microsoft.VisualBasic.CompilerServices;
@@ -10,7 +9,7 @@ namespace OculusTrayTool;
 [StandardModule]
 internal sealed class Log
 {
-	private static object lockObject = RuntimeHelpers.GetObjectValue(new object());
+	private static object lockObject = new object();
 
 	public static void WriteToLog(string s)
 	{

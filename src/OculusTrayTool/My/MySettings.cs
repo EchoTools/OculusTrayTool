@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Configuration;
 using System.Drawing;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using Microsoft.VisualBasic.CompilerServices;
 
@@ -13,7 +12,7 @@ internal sealed class MySettings : ApplicationSettingsBase
 
 	private static bool addedHandler;
 
-	private static object addedHandlerLockObject = RuntimeHelpers.GetObjectValue(new object());
+	private static object addedHandlerLockObject = new object();
 
 	public static MySettings Default
 	{

@@ -1521,7 +1521,7 @@ public class frmCreateEditProfile : Form
 				MyProject.Forms.FrmMain.pTimer.Start();
 			}
 		}
-		ComboBox1.Items.Remove(RuntimeHelpers.GetObjectValue(ComboBox1.SelectedItem));
+		ComboBox1.Items.Remove(ComboBox1.SelectedItem);
 		ComboBox1.Text = "- Select Game -";
 		ComboSS.SelectedIndex = 0;
 		ComboASW.SelectedIndex = 0;

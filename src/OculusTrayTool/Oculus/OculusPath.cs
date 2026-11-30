@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Management;
-using System.Runtime.CompilerServices;
 using Microsoft.VisualBasic;
 using Microsoft.VisualBasic.CompilerServices;
 using Newtonsoft.Json.Linq;
@@ -25,7 +24,7 @@ internal sealed class OculusPath
 				Log.WriteToLog("Entering GetOculusSoftwarePaths");
 			}
 			string text = "";
-			object objectValue = RuntimeHelpers.GetObjectValue(GetExplorerUserSid());
+			object objectValue = GetExplorerUserSid();
 			object obj = Operators.ConcatenateObject(objectValue, "\\SOFTWARE\\Oculus VR, LLC\\Oculus\\Libraries\\");
 			if (Globals.dbg)
 			{
@@ -59,7 +58,7 @@ internal sealed class OculusPath
 						{
 							if (Operators.ConditionalCompareObjectEqual(item["DeviceID"], right2, TextCompare: false))
 							{
-								object objectValue2 = RuntimeHelpers.GetObjectValue(item["DriveLetter"]);
+								object objectValue2 = item["DriveLetter"];
 								text = Conversions.ToString(Operators.ConcatenateObject(objectValue2, text3));
 								list.Add(text);
 								if (Globals.dbg)

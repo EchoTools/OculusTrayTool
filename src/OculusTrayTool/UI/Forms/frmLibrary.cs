@@ -3155,7 +3155,7 @@ public class frmLibrary : Form
 	private int GetCount(SQLiteConnection sqConnection, string Table)
 	{
 		SQLiteCommand sQLiteCommand = new SQLiteCommand("SELECT COUNT(*) From " + Table, sqConnection);
-		return Convert.ToInt16(RuntimeHelpers.GetObjectValue(sQLiteCommand.ExecuteScalar()));
+		return Convert.ToInt16(sQLiteCommand.ExecuteScalar());
 	}
 
 	public void ClearListview(ListView lv)

@@ -1,5 +1,4 @@
 using System;
-using System.Runtime.CompilerServices;
 
 namespace OculusTrayTool;
 
@@ -12,6 +11,6 @@ public class DataDownloadEventArgs : EventArgs
 	public DataDownloadEventArgs(string _fileName, object _tag)
 	{
 		FileName = _fileName;
-		Tag = RuntimeHelpers.GetObjectValue(_tag);
+		Tag = _tag;
 	}
 }

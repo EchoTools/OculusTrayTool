@@ -3886,7 +3886,7 @@ public class FrmMain : Form
 		{
 			StartingUp = true;
 			fmain = this;
-			lockObject = RuntimeHelpers.GetObjectValue(new object());
+			lockObject = new object();
 			rs.FindAllControls(this);
 			string[] commandLineArgs = Environment.GetCommandLineArgs();
 			string[] array = commandLineArgs;
