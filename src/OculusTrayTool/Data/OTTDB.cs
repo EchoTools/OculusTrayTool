@@ -1078,7 +1078,9 @@ internal sealed class OTTDB
 							{
 								Log.WriteToLog(text + " has incorrect path in knownApps, correcting it");
 								SQLiteCommand sQLiteCommand2 = new SQLiteCommand(ott_cnn);
-								sQLiteCommand2.CommandText = "UPDATE knownApps SET CompletePath = '" + text3 + "' WHERE CompletePath = '" + text2 + "'";
+								sQLiteCommand2.CommandText = "UPDATE knownApps SET CompletePath = @newpath WHERE CompletePath = @oldpath";
+								AddText(sQLiteCommand2, "@newpath", text3);
+								AddText(sQLiteCommand2, "@oldpath", text2);
 								sQLiteCommand2.ExecuteNonQuery();
 								sQLiteCommand2.Dispose();
 								num++;
@@ -1112,7 +1114,9 @@ internal sealed class OTTDB
 							{
 								Log.WriteToLog(text + " has incorrect path in profiles, correcting it");
 								SQLiteCommand sQLiteCommand3 = new SQLiteCommand(ott_cnn);
-								sQLiteCommand3.CommandText = "UPDATE profiles SET Path = '" + text3 + "' WHERE Path = '" + text2 + "'";
+								sQLiteCommand3.CommandText = "UPDATE profiles SET Path = @newpath WHERE Path = @oldpath";
+								AddText(sQLiteCommand3, "@newpath", text3);
+								AddText(sQLiteCommand3, "@oldpath", text2);
 								sQLiteCommand3.ExecuteNonQuery();
 								sQLiteCommand3.Dispose();
 								num++;
@@ -1156,7 +1160,8 @@ internal sealed class OTTDB
 							Log.WriteToLog(text + " has incorrect value for 'Mirror' in profiles, correcting it");
 							MyProject.Forms.FrmMain.AddToListboxAndScroll(text + " has incorrect value for 'Mirror' in profiles, correcting it");
 							SQLiteCommand sQLiteCommand4 = new SQLiteCommand(ott_cnn);
-							sQLiteCommand4.CommandText = "UPDATE profiles SET Mirror = '0' WHERE ID = '" + Conversions.ToString(num3) + "'";
+							sQLiteCommand4.CommandText = "UPDATE profiles SET Mirror = '0' WHERE ID = @id";
+							sQLiteCommand4.Parameters.AddWithValue("@id", num3);
 							sQLiteCommand4.ExecuteNonQuery();
 							sQLiteCommand4.Dispose();
 							num++;
