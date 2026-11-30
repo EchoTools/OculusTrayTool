@@ -214,15 +214,11 @@ public class FrmMain : Form
 
 	public static FrmMain fmain;
 
-	private bool ovrDown;
-
 
 
 	public bool voiceSettingsLoaded;
 
 	private System.Timers.Timer _Home2Timer;
-
-	private bool restartHome;
 
 	public string vrManifestFileName;
 
@@ -260,8 +256,6 @@ public class FrmMain : Form
 	private int CurrentASW;
 
 	private List<string> NextHUD;
-
-	private int CurrentHUD;
 
 	public bool isCopy;
 
@@ -3864,10 +3858,8 @@ public class FrmMain : Form
 		ignoredApps = new List<string>();
 		includedApps = new List<string>();
 		voiceProfileNames = new List<string>();
-		ovrDown = false;
 		voiceSettingsLoaded = false;
 		_Home2Timer = new System.Timers.Timer(100.0);
-		restartHome = false;
 		mirrorTimer = new System.Timers.Timer();
 		StartingUp = false;
 		AswToggle = new List<string>();
@@ -3882,7 +3874,6 @@ public class FrmMain : Form
 		NextASW = new List<string>();
 		CurrentASW = 0;
 		NextHUD = new List<string>();
-		CurrentHUD = 0;
 		DSep = ".";
 		Application.EnableVisualStyles();
 		InitializeComponent();
@@ -5313,7 +5304,6 @@ public class FrmMain : Form
 			ServiceController serviceController = new ServiceController("OVRService");
 			if (serviceController.Status == ServiceControllerStatus.Stopped)
 			{
-				ovrDown = true;
 				LabelServiceStatus.ForeColor = Color.Red;
 				LabelServiceStatus.Text = "Down";
 				ButtonStartOVR.Enabled = true;

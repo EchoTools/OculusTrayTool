@@ -199,8 +199,6 @@ public class frmProfiles : Form
 
 	private Resizer rs;
 
-	private int sortColumn;
-
 	public int selectedItem;
 
 	public Dictionary<string, string> GameList;
@@ -1143,7 +1141,6 @@ public class frmProfiles : Form
 		FormClosing += scan_FormClosing;
 		Load += scan_Load;
 		rs = new Resizer();
-		sortColumn = -1;
 		GameList = new Dictionary<string, string>();
 		InitializeComponent();
 	}

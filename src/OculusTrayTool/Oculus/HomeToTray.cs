@@ -74,10 +74,6 @@ internal sealed class HomeToTray
 
 	private static Timer CheckHomeMinimzedTimer = new Timer();
 
-	private static bool StartTimer = true;
-
-	private static int c = 0;
-
 	[DllImport("user32.dll", CharSet = CharSet.Ansi, ExactSpelling = true, SetLastError = true)]
 	private static extern bool ShowWindow(IntPtr hWnd, SHOW_WINDOW nCmdShow);
 

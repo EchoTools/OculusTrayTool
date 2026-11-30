@@ -134,8 +134,6 @@ public class frmVoiceSettings : Form
 
 	public bool VoicechangeMade;
 
-	private bool isEditing;
-
 	internal virtual GroupBox GroupBox1
 	{
 		get
@@ -839,7 +837,6 @@ public class frmVoiceSettings : Form
 		Load += voiceSettings_Load;
 		KeyDown += frmVoiceSettings_KeyDown;
 		VoicechangeMade = false;
-		isEditing = false;
 		InitializeComponent();
 	}
 

@@ -162,15 +162,9 @@ public class frmLibrary : Form
 
 	private Resizer rs;
 
-	private bool isReading;
-
-	private bool scrapeDone;
-
 	private bool libraryLoaded;
 
 	public Dictionary<string, string> ManualStartProfiles;
-
-	private bool removeOK;
 
 	public int LocalDBVersion;
 
@@ -182,18 +176,6 @@ public class frmLibrary : Form
 	public SQLiteConnection Steamcnn;
 
 	public SQLiteConnection Iconscnn;
-
-	private int offset;
-
-	private bool isSearch;
-
-	private bool lvShrunk;
-
-	private int ShrinkSize;
-
-	private bool NoIconSet;
-
-	private bool BrowseForIcons;
 
 	private SQLiteConnection cnn;
 
@@ -955,20 +937,11 @@ public class frmLibrary : Form
 		changeMade = false;
 		steamExes = new List<string>();
 		rs = new Resizer();
-		isReading = false;
-		scrapeDone = false;
 		libraryLoaded = false;
 		ManualStartProfiles = new Dictionary<string, string>();
-		removeOK = false;
 		Client = new WebClient();
 		Steamcnn = new SQLiteConnection();
 		Iconscnn = new SQLiteConnection();
-		offset = 0;
-		isSearch = false;
-		lvShrunk = false;
-		ShrinkSize = 0;
-		NoIconSet = false;
-		BrowseForIcons = false;
 		cnn = new SQLiteConnection();
 		IconGameList = new List<string>();
 		DisplayNameList = new List<string>();
@@ -3305,9 +3278,7 @@ public class frmLibrary : Form
 		if (ShowToolStripMenuItem.Checked)
 		{
 			PicturePlay.Visible = false;
-			isReading = true;
 			ShowRemoved3rdPartyAppsToolStripMenuItem.Checked = false;
-			isReading = false;
 			ListView1.Items.Clear();
 			imageListLarge.Images.Clear();
 			imageListLarge.ImageSize = new Size(250, 90);
