@@ -1,5 +1,4 @@
 using System;
-using System.Net;
 using Microsoft.VisualBasic.CompilerServices;
 
 namespace OculusTrayTool;
@@ -14,18 +13,13 @@ internal sealed class CheckConnection
 		bool result;
 		try
 		{
-			using WebClient webClient = new WebClient();
-			using (webClient.OpenRead("http://www.google.com"))
-			{
-				HaveiConnection = true;
-				result = true;
-			}
+			result = (int)Http.GetStatus("https://www.google.com") < 400;
 		}
 		catch (Exception)
 		{
-			HaveiConnection = false;
 			result = false;
 		}
+		HaveiConnection = result;
 		return result;
 	}
 }

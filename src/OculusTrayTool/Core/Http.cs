@@ -57,6 +57,12 @@ internal static class Http
 		await CopyToAsync(url, file, progress, cancellationToken).ConfigureAwait(false);
 	}
 
+	public static async Task<HttpStatusCode> GetStatusAsync(string url, CancellationToken cancellationToken = default)
+	{
+		using HttpResponseMessage response = await Client.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
+		return response.StatusCode;
+	}
+
 	public static async Task<long?> GetContentLengthAsync(string url, CancellationToken cancellationToken = default)
 	{
 		using HttpResponseMessage response = await Client.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
@@ -86,6 +92,11 @@ internal static class Http
 	public static (HttpStatusCode Status, string Body) GetString(string url, string accept = null)
 	{
 		return Task.Run(() => GetStringAsync(url, accept)).GetAwaiter().GetResult();
+	}
+
+	public static HttpStatusCode GetStatus(string url)
+	{
+		return Task.Run(() => GetStatusAsync(url)).GetAwaiter().GetResult();
 	}
 
 	public static byte[] GetBytes(string url, Action<DownloadProgress> progress = null)
