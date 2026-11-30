@@ -1,6 +1,5 @@
 using System;
 using System.IO;
-using Microsoft.VisualBasic.CompilerServices;
 using Newtonsoft.Json.Linq;
 
 namespace OculusTrayTool;

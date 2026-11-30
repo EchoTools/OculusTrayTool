@@ -2,7 +2,6 @@ using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
-using Microsoft.VisualBasic.CompilerServices;
 
 namespace OculusTrayTool;
 
