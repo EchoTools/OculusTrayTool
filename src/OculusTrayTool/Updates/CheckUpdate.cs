@@ -6,6 +6,7 @@ using System.IO.Compression;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Security.Cryptography;
 using System.Windows.Forms;
 using Microsoft.VisualBasic;
 using Microsoft.VisualBasic.CompilerServices;
@@ -28,6 +29,8 @@ internal sealed class CheckUpdate
 	public static string link;
 
 	public static string assetName;
+
+	public static string assetSha256;
 
 	private static bool manualCheck = false;
 
@@ -53,6 +56,7 @@ internal sealed class CheckUpdate
 			{
 				link = (string)asset["browser_download_url"];
 				assetName = (string)asset["name"];
+				assetSha256 = ParseSha256Digest((string)asset["digest"]);
 				Log.WriteToLog("Update found! Version " + latest);
 				FrmMain.fmain.AddToListboxAndScroll("Update found! Version " + latest);
 				FrmMain.fmain.UpdateTabPage();
@@ -96,6 +100,7 @@ internal sealed class CheckUpdate
 		{
 			Log.WriteToLog("Downloading " + url + " to " + zipPath);
 			Http.DownloadFile(url, zipPath);
+			VerifyDownload(zipPath, assetSha256);
 			Log.WriteToLog("Download Complete");
 			MyProject.Forms.FrmMain.LabelDownloadStatus.Text = "Download Complete!";
 			MyProject.Forms.FrmMain.LabelDownloadStatus.Refresh();
@@ -127,6 +132,32 @@ internal sealed class CheckUpdate
 			MyProject.Forms.FrmMain.Cursor = Cursors.Default;
 			Interaction.MsgBox((install ? "Update failed!" : "Download failed!") + "\r\n" + ex.Message);
 		}
+	}
+
+	private static string ParseSha256Digest(string digest)
+	{
+		if (digest == null || !digest.StartsWith("sha256:", StringComparison.OrdinalIgnoreCase))
+		{
+			return null;
+		}
+		return digest.Substring("sha256:".Length).ToLowerInvariant();
+	}
+
+	private static void VerifyDownload(string path, string expectedSha256)
+	{
+		string actual;
+		using (FileStream stream = File.OpenRead(path))
+		using (SHA256 sha = SHA256.Create())
+		{
+			actual = string.Concat(sha.ComputeHash(stream).Select((byte b) => b.ToString("x2")));
+		}
+		if (expectedSha256 != null && actual == expectedSha256)
+		{
+			Log.WriteToLog("Download verified, SHA-256 " + actual);
+			return;
+		}
+		TryDelete(path);
+		throw new InvalidDataException((expectedSha256 == null) ? "The release does not publish a SHA-256 checksum for this file, so the download can't be verified." : ("The download does not match the release's SHA-256 checksum (expected " + expectedSha256 + ", got " + actual + ")."));
 	}
 
 	public static void FinishUpdate(string[] args)
