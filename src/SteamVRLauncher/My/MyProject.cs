@@ -2,7 +2,6 @@ using System;
 using System.CodeDom.Compiler;
 using System.ComponentModel;
 using System.ComponentModel.Design;
-using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Microsoft.VisualBasic;
@@ -21,20 +20,17 @@ internal sealed class MyProject
 	internal sealed class MyWebServices
 	{
 		[EditorBrowsable(EditorBrowsableState.Never)]
-		[DebuggerHidden]
 		public override bool Equals(object o)
 		{
 			return base.Equals(RuntimeHelpers.GetObjectValue(o));
 		}
 
 		[EditorBrowsable(EditorBrowsableState.Never)]
-		[DebuggerHidden]
 		public override int GetHashCode()
 		{
 			return base.GetHashCode();
 		}
 
-		[DebuggerHidden]
 		[EditorBrowsable(EditorBrowsableState.Never)]
 		internal new Type GetType()
 		{
@@ -42,13 +38,11 @@ internal sealed class MyProject
 		}
 
 		[EditorBrowsable(EditorBrowsableState.Never)]
-		[DebuggerHidden]
 		public override string ToString()
 		{
 			return base.ToString();
 		}
 
-		[DebuggerHidden]
 		private static T Create__Instance__<T>(T instance) where T : new()
 		{
 			if (instance == null)
@@ -58,13 +52,11 @@ internal sealed class MyProject
 			return instance;
 		}
 
-		[DebuggerHidden]
 		private void Dispose__Instance__<T>(ref T instance)
 		{
 			instance = default;
 		}
 
-		[DebuggerHidden]
 		[EditorBrowsable(EditorBrowsableState.Never)]
 		public MyWebServices()
 		{
@@ -81,7 +73,6 @@ internal sealed class MyProject
 
 		internal T GetInstance
 		{
-			[DebuggerHidden]
 			get
 			{
 				if (m_ThreadStaticValue == null)
@@ -92,7 +83,6 @@ internal sealed class MyProject
 			}
 		}
 
-		[DebuggerHidden]
 		[EditorBrowsable(EditorBrowsableState.Never)]
 		public ThreadSafeObjectProvider()
 		{
@@ -110,7 +100,6 @@ internal sealed class MyProject
 	[HelpKeyword("My.Computer")]
 	internal static MyComputer Computer
 	{
-		[DebuggerHidden]
 		get
 		{
 			return m_ComputerObjectProvider.GetInstance;
@@ -120,7 +109,6 @@ internal sealed class MyProject
 	[HelpKeyword("My.Application")]
 	internal static MyApplication Application
 	{
-		[DebuggerHidden]
 		get
 		{
 			return m_AppObjectProvider.GetInstance;
@@ -130,7 +118,6 @@ internal sealed class MyProject
 	[HelpKeyword("My.User")]
 	internal static User User
 	{
-		[DebuggerHidden]
 		get
 		{
 			return m_UserObjectProvider.GetInstance;
@@ -140,7 +127,6 @@ internal sealed class MyProject
 	[HelpKeyword("My.WebServices")]
 	internal static MyWebServices WebServices
 	{
-		[DebuggerHidden]
 		get
 		{
 			return m_MyWebServicesObjectProvider.GetInstance;

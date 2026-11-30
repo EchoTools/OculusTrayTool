@@ -892,7 +892,6 @@ public class frmEditAllSelected : Form
 		InitializeComponent();
 	}
 
-	[DebuggerNonUserCode]
 	protected override void Dispose(bool disposing)
 	{
 		try
@@ -908,7 +907,6 @@ public class frmEditAllSelected : Form
 		}
 	}
 
-	[System.Diagnostics.DebuggerStepThrough]
 	private void InitializeComponent()
 	{
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(OculusTrayTool.frmEditAllSelected));

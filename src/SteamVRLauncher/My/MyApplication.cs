@@ -1,6 +1,5 @@
 using System.CodeDom.Compiler;
 using System.ComponentModel;
-using System.Diagnostics;
 using Microsoft.VisualBasic.ApplicationServices;
 
 namespace SteamVR.My;
@@ -9,7 +8,6 @@ namespace SteamVR.My;
 [GeneratedCode("MyTemplate", "11.0.0.0")]
 internal class MyApplication : ConsoleApplicationBase
 {
-	[DebuggerNonUserCode]
 	public MyApplication()
 	{
 	}

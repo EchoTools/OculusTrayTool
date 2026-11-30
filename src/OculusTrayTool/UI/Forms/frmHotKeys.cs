@@ -434,7 +434,6 @@ public class frmHotKeys : Form
 		InitializeComponent();
 	}
 
-	[DebuggerNonUserCode]
 	protected override void Dispose(bool disposing)
 	{
 		try
@@ -450,7 +449,6 @@ public class frmHotKeys : Form
 		}
 	}
 
-	[System.Diagnostics.DebuggerStepThrough]
 	private void InitializeComponent()
 	{
 		this.components = new System.ComponentModel.Container();

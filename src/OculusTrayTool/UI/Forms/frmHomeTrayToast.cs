@@ -194,7 +194,6 @@ public class frmHomeTrayToast : Form
 		InitializeComponent();
 	}
 
-	[DebuggerNonUserCode]
 	protected override void Dispose(bool disposing)
 	{
 		try
@@ -210,7 +209,6 @@ public class frmHomeTrayToast : Form
 		}
 	}
 
-	[System.Diagnostics.DebuggerStepThrough]
 	private void InitializeComponent()
 	{
 		this.components = new System.ComponentModel.Container();

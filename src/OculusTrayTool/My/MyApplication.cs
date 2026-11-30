@@ -1,7 +1,6 @@
 using System;
 using System.CodeDom.Compiler;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
 using Microsoft.VisualBasic.ApplicationServices;
@@ -14,7 +13,6 @@ internal class MyApplication : WindowsFormsApplicationBase
 {
 	[MethodImpl(MethodImplOptions.NoInlining | MethodImplOptions.NoOptimization)]
 	[STAThread]
-	[DebuggerHidden]
 	[EditorBrowsable(EditorBrowsableState.Advanced)]
 	internal static void Main(string[] Args)
 	{
@@ -29,7 +27,6 @@ internal class MyApplication : WindowsFormsApplicationBase
 		MyProject.Application.Run(Args);
 	}
 
-	[DebuggerStepThrough]
 	public MyApplication()
 		: base(AuthenticationMode.Windows)
 	{
@@ -39,7 +36,6 @@ internal class MyApplication : WindowsFormsApplicationBase
 		ShutdownStyle = ShutdownMode.AfterMainFormCloses;
 	}
 
-	[DebuggerStepThrough]
 	protected override void OnCreateMainForm()
 	{
 		MainForm = MyProject.Forms.FrmMain;

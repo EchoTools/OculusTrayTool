@@ -2,7 +2,6 @@
 using System.CodeDom.Compiler;
 using System.ComponentModel;
 using System.Configuration;
-using System.Diagnostics;
 using System.Drawing;
 using System.Runtime.CompilerServices;
 using System.Threading;
@@ -52,7 +51,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("10, 10")]
 	public Point WindowLocation
 	{
@@ -68,7 +66,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("computer, start listening;speech on")]
 	public string StartVoice
 	{
@@ -83,7 +80,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("computer, stop listening;speech off")]
 	public string StopVoice
 	{
@@ -98,7 +94,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("enable spacewarp")]
 	public string EnableASW
 	{
@@ -113,7 +108,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("disable spacewarp")]
 	public string DisableASW
 	{
@@ -128,7 +122,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("show pixel density; show super sampling")]
 	public string ShowPD
 	{
@@ -143,7 +136,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("show performance")]
 	public string ShowPerf
 	{
@@ -158,7 +150,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("close overlay")]
 	public string Close
 	{
@@ -173,7 +164,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("set pixel density;set super sampling")]
 	public string SetPD
 	{
@@ -188,7 +178,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("show spacewarp")]
 	public string ShowASW
 	{
@@ -203,7 +192,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("663, 492")]
 	public Size ScanDialogSize
 	{
@@ -219,7 +207,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("613, 580")]
 	public Size VoiceDialogSize
 	{
@@ -235,7 +222,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("")]
 	public string OldCPUID
 	{
@@ -250,7 +236,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("10, 10")]
 	public Point ScanWindowLocation
 	{
@@ -266,7 +251,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("10, 10")]
 	public Point ProfilesWindowLocation
 	{
@@ -282,7 +266,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("10, 10")]
 	public Point VoiceWindowLocation
 	{
@@ -298,7 +281,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("10, 10")]
 	public Point ReadmeWindowLocation
 	{
@@ -314,7 +296,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("lock framerate")]
 	public string LockASWOn
 	{
@@ -329,7 +310,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("507, 379")]
 	public Size WindowSize
 	{
@@ -345,7 +325,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("0, 0")]
 	public Point LogIconLocation
 	{
@@ -361,7 +340,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("show latency timing")]
 	public string ShowLatency
 	{
@@ -376,7 +354,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("show application timing")]
 	public string ShowApplicationRender
 	{
@@ -391,7 +368,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("show compositor timing")]
 	public string ShowCompositorRender
 	{
@@ -406,7 +382,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("show version")]
 	public string ShowVersion
 	{
@@ -421,7 +396,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("946, 584")]
 	public Size ProfilesWindowSize
 	{
@@ -437,7 +411,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("True")]
 	public bool ShowConfirmRestart
 	{
@@ -452,7 +425,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("start steam;launch steam")]
 	public string LaunchSteam
 	{
@@ -467,7 +439,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("")]
 	public string AssetsPath
 	{
@@ -482,7 +453,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("True")]
 	public bool StartVoiceEnabled
 	{
@@ -497,7 +467,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("True")]
 	public bool StopVoiceEnabled
 	{
@@ -512,7 +481,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("True")]
 	public bool EnableASWEnabled
 	{
@@ -527,7 +495,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("True")]
 	public bool DisableASWEnabled
 	{
@@ -542,7 +509,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("True")]
 	public bool ShowPDEnabled
 	{
@@ -557,7 +523,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("True")]
 	public bool ShowPerfEnabled
 	{
@@ -572,7 +537,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("True")]
 	public bool CloseEnabled
 	{
@@ -587,7 +551,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("True")]
 	public bool SetPDEnabled
 	{
@@ -602,7 +565,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("True")]
 	public bool ShowASWEnabled
 	{
@@ -617,7 +579,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("True")]
 	public bool ShowLatencyEnabled
 	{
@@ -632,7 +593,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("True")]
 	public bool ShowApplicationRenderEnabled
 	{
@@ -647,7 +607,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("True")]
 	public bool ShowCompositorRenderEnabled
 	{
@@ -662,7 +621,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("True")]
 	public bool ShowVersionEnabled
 	{
@@ -677,7 +635,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("True")]
 	public bool LaunchSteamEnabled
 	{
@@ -692,7 +649,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("True")]
 	public bool LockASWOnEnabled
 	{
@@ -707,7 +663,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("9")]
 	public float FontSize
 	{
@@ -722,7 +677,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("507, 411")]
 	public Size GuiSize
 	{
@@ -738,7 +692,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public bool StartWithWindows
 	{
@@ -753,7 +706,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public bool RunDebug
 	{
@@ -768,7 +720,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public bool VoiceConfirmProfile
 	{
@@ -783,7 +734,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("True")]
 	public bool ShowStillRunning
 	{
@@ -798,7 +748,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public bool SendHomeToTray
 	{
@@ -813,7 +762,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public bool SendHomeToTrayOnStart
 	{
@@ -828,7 +776,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("True")]
 	public bool ShowHomeToast
 	{
@@ -843,7 +790,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public bool StartMinimized
 	{
@@ -858,7 +804,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("0")]
 	public int StartHomeDelay
 	{
@@ -873,7 +818,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public bool UseVoiceCommands
 	{
@@ -888,7 +832,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public bool DisableFrescoPower
 	{
@@ -903,7 +846,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("")]
 	public string LibraryPath
 	{
@@ -918,7 +860,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("0")]
 	public string PPDPStartup
 	{
@@ -933,7 +874,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("Not Used")]
 	public string PowerPlanStart
 	{
@@ -948,7 +888,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public bool SpoofCPU
 	{
@@ -963,7 +902,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public bool StopOVR
 	{
@@ -978,7 +916,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public bool StartHomeOnServiceStart
 	{
@@ -993,7 +930,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("")]
 	public string OculusPath
 	{
@@ -1008,7 +944,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public bool StartOVR
 	{
@@ -1023,7 +958,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public bool OVRServerPriority
 	{
@@ -1038,7 +972,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public bool StartHomeOnToolStart
 	{
@@ -1053,7 +986,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public bool CloseHomeOnExit
 	{
@@ -1068,7 +1000,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public bool HideAltTab
 	{
@@ -1083,7 +1014,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("")]
 	public string DefaultAudio
 	{
@@ -1098,7 +1028,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("")]
 	public string DefaultMic
 	{
@@ -1113,7 +1042,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public bool SetRiftAsDefault
 	{
@@ -1128,7 +1056,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("0")]
 	public int SetRiftAudioDefault
 	{
@@ -1143,7 +1070,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("0")]
 	public int SetRiftMicDefault
 	{
@@ -1158,7 +1084,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public bool UseHotKeys
 	{
@@ -1173,7 +1098,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("0")]
 	public int ASW
 	{
@@ -1188,7 +1112,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("True")]
 	public bool CloseOnX
 	{
@@ -1203,7 +1126,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public bool NoHome
 	{
@@ -1218,7 +1140,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public bool DisableSensorPower
 	{
@@ -1233,7 +1154,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("Not Used")]
 	public string PowerPlanExit
 	{
@@ -1248,7 +1168,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("10, 10")]
 	public Point LibraryWindowLocation
 	{
@@ -1264,7 +1183,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("1040, 623")]
 	public Size LibraryWindowSize
 	{
@@ -1280,7 +1198,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("0")]
 	public int ApplyPowerPlan
 	{
@@ -1295,7 +1212,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("True")]
 	public bool UpgradeRequired
 	{
@@ -1310,7 +1226,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("")]
 	public string RiftAudioGuid
 	{
@@ -1325,7 +1240,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("")]
 	public string RiftMicGuid
 	{
@@ -1340,7 +1254,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("")]
 	public string SystemDefaultMicGuid
 	{
@@ -1355,7 +1268,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("")]
 	public string SystemDefaultAudioGuid
 	{
@@ -1370,7 +1282,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public bool DisableCallback
 	{
@@ -1385,7 +1296,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("True")]
 	public bool ShowMicNotDefaultWarning
 	{
@@ -1400,7 +1310,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("60")]
 	public int Confidence
 	{
@@ -1415,7 +1324,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public bool StartAppwatcherOnStart
 	{
@@ -1430,7 +1338,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("True")]
 	public bool DBCheck
 	{
@@ -1445,7 +1352,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("1")]
 	public int DbgToolMethod
 	{
@@ -1460,7 +1366,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("10, 10")]
 	public Point SteamWindowLocation
 	{
@@ -1476,7 +1381,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("652, 473")]
 	public Size SteamWindowSize
 	{
@@ -1492,7 +1396,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("True")]
 	public bool AutomaticUpdateCheck
 	{
@@ -1507,7 +1410,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("0")]
 	public string FOVh
 	{
@@ -1522,7 +1424,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("0")]
 	public int HomelessEnabled
 	{
@@ -1537,7 +1438,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("0 0 0 ")]
 	public string HomlessColor
 	{
@@ -1552,7 +1452,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("None")]
 	public string HomelessMusic
 	{
@@ -1567,7 +1466,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("500")]
 	public int HomelessVolume
 	{
@@ -1582,7 +1480,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("")]
 	public string HomelessHash
 	{
@@ -1597,7 +1494,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("")]
 	public string HomeHash
 	{
@@ -1612,7 +1508,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public bool HomelessAutoPatch
 	{
@@ -1627,7 +1522,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public bool MirrorHome
 	{
@@ -1642,7 +1536,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("1")]
 	public int USBSuspend
 	{
@@ -1657,7 +1550,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public bool RestartServiceAfterSleep
 	{
@@ -1672,7 +1564,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("Next HUD,None,LEFT;Previous HUD,None,RIGHT;Next ASW Mode,None,UP;Previous ASW Mode,None,DOWN")]
 	public string HotKeyCombos
 	{
@@ -1687,7 +1578,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public bool HotKeyVoiceConfirmation
 	{
@@ -1702,7 +1592,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("True")]
 	public bool VoiceActivationVoiceContinous
 	{
@@ -1717,7 +1606,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public bool VoiceActivationVoiceRepeated
 	{
@@ -1732,7 +1620,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public bool VoiceActivationKeyContinous
 	{
@@ -1747,7 +1634,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public bool VoiceActivationKeyPush
 	{
@@ -1762,7 +1648,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public string SetFallbackMicDefaultCommDev
 	{
@@ -1777,7 +1662,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("")]
 	public string KeyboardVoiceActivationKey
 	{
@@ -1792,7 +1676,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("")]
 	public string JoystickVoiceActivationButton
 	{
@@ -1807,7 +1690,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("")]
 	public string JoystickDeviceName
 	{
@@ -1822,7 +1704,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public bool JoystickActivationKeyContinous
 	{
@@ -1837,7 +1718,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public bool JoystickActivationKeyPush
 	{
@@ -1852,7 +1732,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public bool DisableVoiceControlAudioFeedback
 	{
@@ -1867,7 +1746,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("")]
 	public string DefaultComm
 	{
@@ -1882,7 +1760,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("")]
 	public string SystemDefaultCommGuid
 	{
@@ -1897,7 +1774,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("")]
 	public string SystemDefaultCommAudioGuid
 	{
@@ -1912,7 +1788,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("")]
 	public string DefaultCommAudio
 	{
@@ -1927,7 +1802,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("")]
 	public string PowerPlanCurrent
 	{
@@ -1942,7 +1816,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("")]
 	public string SetAudioOnStart
 	{
@@ -1957,7 +1830,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("")]
 	public string SetMicOnStart
 	{
@@ -1972,7 +1844,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("")]
 	public string SetAudioCommOnStart
 	{
@@ -1987,7 +1858,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("")]
 	public string SetMicCommOnStart
 	{
@@ -2002,7 +1872,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("")]
 	public string SetAudioOnStartGuid
 	{
@@ -2017,7 +1886,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("")]
 	public string SetMicOnStartGuid
 	{
@@ -2032,7 +1900,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("")]
 	public string SetAudioCommOnStartGuid
 	{
@@ -2047,7 +1914,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("")]
 	public string SetMicCommOnStartGuid
 	{
@@ -2062,7 +1928,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("0")]
 	public string FOVv
 	{
@@ -2077,7 +1942,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("True")]
 	public bool AdaptiveGPUScaling
 	{
@@ -2092,7 +1956,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("2000")]
 	public int SleepAfterServiceStart
 	{
@@ -2107,7 +1970,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("2000")]
 	public string SleepAfterHomeStart
 	{
@@ -2122,7 +1984,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("")]
 	public string DesktopResolution
 	{
@@ -2137,7 +1998,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("Normal")]
 	public string OVRSrvPrio
 	{
@@ -2152,7 +2012,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public string ForceMipmap
 	{
@@ -2167,7 +2026,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("0")]
 	public string OffsetMipmap
 	{
@@ -2182,7 +2040,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 	}
 
 	[UserScopedSetting]
-	[DebuggerNonUserCode]
 	[DefaultSettingValue("False")]
 	public bool StopOVRHome
 	{
@@ -2196,7 +2053,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 		}
 	}
 
-	[DebuggerNonUserCode]
 	[EditorBrowsable(EditorBrowsableState.Advanced)]
 	private static void AutoSaveSettings(object sender, EventArgs e)
 	{

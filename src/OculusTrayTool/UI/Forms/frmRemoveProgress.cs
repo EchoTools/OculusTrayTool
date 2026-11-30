@@ -68,7 +68,6 @@ public class frmRemoveProgress : Form
 		InitializeComponent();
 	}
 
-	[DebuggerNonUserCode]
 	protected override void Dispose(bool disposing)
 	{
 		try
@@ -84,7 +83,6 @@ public class frmRemoveProgress : Form
 		}
 	}
 
-	[System.Diagnostics.DebuggerStepThrough]
 	private void InitializeComponent()
 	{
 		this.ListBox1 = new System.Windows.Forms.ListBox();

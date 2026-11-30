@@ -3,7 +3,6 @@ using System.CodeDom.Compiler;
 using System.Collections;
 using System.ComponentModel;
 using System.ComponentModel.Design;
-using System.Diagnostics;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
@@ -115,13 +114,11 @@ internal sealed class MyProject
 
 		public frmAbout frmAbout
 		{
-			[DebuggerHidden]
 			get
 			{
 				m_frmAbout = Create__Instance__(m_frmAbout);
 				return m_frmAbout;
 			}
-			[DebuggerHidden]
 			set
 			{
 				if (value != m_frmAbout)
@@ -137,13 +134,11 @@ internal sealed class MyProject
 
 		public frmAddCustomVoice frmAddCustomVoice
 		{
-			[DebuggerHidden]
 			get
 			{
 				m_frmAddCustomVoice = Create__Instance__(m_frmAddCustomVoice);
 				return m_frmAddCustomVoice;
 			}
-			[DebuggerHidden]
 			set
 			{
 				if (value != m_frmAddCustomVoice)
@@ -159,13 +154,11 @@ internal sealed class MyProject
 
 		public frmAddVoiceProfile frmAddVoiceProfile
 		{
-			[DebuggerHidden]
 			get
 			{
 				m_frmAddVoiceProfile = Create__Instance__(m_frmAddVoiceProfile);
 				return m_frmAddVoiceProfile;
 			}
-			[DebuggerHidden]
 			set
 			{
 				if (value != m_frmAddVoiceProfile)
@@ -181,13 +174,11 @@ internal sealed class MyProject
 
 		public frmCreateEditProfile frmCreateEditProfile
 		{
-			[DebuggerHidden]
 			get
 			{
 				m_frmCreateEditProfile = Create__Instance__(m_frmCreateEditProfile);
 				return m_frmCreateEditProfile;
 			}
-			[DebuggerHidden]
 			set
 			{
 				if (value != m_frmCreateEditProfile)
@@ -203,13 +194,11 @@ internal sealed class MyProject
 
 		public frmDownloading frmDownloading
 		{
-			[DebuggerHidden]
 			get
 			{
 				m_frmDownloading = Create__Instance__(m_frmDownloading);
 				return m_frmDownloading;
 			}
-			[DebuggerHidden]
 			set
 			{
 				if (value != m_frmDownloading)
@@ -225,13 +214,11 @@ internal sealed class MyProject
 
 		public frmEditAllSelected frmEditAllSelected
 		{
-			[DebuggerHidden]
 			get
 			{
 				m_frmEditAllSelected = Create__Instance__(m_frmEditAllSelected);
 				return m_frmEditAllSelected;
 			}
-			[DebuggerHidden]
 			set
 			{
 				if (value != m_frmEditAllSelected)
@@ -247,13 +234,11 @@ internal sealed class MyProject
 
 		public frmEditVoiceCommand frmEditVoiceCommand
 		{
-			[DebuggerHidden]
 			get
 			{
 				m_frmEditVoiceCommand = Create__Instance__(m_frmEditVoiceCommand);
 				return m_frmEditVoiceCommand;
 			}
-			[DebuggerHidden]
 			set
 			{
 				if (value != m_frmEditVoiceCommand)
@@ -269,13 +254,11 @@ internal sealed class MyProject
 
 		public frmHomeless frmHomeless
 		{
-			[DebuggerHidden]
 			get
 			{
 				m_frmHomeless = Create__Instance__(m_frmHomeless);
 				return m_frmHomeless;
 			}
-			[DebuggerHidden]
 			set
 			{
 				if (value != m_frmHomeless)
@@ -291,13 +274,11 @@ internal sealed class MyProject
 
 		public frmHomeTrayToast frmHomeTrayToast
 		{
-			[DebuggerHidden]
 			get
 			{
 				m_frmHomeTrayToast = Create__Instance__(m_frmHomeTrayToast);
 				return m_frmHomeTrayToast;
 			}
-			[DebuggerHidden]
 			set
 			{
 				if (value != m_frmHomeTrayToast)
@@ -313,13 +294,11 @@ internal sealed class MyProject
 
 		public frmHotKeys frmHotKeys
 		{
-			[DebuggerHidden]
 			get
 			{
 				m_frmHotKeys = Create__Instance__(m_frmHotKeys);
 				return m_frmHotKeys;
 			}
-			[DebuggerHidden]
 			set
 			{
 				if (value != m_frmHotKeys)
@@ -335,13 +314,11 @@ internal sealed class MyProject
 
 		public FrmIgnoredApps FrmIgnoredApps
 		{
-			[DebuggerHidden]
 			get
 			{
 				m_FrmIgnoredApps = Create__Instance__(m_FrmIgnoredApps);
 				return m_FrmIgnoredApps;
 			}
-			[DebuggerHidden]
 			set
 			{
 				if (value != m_FrmIgnoredApps)
@@ -357,13 +334,11 @@ internal sealed class MyProject
 
 		public frmImportSteamApps frmImportSteamApps
 		{
-			[DebuggerHidden]
 			get
 			{
 				m_frmImportSteamApps = Create__Instance__(m_frmImportSteamApps);
 				return m_frmImportSteamApps;
 			}
-			[DebuggerHidden]
 			set
 			{
 				if (value != m_frmImportSteamApps)
@@ -379,13 +354,11 @@ internal sealed class MyProject
 
 		public frmLaunchOptions frmLaunchOptions
 		{
-			[DebuggerHidden]
 			get
 			{
 				m_frmLaunchOptions = Create__Instance__(m_frmLaunchOptions);
 				return m_frmLaunchOptions;
 			}
-			[DebuggerHidden]
 			set
 			{
 				if (value != m_frmLaunchOptions)
@@ -401,13 +374,11 @@ internal sealed class MyProject
 
 		public frmLibrary frmLibrary
 		{
-			[DebuggerHidden]
 			get
 			{
 				m_frmLibrary = Create__Instance__(m_frmLibrary);
 				return m_frmLibrary;
 			}
-			[DebuggerHidden]
 			set
 			{
 				if (value != m_frmLibrary)
@@ -423,13 +394,11 @@ internal sealed class MyProject
 
 		public frmLinkPresets frmLinkPresets
 		{
-			[DebuggerHidden]
 			get
 			{
 				m_frmLinkPresets = Create__Instance__(m_frmLinkPresets);
 				return m_frmLinkPresets;
 			}
-			[DebuggerHidden]
 			set
 			{
 				if (value != m_frmLinkPresets)
@@ -445,13 +414,11 @@ internal sealed class MyProject
 
 		public frmLoading frmLoading
 		{
-			[DebuggerHidden]
 			get
 			{
 				m_frmLoading = Create__Instance__(m_frmLoading);
 				return m_frmLoading;
 			}
-			[DebuggerHidden]
 			set
 			{
 				if (value != m_frmLoading)
@@ -467,13 +434,11 @@ internal sealed class MyProject
 
 		public FrmMain FrmMain
 		{
-			[DebuggerHidden]
 			get
 			{
 				m_FrmMain = Create__Instance__(m_FrmMain);
 				return m_FrmMain;
 			}
-			[DebuggerHidden]
 			set
 			{
 				if (value != m_FrmMain)
@@ -489,13 +454,11 @@ internal sealed class MyProject
 
 		public frmMicNotDefaultWarning frmMicNotDefaultWarning
 		{
-			[DebuggerHidden]
 			get
 			{
 				m_frmMicNotDefaultWarning = Create__Instance__(m_frmMicNotDefaultWarning);
 				return m_frmMicNotDefaultWarning;
 			}
-			[DebuggerHidden]
 			set
 			{
 				if (value != m_frmMicNotDefaultWarning)
@@ -511,13 +474,11 @@ internal sealed class MyProject
 
 		public frmProcessing frmProcessing
 		{
-			[DebuggerHidden]
 			get
 			{
 				m_frmProcessing = Create__Instance__(m_frmProcessing);
 				return m_frmProcessing;
 			}
-			[DebuggerHidden]
 			set
 			{
 				if (value != m_frmProcessing)
@@ -533,13 +494,11 @@ internal sealed class MyProject
 
 		public frmProfiles frmProfiles
 		{
-			[DebuggerHidden]
 			get
 			{
 				m_frmProfiles = Create__Instance__(m_frmProfiles);
 				return m_frmProfiles;
 			}
-			[DebuggerHidden]
 			set
 			{
 				if (value != m_frmProfiles)
@@ -555,13 +514,11 @@ internal sealed class MyProject
 
 		public frmProperties frmProperties
 		{
-			[DebuggerHidden]
 			get
 			{
 				m_frmProperties = Create__Instance__(m_frmProperties);
 				return m_frmProperties;
 			}
-			[DebuggerHidden]
 			set
 			{
 				if (value != m_frmProperties)
@@ -577,13 +534,11 @@ internal sealed class MyProject
 
 		public frmRemoveProgress frmRemoveProgress
 		{
-			[DebuggerHidden]
 			get
 			{
 				m_frmRemoveProgress = Create__Instance__(m_frmRemoveProgress);
 				return m_frmRemoveProgress;
 			}
-			[DebuggerHidden]
 			set
 			{
 				if (value != m_frmRemoveProgress)
@@ -599,13 +554,11 @@ internal sealed class MyProject
 
 		public FrmSetFallback FrmSetFallback
 		{
-			[DebuggerHidden]
 			get
 			{
 				m_FrmSetFallback = Create__Instance__(m_FrmSetFallback);
 				return m_FrmSetFallback;
 			}
-			[DebuggerHidden]
 			set
 			{
 				if (value != m_FrmSetFallback)
@@ -621,13 +574,11 @@ internal sealed class MyProject
 
 		public frmSetLibraryPath frmSetLibraryPath
 		{
-			[DebuggerHidden]
 			get
 			{
 				m_frmSetLibraryPath = Create__Instance__(m_frmSetLibraryPath);
 				return m_frmSetLibraryPath;
 			}
-			[DebuggerHidden]
 			set
 			{
 				if (value != m_frmSetLibraryPath)
@@ -643,13 +594,11 @@ internal sealed class MyProject
 
 		public frmSSChanged frmSSChanged
 		{
-			[DebuggerHidden]
 			get
 			{
 				m_frmSSChanged = Create__Instance__(m_frmSSChanged);
 				return m_frmSSChanged;
 			}
-			[DebuggerHidden]
 			set
 			{
 				if (value != m_frmSSChanged)
@@ -665,13 +614,11 @@ internal sealed class MyProject
 
 		public frmStartupType frmStartupType
 		{
-			[DebuggerHidden]
 			get
 			{
 				m_frmStartupType = Create__Instance__(m_frmStartupType);
 				return m_frmStartupType;
 			}
-			[DebuggerHidden]
 			set
 			{
 				if (value != m_frmStartupType)
@@ -687,13 +634,11 @@ internal sealed class MyProject
 
 		public frmStillRunningToast frmStillRunningToast
 		{
-			[DebuggerHidden]
 			get
 			{
 				m_frmStillRunningToast = Create__Instance__(m_frmStillRunningToast);
 				return m_frmStillRunningToast;
 			}
-			[DebuggerHidden]
 			set
 			{
 				if (value != m_frmStillRunningToast)
@@ -709,13 +654,11 @@ internal sealed class MyProject
 
 		public frmUpdateToast frmUpdateToast
 		{
-			[DebuggerHidden]
 			get
 			{
 				m_frmUpdateToast = Create__Instance__(m_frmUpdateToast);
 				return m_frmUpdateToast;
 			}
-			[DebuggerHidden]
 			set
 			{
 				if (value != m_frmUpdateToast)
@@ -731,13 +674,11 @@ internal sealed class MyProject
 
 		public frmVoiceSettings frmVoiceSettings
 		{
-			[DebuggerHidden]
 			get
 			{
 				m_frmVoiceSettings = Create__Instance__(m_frmVoiceSettings);
 				return m_frmVoiceSettings;
 			}
-			[DebuggerHidden]
 			set
 			{
 				if (value != m_frmVoiceSettings)
@@ -751,7 +692,6 @@ internal sealed class MyProject
 			}
 		}
 
-		[DebuggerHidden]
 		private static T Create__Instance__<T>(T Instance) where T : Form, new()
 		{
 			if (Instance == null || Instance.IsDisposed)
@@ -789,14 +729,12 @@ internal sealed class MyProject
 			return Instance;
 		}
 
-		[DebuggerHidden]
 		private void Dispose__Instance__<T>(ref T instance) where T : Form
 		{
 			instance.Dispose();
 			instance = null;
 		}
 
-		[DebuggerHidden]
 		[EditorBrowsable(EditorBrowsableState.Never)]
 		public MyForms()
 		{
@@ -832,34 +770,29 @@ internal sealed class MyProject
 	internal sealed class MyWebServices
 	{
 		[EditorBrowsable(EditorBrowsableState.Never)]
-		[DebuggerHidden]
 		public override bool Equals(object o)
 		{
 			return base.Equals(RuntimeHelpers.GetObjectValue(o));
 		}
 
 		[EditorBrowsable(EditorBrowsableState.Never)]
-		[DebuggerHidden]
 		public override int GetHashCode()
 		{
 			return base.GetHashCode();
 		}
 
 		[EditorBrowsable(EditorBrowsableState.Never)]
-		[DebuggerHidden]
 		internal new Type GetType()
 		{
 			return typeof(MyWebServices);
 		}
 
 		[EditorBrowsable(EditorBrowsableState.Never)]
-		[DebuggerHidden]
 		public override string ToString()
 		{
 			return base.ToString();
 		}
 
-		[DebuggerHidden]
 		private static T Create__Instance__<T>(T instance) where T : new()
 		{
 			if (instance == null)
@@ -869,13 +802,11 @@ internal sealed class MyProject
 			return instance;
 		}
 
-		[DebuggerHidden]
 		private void Dispose__Instance__<T>(ref T instance)
 		{
 			instance = default;
 		}
 
-		[DebuggerHidden]
 		[EditorBrowsable(EditorBrowsableState.Never)]
 		public MyWebServices()
 		{
@@ -892,7 +823,6 @@ internal sealed class MyProject
 
 		internal T GetInstance
 		{
-			[DebuggerHidden]
 			get
 			{
 				if (m_ThreadStaticValue == null)
@@ -903,7 +833,6 @@ internal sealed class MyProject
 			}
 		}
 
-		[DebuggerHidden]
 		[EditorBrowsable(EditorBrowsableState.Never)]
 		public ThreadSafeObjectProvider()
 		{
@@ -923,7 +852,6 @@ internal sealed class MyProject
 	[HelpKeyword("My.Computer")]
 	internal static MyComputer Computer
 	{
-		[DebuggerHidden]
 		get
 		{
 			return m_ComputerObjectProvider.GetInstance;
@@ -933,7 +861,6 @@ internal sealed class MyProject
 	[HelpKeyword("My.Application")]
 	internal static MyApplication Application
 	{
-		[DebuggerHidden]
 		get
 		{
 			return m_AppObjectProvider.GetInstance;
@@ -943,7 +870,6 @@ internal sealed class MyProject
 	[HelpKeyword("My.User")]
 	internal static User User
 	{
-		[DebuggerHidden]
 		get
 		{
 			return m_UserObjectProvider.GetInstance;
@@ -953,7 +879,6 @@ internal sealed class MyProject
 	[HelpKeyword("My.Forms")]
 	internal static MyForms Forms
 	{
-		[DebuggerHidden]
 		get
 		{
 			return m_MyFormsObjectProvider.GetInstance;
@@ -963,7 +888,6 @@ internal sealed class MyProject
 	[HelpKeyword("My.WebServices")]
 	internal static MyWebServices WebServices
 	{
-		[DebuggerHidden]
 		get
 		{
 			return m_MyWebServicesObjectProvider.GetInstance;

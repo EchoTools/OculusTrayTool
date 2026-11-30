@@ -1139,7 +1139,6 @@ public class frmLibrary : Form
 		InitializeComponent();
 	}
 
-	[DebuggerNonUserCode]
 	protected override void Dispose(bool disposing)
 	{
 		try
@@ -1155,7 +1154,6 @@ public class frmLibrary : Form
 		}
 	}
 
-	[System.Diagnostics.DebuggerStepThrough]
 	private void InitializeComponent()
 	{
 		this.components = new System.ComponentModel.Container();

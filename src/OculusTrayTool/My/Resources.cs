@@ -1,6 +1,5 @@
 ﻿using System.CodeDom.Compiler;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Drawing;
 using System.Globalization;
 using System.Resources;
@@ -12,7 +11,6 @@ namespace OculusTrayTool.My.Resources;
 
 [StandardModule]
 [GeneratedCode("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
-[DebuggerNonUserCode]
 [CompilerGenerated]
 [HideModuleName]
 internal sealed class Resources

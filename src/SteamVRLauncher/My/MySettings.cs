@@ -1,7 +1,6 @@
 using System.CodeDom.Compiler;
 using System.ComponentModel;
 using System.Configuration;
-using System.Diagnostics;
 using System.Runtime.CompilerServices;
 
 namespace SteamVR.My;
@@ -15,7 +14,6 @@ internal sealed class MySettings : ApplicationSettingsBase
 
 	public static MySettings Default => defaultInstance;
 
-	[DebuggerNonUserCode]
 	public MySettings()
 	{
 	}

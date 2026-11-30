@@ -347,7 +347,6 @@ public class frmHomeless : Form
 		InitializeComponent();
 	}
 
-	[DebuggerNonUserCode]
 	protected override void Dispose(bool disposing)
 	{
 		try
@@ -363,7 +362,6 @@ public class frmHomeless : Form
 		}
 	}
 
-	[System.Diagnostics.DebuggerStepThrough]
 	private void InitializeComponent()
 	{
 		this.GroupBox1 = new System.Windows.Forms.GroupBox();

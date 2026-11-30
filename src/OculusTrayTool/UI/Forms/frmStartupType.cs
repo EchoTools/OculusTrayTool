@@ -128,7 +128,6 @@ public class frmStartupType : Form
 		InitializeComponent();
 	}
 
-	[DebuggerNonUserCode]
 	protected override void Dispose(bool disposing)
 	{
 		try
@@ -144,7 +143,6 @@ public class frmStartupType : Form
 		}
 	}
 
-	[System.Diagnostics.DebuggerStepThrough]
 	private void InitializeComponent()
 	{
 		this.Label1 = new System.Windows.Forms.Label();

@@ -1386,7 +1386,6 @@ public class frmProfiles : Form
 		InitializeComponent();
 	}
 
-	[DebuggerNonUserCode]
 	protected override void Dispose(bool disposing)
 	{
 		try
@@ -1402,7 +1401,6 @@ public class frmProfiles : Form
 		}
 	}
 
-	[System.Diagnostics.DebuggerStepThrough]
 	private void InitializeComponent()
 	{
 		this.components = new System.ComponentModel.Container();

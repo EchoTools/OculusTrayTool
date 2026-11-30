@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Xml.Linq;
@@ -9,13 +8,11 @@ using System.Xml.Linq;
 namespace SteamVR.My;
 
 [EditorBrowsable(EditorBrowsableState.Never)]
-[DebuggerNonUserCode]
 [CompilerGenerated]
 internal sealed class InternalXmlHelper
 {
 	[EditorBrowsable(EditorBrowsableState.Never)]
 	[CompilerGenerated]
-	[DebuggerNonUserCode]
 	private sealed class RemoveNamespaceAttributesClosure
 	{
 		private readonly string[] m_inScopePrefixes;

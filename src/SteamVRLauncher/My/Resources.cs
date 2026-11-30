@@ -1,6 +1,5 @@
 using System.CodeDom.Compiler;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Globalization;
 using System.Resources;
 using System.Runtime.CompilerServices;
@@ -11,7 +10,6 @@ namespace SteamVR.My.Resources;
 
 [CompilerGenerated]
 [StandardModule]
-[DebuggerNonUserCode]
 [HideModuleName]
 [GeneratedCode("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
 internal sealed class Resources
