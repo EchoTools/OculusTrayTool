@@ -659,7 +659,7 @@ internal sealed class MigrateSettings
 					int num2 = text6.IndexOf(value);
 					if (num > -1 && num2 > -1)
 					{
-						string text8 = checked(Strings.Mid(text6, num + text7.Length + 1, num2 - num - text7.Length)).Replace(":", " ").TrimEnd('r').TrimEnd('s')
+						string text8 = (Strings.Mid(text6, num + text7.Length + 1, num2 - num - text7.Length)).Replace(":", " ").TrimEnd('r').TrimEnd('s')
 							.TrimEnd(':')
 							.TrimEnd(' ');
 						if (Globals.dbg)

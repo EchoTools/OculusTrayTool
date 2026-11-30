@@ -102,7 +102,7 @@ internal sealed class GetGames
 		string fileName = default;
 		string text4 = default;
 		string text5 = default;
-		for (int i = 0; i < files.Length; i = checked(i + 1))
+		for (int i = 0; i < files.Length; i = (i + 1))
 		{
 			text2 = files[i];
 			try

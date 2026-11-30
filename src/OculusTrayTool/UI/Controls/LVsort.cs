@@ -31,7 +31,7 @@ internal sealed class LVsort
 			num = string.Compare(((ListViewItem)x).SubItems[col].Text, ((ListViewItem)y).SubItems[col].Text);
 			if (order == SortOrder.Descending)
 			{
-				num = checked(num * -1);
+				num = (num * -1);
 			}
 			return num;
 		}

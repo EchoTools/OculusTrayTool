@@ -12,8 +12,8 @@ internal sealed class CenterForms
 		Rectangle rectangle = parent?.RectangleToScreen(parent.ClientRectangle) ?? Screen.FromPoint(frm.Location).WorkingArea;
 		checked
 		{
-			int x = rectangle.Left + unchecked(checked(rectangle.Width - frm.Width) / 2);
-			int y = rectangle.Top + unchecked(checked(rectangle.Height - frm.Height) / 2);
+			int x = rectangle.Left + ((rectangle.Width - frm.Width) / 2);
+			int y = rectangle.Top + ((rectangle.Height - frm.Height) / 2);
 			frm.Location = new Point(x, y);
 		}
 	}

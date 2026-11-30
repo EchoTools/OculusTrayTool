@@ -299,7 +299,7 @@ public class frmProperties : Form
 
 	private void FormatText(string searchstring, FontStyle style)
 	{
-		for (int num = RichTextBox1.Find(searchstring, 0, RichTextBoxFinds.MatchCase); num != -1; num = RichTextBox1.Find(searchstring, checked(num + searchstring.Length), RichTextBoxFinds.MatchCase))
+		for (int num = RichTextBox1.Find(searchstring, 0, RichTextBoxFinds.MatchCase); num != -1; num = RichTextBox1.Find(searchstring, (num + searchstring.Length), RichTextBoxFinds.MatchCase))
 		{
 			RichTextBox1.Select(num, searchstring.Length);
 			RichTextBox1.SelectionFont = new Font(RichTextBox1.Font, style);

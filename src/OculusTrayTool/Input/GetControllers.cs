@@ -76,7 +76,7 @@ internal sealed class GetControllers
 				joy.Poll();
 				JoystickUpdate[] bufferedData = joy.GetBufferedData();
 				JoystickUpdate[] array = bufferedData;
-				for (int i = 0; i < array.Length; i = checked(i + 1))
+				for (int i = 0; i < array.Length; i = (i + 1))
 				{
 					JoystickUpdate joystickUpdate = array[i];
 					if (joystickUpdate.ToString().Contains("Buttons") & joystickUpdate.ToString().Contains("128"))
@@ -131,7 +131,7 @@ internal sealed class GetControllers
 				joy.Poll();
 				JoystickUpdate[] bufferedData = joy.GetBufferedData();
 				JoystickUpdate[] array = bufferedData;
-				for (int i = 0; i < array.Length; i = checked(i + 1))
+				for (int i = 0; i < array.Length; i = (i + 1))
 				{
 					JoystickUpdate joystickUpdate = array[i];
 					if (Operators.CompareString(joystickUpdate.Offset.ToString(), MySettingsProperty.Settings.JoystickVoiceActivationButton, TextCompare: false) != 0)

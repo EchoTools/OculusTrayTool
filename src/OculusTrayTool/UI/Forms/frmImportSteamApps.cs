@@ -1622,7 +1622,7 @@ public class frmImportSteamApps : Form
 
 	private void frmImportSteamApps_Resize(object sender, EventArgs e)
 	{
-		pictureBox1.Location = new Point(checked((int)Math.Round((double)ClientSize.Width / 2.0 - (double)pictureBox1.Width / 2.0)), 0);
+		pictureBox1.Location = new Point(((int)Math.Round((double)ClientSize.Width / 2.0 - (double)pictureBox1.Width / 2.0)), 0);
 	}
 
 	private void pictureBox1_Click(object sender, EventArgs e)

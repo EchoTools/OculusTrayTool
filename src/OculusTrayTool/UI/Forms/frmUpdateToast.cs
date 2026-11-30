@@ -216,7 +216,7 @@ public class frmUpdateToast : Form
 
 	private void UpdateToast_Load(object sender, EventArgs e)
 	{
-		Location = checked(new Point(Screen.PrimaryScreen.WorkingArea.Width - Width, Screen.PrimaryScreen.WorkingArea.Height - Height));
+		Location = (new Point(Screen.PrimaryScreen.WorkingArea.Width - Width, Screen.PrimaryScreen.WorkingArea.Height - Height));
 		Timer1.Enabled = true;
 	}
 

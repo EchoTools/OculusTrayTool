@@ -53,7 +53,7 @@ public class ListViewColumnSorter : IComparer
 		}
 		if (OrderOfSort == SortOrder.Descending)
 		{
-			return checked(-num);
+			return (-num);
 		}
 		return 0;
 	}

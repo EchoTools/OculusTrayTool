@@ -294,7 +294,7 @@ public class Oculus
 					assetDirectoryList.Add(assetDirectory.FullName);
 				}
 			}
-			flag = checked(manifestFileList.Count + assetDirectoryList.Count) > 0;
+			flag = (manifestFileList.Count + assetDirectoryList.Count) > 0;
 		}
 		catch (Exception ex)
 		{
@@ -510,9 +510,9 @@ public class Oculus
 		long num = 0L;
 		long num2 = 0L;
 		using MemoryStream memoryStream = new MemoryStream();
-		for (; 0 - ((num == reader.GetBytes(0, num2, array, 0, array.Length)) ? 1 : 0) > 0; num2 = checked(num2 + num))
+		for (; 0 - ((num == reader.GetBytes(0, num2, array, 0, array.Length)) ? 1 : 0) > 0; num2 = (num2 + num))
 		{
-			memoryStream.Write(array, 0, checked((int)num));
+			memoryStream.Write(array, 0, ((int)num));
 		}
 		return memoryStream.ToArray();
 	}
@@ -667,7 +667,7 @@ public class Oculus
 				}
 				if (num > -1 && num2 > -1)
 				{
-					text2 = checked(text13.Substring(num + text14.Length, num2 - num - text14.Length - 1));
+					text2 = (text13.Substring(num + text14.Length, num2 - num - text14.Length - 1));
 					text2 = text2.Replace(":", " ").TrimEnd(':', ' ');
 					OculusNode item = new OculusNode(PlatformType.Oculus, result, text9, text, text2, text4, text5, text6, text7, text8, assetFileName, flag, hasUserAppPlayTime, _isThirdParty: false);
 					appList.Add(item);

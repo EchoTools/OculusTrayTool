@@ -4004,7 +4004,7 @@ public class FrmMain : Form
 				MySettingsProperty.Settings.Save();
 			}
 			OTTDB.CheckDB();
-			TrackBar1.Value = checked((int)Math.Round(MySettingsProperty.Settings.FontSize));
+			TrackBar1.Value = ((int)Math.Round(MySettingsProperty.Settings.FontSize));
 			Label14.Text = "Font Size: " + Conversions.ToString(TrackBar1.Value);
 			rs.ResizeAllControls(this, TrackBar1.Value);
 			MyProject.Forms.frmProfiles.ListView1.Font = new Font(MyProject.Forms.frmProfiles.ListView1.Font.Name, MySettingsProperty.Settings.FontSize, FontStyle.Regular);
@@ -4585,7 +4585,7 @@ public class FrmMain : Form
 			{
 				Log.WriteToLog("Oculus Home Not fully running, sleeping 500ms And retrying");
 				Thread.Sleep(500);
-				tries = checked(tries + 1);
+				tries = (tries + 1);
 				MinimizeHomeWatcher_EventArrived_Delegate(tries);
 			}
 		}
@@ -7419,7 +7419,7 @@ public class FrmMain : Form
 		}
 		if (Strings.Len(text4) < 8)
 		{
-			text5 = text5.Substring(0, checked(text5.Length - 2));
+			text5 = text5.Substring(0, (text5.Length - 2));
 		}
 		return text5 + text4;
 	}

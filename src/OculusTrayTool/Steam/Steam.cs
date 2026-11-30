@@ -888,7 +888,7 @@ public class Steam
 		{
 			return false;
 		}
-		for (int i = 0; i < thatBytes.Length; i = checked(i + 1))
+		for (int i = 0; i < thatBytes.Length; i = (i + 1))
 		{
 			if (thisBytes[i] != thatBytes[i])
 			{

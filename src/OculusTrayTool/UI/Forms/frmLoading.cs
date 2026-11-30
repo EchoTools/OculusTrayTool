@@ -166,7 +166,7 @@ public class frmLoading : Form
 
 	private void Loading_Load(object sender, EventArgs e)
 	{
-		Location = checked(new Point(Screen.PrimaryScreen.WorkingArea.Width - Width, Screen.PrimaryScreen.WorkingArea.Height - Height));
+		Location = (new Point(Screen.PrimaryScreen.WorkingArea.Width - Width, Screen.PrimaryScreen.WorkingArea.Height - Height));
 		Win32.AnimateWindow(Handle, 500, Win32.AnimateWindowFlags.AW_HOR_NEGATIVE | Win32.AnimateWindowFlags.AW_SLIDE);
 	}
 

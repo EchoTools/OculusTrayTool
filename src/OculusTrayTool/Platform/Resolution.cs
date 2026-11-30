@@ -31,10 +31,10 @@ internal class Resolution
 	{
 		List<string> list = new List<string>();
 		Devmode lpDevMode = default;
-		lpDevMode.dmSize = checked((ushort)Marshal.SizeOf(lpDevMode));
+		lpDevMode.dmSize = ((ushort)Marshal.SizeOf(lpDevMode));
 		int i = 0;
 		string right = string.Empty;
-		for (; EnumDisplaySettings(null, i, ref lpDevMode); i = checked(i + 1))
+		for (; EnumDisplaySettings(null, i, ref lpDevMode); i = (i + 1))
 		{
 			string text = lpDevMode.dmPelsWidth.ToString().Trim() + " x " + lpDevMode.dmPelsHeight.ToString().Trim();
 			if (Operators.CompareString(text, right, TextCompare: false) != 0)

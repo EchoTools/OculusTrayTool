@@ -203,7 +203,7 @@ public class frmLinkPresets : Form
 		else
 		{
 			FrmMain.fmain.ComboBox4.Items.Add(TextBox1.Text);
-			FrmMain.fmain.ComboBox4.SelectedIndex = checked(FrmMain.fmain.ComboBox4.Items.Count - 1);
+			FrmMain.fmain.ComboBox4.SelectedIndex = (FrmMain.fmain.ComboBox4.Items.Count - 1);
 			MyProject.Forms.FrmMain.isCopy = false;
 		}
 		Close();

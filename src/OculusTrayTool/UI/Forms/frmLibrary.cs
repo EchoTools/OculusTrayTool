@@ -1888,7 +1888,7 @@ public class frmLibrary : Form
 					break;
 					IL_06f0:
 					num2 = 91;
-					num6 = checked(num6 + 1);
+					num6 = (num6 + 1);
 					goto IL_06f9;
 					IL_01d9:
 					ProjectData.ClearProjectError();
@@ -2911,8 +2911,8 @@ public class frmLibrary : Form
 		int num3 = im.Width;
 		int num4 = im.Height;
 		Bitmap bitmap2 = new Bitmap(num3, num4);
-		int num5 = checked(num3 - num) / 2;
-		int num6 = checked(num4 - num2) / 2;
+		int num5 = (num3 - num) / 2;
+		int num6 = (num4 - num2) / 2;
 		using (Graphics graphics2 = Graphics.FromImage(bitmap2))
 		{
 			graphics2.DrawImage(im, 0, 0, num3, num4);

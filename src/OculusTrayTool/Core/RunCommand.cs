@@ -441,7 +441,7 @@ internal sealed class RunCommand
 			{
 				FrmMain.fmain.AddToListboxAndScroll("Launching Oculus Home in " + Conversions.ToString(GetConfig.StartHomeDelay) + " seconds..");
 				Log.WriteToLog("Launching Oculus Home");
-				Thread.Sleep(checked(GetConfig.StartHomeDelay * 1000));
+				Thread.Sleep((GetConfig.StartHomeDelay * 1000));
 				if (Globals.dbg)
 				{
 					Log.WriteToLog("Starting process " + MyProject.Forms.FrmMain.OculusPath + "Support\\oculus-client\\OculusClient.exe");

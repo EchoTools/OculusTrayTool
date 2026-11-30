@@ -2354,7 +2354,7 @@ public class frmProfiles : Form
 			cck.BackColor = Color.Transparent;
 			cck.UseVisualStyleBackColor = true;
 			cck.SetBounds(e.Bounds.X, e.Bounds.Y, cck.GetPreferredSize(new Size(e.Bounds.Width, e.Bounds.Height)).Width, cck.GetPreferredSize(new Size(e.Bounds.Width, e.Bounds.Height)).Width);
-			cck.Size = new Size(checked(cck.GetPreferredSize(new Size(e.Bounds.Width - 1, e.Bounds.Height)).Width + 1), e.Bounds.Height);
+			cck.Size = new Size((cck.GetPreferredSize(new Size(e.Bounds.Width - 1, e.Bounds.Height)).Width + 1), e.Bounds.Height);
 			cck.Location = new Point(4, 2);
 			ListView1.Controls.Add(cck);
 			cck.Show();

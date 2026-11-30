@@ -31,7 +31,7 @@ internal sealed class KillRunningApp
 		{
 			pParent = ParentProcessUtilities.GetParentProcess(pid);
 			Log.WriteToLog("PID " + Conversions.ToString(pid) + " belongs to " + proc.ProcessName + " which was started by " + pParent.ProcessName + " with PID " + Conversions.ToString(pParent.Id));
-			killChildrenProcessesOf(checked((uint)pid));
+			killChildrenProcessesOf(((uint)pid));
 			KillApp(pid, proc.ProcessName);
 			if ((Operators.CompareString(pParent.ProcessName.ToLower(), "steam", TextCompare: false) != 0) & (Operators.CompareString(pParent.ProcessName.ToLower(), "explorer", TextCompare: false) != 0) & (Operators.CompareString(pParent.ProcessName.ToLower(), "ovrserver_x64", TextCompare: false) != 0))
 			{
@@ -74,7 +74,7 @@ internal sealed class KillRunningApp
 				int num = Convert.ToInt32(RuntimeHelpers.GetObjectValue(item["ProcessId"]));
 				if (num != Process.GetCurrentProcess().Id)
 				{
-					killChildrenProcessesOf(checked((uint)num));
+					killChildrenProcessesOf(((uint)num));
 					Process processById = Process.GetProcessById(num);
 					Log.WriteToLog("Killing child process \"" + processById.ProcessName + "\" with Id \"" + Conversions.ToString(num) + "\".");
 					processById.Kill();

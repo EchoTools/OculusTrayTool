@@ -75,7 +75,7 @@ public class KeyboardHook
 				if (keyDownEvent != null)
 				{
 					object obj = Marshal.PtrToStructure(lParam, kBDLLHOOKSTRUCT.GetType());
-					keyDownEvent((Keys)checked((int)((obj != null) ? ((KBDLLHOOKSTRUCT)obj) : default(KBDLLHOOKSTRUCT)).vkCode));
+					keyDownEvent((Keys)((int)((obj != null) ? ((KBDLLHOOKSTRUCT)obj) : default(KBDLLHOOKSTRUCT)).vkCode));
 				}
 			}
 			else if (wParam == (IntPtr)257 || wParam == (IntPtr)261)
@@ -84,7 +84,7 @@ public class KeyboardHook
 				if (keyUpEvent != null)
 				{
 					object obj2 = Marshal.PtrToStructure(lParam, kBDLLHOOKSTRUCT.GetType());
-					keyUpEvent((Keys)checked((int)((obj2 != null) ? ((KBDLLHOOKSTRUCT)obj2) : default(KBDLLHOOKSTRUCT)).vkCode));
+					keyUpEvent((Keys)((int)((obj2 != null) ? ((KBDLLHOOKSTRUCT)obj2) : default(KBDLLHOOKSTRUCT)).vkCode));
 				}
 			}
 		}

@@ -217,7 +217,7 @@ internal sealed class GetDevices
 		try
 		{
 			MMDevice defaultAudioEndpoint = devenum.GetDefaultAudioEndpoint(EDataFlow.eCapture, ERole.eMultimedia);
-			result = defaultAudioEndpoint.Properties[checked(defaultAudioEndpoint.Properties.Count - 3)].Value.ToString();
+			result = defaultAudioEndpoint.Properties[(defaultAudioEndpoint.Properties.Count - 3)].Value.ToString();
 		}
 		catch (Exception ex)
 		{
@@ -255,7 +255,7 @@ internal sealed class GetDevices
 		try
 		{
 			MMDevice defaultAudioEndpoint = devenum.GetDefaultAudioEndpoint(EDataFlow.eRender, ERole.eMultimedia);
-			result = defaultAudioEndpoint.Properties[checked(defaultAudioEndpoint.Properties.Count - 3)].Value.ToString();
+			result = defaultAudioEndpoint.Properties[(defaultAudioEndpoint.Properties.Count - 3)].Value.ToString();
 		}
 		catch (Exception ex)
 		{
@@ -293,7 +293,7 @@ internal sealed class GetDevices
 		try
 		{
 			MMDevice defaultAudioEndpoint = devenum.GetDefaultAudioEndpoint(EDataFlow.eRender, ERole.eCommunications);
-			result = defaultAudioEndpoint.Properties[checked(defaultAudioEndpoint.Properties.Count - 3)].Value.ToString();
+			result = defaultAudioEndpoint.Properties[(defaultAudioEndpoint.Properties.Count - 3)].Value.ToString();
 		}
 		catch (Exception ex)
 		{
@@ -331,7 +331,7 @@ internal sealed class GetDevices
 		try
 		{
 			MMDevice defaultAudioEndpoint = devenum.GetDefaultAudioEndpoint(EDataFlow.eCapture, ERole.eCommunications);
-			result = defaultAudioEndpoint.Properties[checked(defaultAudioEndpoint.Properties.Count - 3)].Value.ToString();
+			result = defaultAudioEndpoint.Properties[(defaultAudioEndpoint.Properties.Count - 3)].Value.ToString();
 		}
 		catch (Exception ex)
 		{

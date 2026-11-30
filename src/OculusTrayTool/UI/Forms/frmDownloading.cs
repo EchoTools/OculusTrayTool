@@ -98,8 +98,8 @@ public class frmDownloading : Form
 		Rectangle rectangle = parent?.RectangleToScreen(parent.ClientRectangle) ?? Screen.FromPoint(frm.Location).WorkingArea;
 		checked
 		{
-			int num = rectangle.Left + unchecked(checked(rectangle.Width - frm.Width) / 2);
-			int num2 = rectangle.Top + unchecked(checked(rectangle.Height - frm.Height) / 2);
+			int num = rectangle.Left + ((rectangle.Width - frm.Width) / 2);
+			int num2 = rectangle.Top + ((rectangle.Height - frm.Height) / 2);
 			frm.Location = new Point(num, num2);
 		}
 	}

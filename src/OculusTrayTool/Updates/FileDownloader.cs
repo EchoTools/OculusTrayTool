@@ -139,7 +139,7 @@ public class FileDownloader : IDisposable
 	{
 		m_speedStopwatch.Stop();
 		double num = Math.Max(m_speedStopwatch.Elapsed.TotalMilliseconds, 1.0);
-		long num2 = checked(e.BytesReceived - m_lastBytesReceived);
+		long num2 = (e.BytesReceived - m_lastBytesReceived);
 		m_lastBytesReceived = e.BytesReceived;
 		double num3 = (double)num2 / (num / 1000.0);
 		m_speedSampleArray[m_speedSampleIndex % 10] = num3;
@@ -295,7 +295,7 @@ public class FileDownloader : IDisposable
 	private string GetParentUriString(string url)
 	{
 		Uri uri = new Uri(url);
-		return uri.AbsoluteUri.Remove(checked(uri.AbsoluteUri.Length - uri.Segments[uri.Segments.Length - 1].Length - uri.Query.Length));
+		return uri.AbsoluteUri.Remove((uri.AbsoluteUri.Length - uri.Segments[uri.Segments.Length - 1].Length - uri.Query.Length));
 	}
 
 	public static string FormatSizeBinary(long size)
@@ -311,7 +311,7 @@ public class FileDownloader : IDisposable
 		while (num >= 1024.0 && num2 < array.Length)
 		{
 			num /= 1024.0;
-			num2 = checked(num2 + 1);
+			num2 = (num2 + 1);
 		}
 		return $"{Math.Round(num, decimals)} {array[num2]}";
 	}
@@ -329,7 +329,7 @@ public class FileDownloader : IDisposable
 		while (num >= 1000.0 && num2 < array.Length)
 		{
 			num /= 1000.0;
-			num2 = checked(num2 + 1);
+			num2 = (num2 + 1);
 		}
 		return $"{Math.Round(num, decimals)} {array[num2]}";
 	}

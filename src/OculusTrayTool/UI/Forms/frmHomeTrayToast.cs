@@ -272,7 +272,7 @@ public class frmHomeTrayToast : Form
 
 	private void HomeTrayToast_Load(object sender, EventArgs e)
 	{
-		Location = checked(new Point(Screen.PrimaryScreen.WorkingArea.Width - Width, Screen.PrimaryScreen.WorkingArea.Height - Height));
+		Location = (new Point(Screen.PrimaryScreen.WorkingArea.Width - Width, Screen.PrimaryScreen.WorkingArea.Height - Height));
 		Timer2.Start();
 		Application.DoEvents();
 	}

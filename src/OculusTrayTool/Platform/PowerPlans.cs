@@ -299,7 +299,7 @@ internal sealed class PowerPlans
 							MyProject.Forms.FrmMain.ToolStripMenuItem4.Enabled = false;
 							MyProject.Forms.FrmMain.ToolStripMenuItem4.Visible = false;
 						}
-						MyProject.Forms.FrmMain.ListBox1.TopIndex = checked(MyProject.Forms.FrmMain.ListBox1.Items.Count - 1);
+						MyProject.Forms.FrmMain.ListBox1.TopIndex = (MyProject.Forms.FrmMain.ListBox1.Items.Count - 1);
 						MyProject.Forms.FrmMain.hasWarning = true;
 					}
 				}
