@@ -4662,22 +4662,6 @@ public class FrmMain : Form
 			Log.WriteToLog("Closing down...");
 			MyProject.Forms.frmProfiles.Close();
 			MyProject.Forms.frmLibrary.Close();
-			try
-			{
-				if (CheckUpdate.frmToast != null)
-				{
-					CheckUpdate.frmToast.BeginInvoke((Action)(() =>
-					{
-						CheckUpdate.frmToast.Close();
-					}));
-				}
-			}
-			catch (Exception ex)
-			{
-				ProjectData.SetProjectError(ex);
-				Exception ex2 = ex;
-				ProjectData.ClearProjectError();
-			}
 			if (Globals.dbg)
 			{
 				Log.WriteToLog("Removing eventhandler for PowerModeChanged");

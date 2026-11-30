@@ -29,8 +29,6 @@ internal sealed class CheckUpdate
 
 	public static string assetName;
 
-	public static Form frmToast;
-
 	private static bool manualCheck = false;
 
 	public static void CheckForUpdate(bool manual)
