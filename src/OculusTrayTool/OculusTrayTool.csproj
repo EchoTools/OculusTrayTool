@@ -4,7 +4,7 @@
     <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
     <OutputType>WinExe</OutputType>
     <UseWindowsForms>True</UseWindowsForms>
-    <TargetFramework>net461</TargetFramework>
+    <TargetFramework>net48</TargetFramework>
     <PlatformTarget>x86</PlatformTarget>
   </PropertyGroup>
   <PropertyGroup>
@@ -103,7 +103,7 @@
   <Target Name="CopyBundle" AfterTargets="Build">
     <ItemGroup>
       <BundleFile Include="..\..\bundle\**\*" />
-      <SteamVRLauncherOutput Include="..\SteamVRLauncher\bin\$(Configuration)\net45\SteamVR.exe" />
+      <SteamVRLauncherOutput Include="..\SteamVRLauncher\bin\$(Configuration)\net48\SteamVR.exe" />
     </ItemGroup>
     <Copy SourceFiles="@(BundleFile)" DestinationFiles="@(BundleFile->'$(OutDir)%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
     <Copy SourceFiles="@(SteamVRLauncherOutput)" DestinationFolder="$(OutDir)SteamVRAssets" SkipUnchangedFiles="true" />

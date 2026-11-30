@@ -7,7 +7,7 @@ Originally made by ApollyonVR, now maintained by Germ
 ## Requirements
 
 - Windows 10 or 11
-- .NET Framework 4.6.1 or later
+- .NET Framework 4.8 or later
 - The Meta Horizon (Oculus) PC app
 - Administrator rights: Oculus Tray Tool needs to run as administrator to control the Oculus service and apply settings.
 
@@ -21,14 +21,14 @@ Originally made by ApollyonVR, now maintained by Germ
 
 # Building from source
 
-Requires Visual Studio 2026 with the **.NET desktop development** workload, or the Visual Studio Build Tools 2026 with the **.NET desktop build tools** workload. The .NET Framework 4.6.1 reference assemblies are downloaded from NuGet during the build.
+Requires Visual Studio 2026 with the **.NET desktop development** workload, or the Visual Studio Build Tools 2026 with the **.NET desktop build tools** workload. The .NET Framework 4.8 reference assemblies are downloaded from NuGet during the build.
 
 ## Building from Visual Studio
 1. Open the `.slnx` in Visual studio
 2. Change `Debug` to `Release` at the top
 3. Hit `Build` and then `Build Solution`
 
-Resulting binaries will be in `src/OculusTrayTool/bin/Release/net461/`
+Resulting binaries will be in `src/OculusTrayTool/bin/Release/net48/`
 
 ## Building from the CLI
 
@@ -38,7 +38,7 @@ open **Developer PowerShell for VS** from the Start menu, `cd` to the repo folde
 msbuild OculusTrayTool.slnx -restore -p:Configuration=Release
 ```
 
-The runnable app is written to `src\OculusTrayTool\bin\Release\net461\`, with everything from `bundle\` copied next to the exe.
+The runnable app is written to `src\OculusTrayTool\bin\Release\net48\`, with everything from `bundle\` copied next to the exe.
 
 `dotnet build` isn't supported: the forms' embedded images need the .NET Framework resource generator
 
