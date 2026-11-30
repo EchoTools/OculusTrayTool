@@ -2374,7 +2374,7 @@ public class frmProfiles : Form
 		{
 			if (MyProject.Forms.frmLibrary.ManualStartProfiles.TryGetValue(appName.ToLower(), out value))
 			{
-				Thread thread = new Thread([SpecialName] () =>
+				Thread thread = new Thread(() =>
 				{
 					RunCommand.Run_debug_tool(value);
 				});
@@ -2384,7 +2384,7 @@ public class frmProfiles : Form
 				{
 					if (Operators.CompareString(value2, "0", TextCompare: false) == 0)
 					{
-						Thread thread2 = new Thread([SpecialName] () =>
+						Thread thread2 = new Thread(() =>
 						{
 							RunCommand.Run_debug_tool_agps("false");
 						});
@@ -2392,7 +2392,7 @@ public class frmProfiles : Form
 					}
 					else
 					{
-						Thread thread3 = new Thread([SpecialName] () =>
+						Thread thread3 = new Thread(() =>
 						{
 							RunCommand.Run_debug_tool_agps("true");
 						});
@@ -2401,7 +2401,7 @@ public class frmProfiles : Form
 				}
 				if (MySettingsProperty.Settings.VoiceConfirmProfile)
 				{
-					Thread thread4 = new Thread([SpecialName] () =>
+					Thread thread4 = new Thread(() =>
 					{
 						MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\gamelaunchdetected.wav");
 					});

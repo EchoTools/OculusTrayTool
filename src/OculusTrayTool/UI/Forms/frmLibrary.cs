@@ -2899,7 +2899,7 @@ public class frmLibrary : Form
 				{
 					return;
 				}
-				Thread thread = new Thread([SpecialName] () =>
+				Thread thread = new Thread(() =>
 				{
 					RunCommand.Run_debug_tool(value);
 				});
@@ -2909,7 +2909,7 @@ public class frmLibrary : Form
 				{
 					if (Operators.CompareString(value2, "0", TextCompare: false) == 0)
 					{
-						Thread thread2 = new Thread([SpecialName] () =>
+						Thread thread2 = new Thread(() =>
 						{
 							RunCommand.Run_debug_tool_agps("false");
 						});
@@ -2917,7 +2917,7 @@ public class frmLibrary : Form
 					}
 					else
 					{
-						Thread thread3 = new Thread([SpecialName] () =>
+						Thread thread3 = new Thread(() =>
 						{
 							RunCommand.Run_debug_tool_agps("true");
 						});
@@ -2926,7 +2926,7 @@ public class frmLibrary : Form
 				}
 				if (MySettingsProperty.Settings.VoiceConfirmProfile)
 				{
-					Thread thread4 = new Thread([SpecialName] () =>
+					Thread thread4 = new Thread(() =>
 					{
 						MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\gamelaunchdetected.wav");
 					});
@@ -2936,7 +2936,7 @@ public class frmLibrary : Form
 				{
 					if (MySettingsProperty.Settings.SetRiftAudioDefault == 2)
 					{
-						Thread thread5 = new Thread([SpecialName] () =>
+						Thread thread5 = new Thread(() =>
 						{
 							AudioSwitcher.SetDefaultAudioDeviceOnStart(PlayLaunchDetected: false);
 						});
@@ -2944,7 +2944,7 @@ public class frmLibrary : Form
 					}
 					if (MySettingsProperty.Settings.SetRiftMicDefault == 2)
 					{
-						Thread thread6 = new Thread([SpecialName] () =>
+						Thread thread6 = new Thread(() =>
 						{
 							AudioSwitcher.SetDefaultMicDeviceOnStart();
 						});

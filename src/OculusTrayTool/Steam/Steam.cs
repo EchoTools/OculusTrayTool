@@ -982,7 +982,7 @@ public class Steam
 			{
 				webClient.Headers.Add(HttpRequestHeader.UserAgent, "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 5.1; .NET CLR 1.1.4322; .NET CLR 2.0.50727)");
 				webClient.DownloadProgressChanged += downloadProgressChanged;
-				webClient.DownloadDataCompleted += [SpecialName] (object sender, DownloadDataCompletedEventArgs e) =>
+				webClient.DownloadDataCompleted += (object sender, DownloadDataCompletedEventArgs e) =>
 				{
 					if (e.Result == null || e.Error != null || e.Cancelled)
 					{
@@ -1063,7 +1063,7 @@ public class Steam
 			{
 				webClient.Headers.Add(HttpRequestHeader.UserAgent, "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 5.1; .NET CLR 1.1.4322; .NET CLR 2.0.50727)");
 				webClient.DownloadProgressChanged += downloadProgressChanged;
-				webClient.DownloadDataCompleted += [SpecialName] (object sender, DownloadDataCompletedEventArgs e) =>
+				webClient.DownloadDataCompleted += (object sender, DownloadDataCompletedEventArgs e) =>
 				{
 					if (e.Result != null && e.Error == null && !e.Cancelled)
 					{
@@ -1107,7 +1107,7 @@ public class Steam
 			using (WebClient webClient = new WebClient())
 			{
 				webClient.Headers.Add(HttpRequestHeader.UserAgent, "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 5.1; .NET CLR 1.1.4322; .NET CLR 2.0.50727)");
-				webClient.DownloadDataCompleted += [SpecialName] (object sender, DownloadDataCompletedEventArgs e) =>
+				webClient.DownloadDataCompleted += (object sender, DownloadDataCompletedEventArgs e) =>
 				{
 					if (e.Result != null && e.Error == null && !e.Cancelled)
 					{

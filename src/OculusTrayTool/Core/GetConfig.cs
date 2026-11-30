@@ -6,7 +6,6 @@ using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Windows.Forms;
 using Microsoft.Speech.Recognition;
 using Microsoft.VisualBasic;
@@ -516,7 +515,7 @@ internal sealed class GetConfig
 
 	private static int CountCharacter(string value, char ch)
 	{
-		return value.Count([SpecialName] (char c) => c == ch);
+		return value.Count((char c) => c == ch);
 	}
 
 	public static void GetHotKeys()

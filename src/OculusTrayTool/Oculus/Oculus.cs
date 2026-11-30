@@ -7,7 +7,6 @@ using System.Drawing.Imaging;
 using System.IO;
 using System.Management;
 using System.Net;
-using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
 using System.ServiceProcess;
 using System.Text;
@@ -482,7 +481,7 @@ public class Oculus
 	{
 		string tempPath = Path.GetTempPath();
 		string text = Path.Combine(tempPath, "icon.png");
-		if (m_steam.TryDownloadAppHeader(steamNode.AppId, "header.jpg", downloadProgressChanged, [SpecialName] (object sender, DataDownloadEventArgs e) =>
+		if (m_steam.TryDownloadAppHeader(steamNode.AppId, "header.jpg", downloadProgressChanged, (object sender, DataDownloadEventArgs e) =>
 		{
 			TryCreateAssetManifest(steamNode, e.FileName);
 		}))

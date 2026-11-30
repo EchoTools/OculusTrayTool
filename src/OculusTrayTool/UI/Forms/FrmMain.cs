@@ -69,19 +69,16 @@ public class FrmMain : Form
 			}
 		}
 
-		[SpecialName]
 		internal void _Lambda_0024__1()
 		{
 			RunCommand.Run_debug_tool_fov(_0024VB_0024Local_fov);
 		}
 
-		[SpecialName]
 		internal void _Lambda_0024__2()
 		{
 			RunCommand.Run_debug_tool_force_mipmap(_0024VB_0024Local_forcemipmap.ToLower());
 		}
 
-		[SpecialName]
 		internal void _Lambda_0024__3()
 		{
 			RunCommand.Run_debug_tool_offset_mipmap(_0024VB_0024Local_offsetmipmap);
@@ -104,7 +101,6 @@ public class FrmMain : Form
 			}
 		}
 
-		[SpecialName]
 		internal void _Lambda_0024__10()
 		{
 			Resolution.ChangeDisplaySettings(_0024VB_0024Local_yRes, _0024VB_0024Local_xRes);
@@ -5259,7 +5255,7 @@ public class FrmMain : Form
 				if (MySettingsProperty.Settings.ShowHomeToast & !HomeToTray.ToastShown)
 				{
 					HomeToTray.ToastShown = true;
-					Thread thread = new Thread([SpecialName] () =>
+					Thread thread = new Thread(() =>
 					{
 						MyProject.Forms.frmHomeTrayToast.ShowDialog();
 					});
@@ -5352,7 +5348,7 @@ public class FrmMain : Form
 			{
 				if (CheckUpdate.frmToast != null)
 				{
-					CheckUpdate.frmToast.BeginInvoke((Action)([SpecialName] () =>
+					CheckUpdate.frmToast.BeginInvoke((Action)(() =>
 					{
 						CheckUpdate.frmToast.Close();
 					}));
@@ -6028,7 +6024,7 @@ public class FrmMain : Form
 				ToolStripRestartOVR.Enabled = true;
 				if ((Operators.CompareString(GetConfig.ppdpstartup, "", TextCompare: false) != 0) & (Operators.CompareString(GetConfig.ppdpstartup, "0", TextCompare: false) != 0))
 				{
-					Thread thread = new Thread([SpecialName] () =>
+					Thread thread = new Thread(() =>
 					{
 						RunCommand.Run_debug_tool(GetConfig.ppdpstartup);
 					});
@@ -6041,7 +6037,7 @@ public class FrmMain : Form
 				}
 				if (MySettingsProperty.Settings.ASW == 0)
 				{
-					Thread thread2 = new Thread([SpecialName] () =>
+					Thread thread2 = new Thread(() =>
 					{
 						RunCommand.Run_debug_tool_asw("server:asw.Auto");
 					});
@@ -6051,7 +6047,7 @@ public class FrmMain : Form
 				}
 				if (MySettingsProperty.Settings.ASW == 1)
 				{
-					Thread thread3 = new Thread([SpecialName] () =>
+					Thread thread3 = new Thread(() =>
 					{
 						RunCommand.Run_debug_tool_asw("server:asw.Off");
 					});
@@ -6061,7 +6057,7 @@ public class FrmMain : Form
 				}
 				if (MySettingsProperty.Settings.ASW == 2)
 				{
-					Thread thread4 = new Thread([SpecialName] () =>
+					Thread thread4 = new Thread(() =>
 					{
 						RunCommand.Run_debug_tool_asw("server:asw.Clock45");
 					});
@@ -6071,7 +6067,7 @@ public class FrmMain : Form
 				}
 				if (MySettingsProperty.Settings.ASW == 3)
 				{
-					Thread thread5 = new Thread([SpecialName] () =>
+					Thread thread5 = new Thread(() =>
 					{
 						RunCommand.Run_debug_tool_asw("server:asw.Clock30");
 					});
@@ -6081,7 +6077,7 @@ public class FrmMain : Form
 				}
 				if (MySettingsProperty.Settings.ASW == 4)
 				{
-					Thread thread6 = new Thread([SpecialName] () =>
+					Thread thread6 = new Thread(() =>
 					{
 						RunCommand.Run_debug_tool_asw("server:asw.Clock18");
 					});
@@ -6091,7 +6087,7 @@ public class FrmMain : Form
 				}
 				if (MySettingsProperty.Settings.ASW == 5)
 				{
-					Thread thread7 = new Thread([SpecialName] () =>
+					Thread thread7 = new Thread(() =>
 					{
 						RunCommand.Run_debug_tool_asw("server:asw.Sim45");
 					});
@@ -6101,7 +6097,7 @@ public class FrmMain : Form
 				}
 				if (MySettingsProperty.Settings.ASW == 6)
 				{
-					Thread thread8 = new Thread([SpecialName] () =>
+					Thread thread8 = new Thread(() =>
 					{
 						RunCommand.Run_debug_tool_asw("server:asw.Adaptive");
 					});
@@ -6111,7 +6107,7 @@ public class FrmMain : Form
 				}
 				if ((Conversions.ToDouble(MySettingsProperty.Settings.FOVh) != 0.0) & (Conversions.ToDouble(MySettingsProperty.Settings.FOVh) != 1.0) & (Conversions.ToDouble(MySettingsProperty.Settings.FOVv) != 0.0) & (Conversions.ToDouble(MySettingsProperty.Settings.FOVv) != 1.0))
 				{
-					Thread thread9 = new Thread([SpecialName] () =>
+					Thread thread9 = new Thread(() =>
 					{
 						RunCommand.Run_debug_tool_fov("" + MySettingsProperty.Settings.FOVh + " " + MySettingsProperty.Settings.FOVv);
 					});
@@ -6120,7 +6116,7 @@ public class FrmMain : Form
 				}
 				if (MySettingsProperty.Settings.AdaptiveGPUScaling)
 				{
-					Thread thread10 = new Thread([SpecialName] () =>
+					Thread thread10 = new Thread(() =>
 					{
 						RunCommand.Run_debug_tool_agps("true");
 					});
@@ -6129,19 +6125,19 @@ public class FrmMain : Form
 				}
 				if (!MySettingsProperty.Settings.AdaptiveGPUScaling)
 				{
-					Thread thread11 = new Thread([SpecialName] () =>
+					Thread thread11 = new Thread(() =>
 					{
 						RunCommand.Run_debug_tool_agps("false");
 					});
 					thread11.Start();
 					AddToListboxAndScroll("Adaptive GPU Scaling Disabled");
 				}
-				Thread thread12 = new Thread([SpecialName] () =>
+				Thread thread12 = new Thread(() =>
 				{
 					RunCommand.Run_debug_tool_force_mipmap(MySettingsProperty.Settings.ForceMipmap);
 				});
 				thread12.Start();
-				Thread thread13 = new Thread([SpecialName] () =>
+				Thread thread13 = new Thread(() =>
 				{
 					RunCommand.Run_debug_tool_offset_mipmap(MySettingsProperty.Settings.OffsetMipmap);
 				});
@@ -6508,7 +6504,7 @@ public class FrmMain : Form
 				Watcher.Start();
 				if (!NoProfileFound)
 				{
-					Thread thread = new Thread([SpecialName] () =>
+					Thread thread = new Thread(() =>
 					{
 						RunCommand.Run_debug_tool(GetConfig.ppdpstartup);
 					});
@@ -6523,7 +6519,7 @@ public class FrmMain : Form
 					}
 					if (MySettingsProperty.Settings.ASW == 0)
 					{
-						Thread thread2 = new Thread([SpecialName] () =>
+						Thread thread2 = new Thread(() =>
 						{
 							RunCommand.Run_debug_tool_asw("server:asw.Auto");
 						});
@@ -6532,7 +6528,7 @@ public class FrmMain : Form
 					}
 					if (MySettingsProperty.Settings.ASW == 1)
 					{
-						Thread thread3 = new Thread([SpecialName] () =>
+						Thread thread3 = new Thread(() =>
 						{
 							RunCommand.Run_debug_tool_asw("server:asw.Off");
 						});
@@ -6541,24 +6537,24 @@ public class FrmMain : Form
 					}
 					if (MySettingsProperty.Settings.ASW == 2)
 					{
-						Thread thread4 = new Thread([SpecialName] () =>
+						Thread thread4 = new Thread(() =>
 						{
 							RunCommand.Run_debug_tool_asw("server:asw.Clock45");
 						});
 						thread4.Start();
 						AddToListboxAndScroll("Framerate Locked @ 45 fps");
 					}
-					Thread thread5 = new Thread([SpecialName] () =>
+					Thread thread5 = new Thread(() =>
 					{
 						RunCommand.Run_debug_tool_force_mipmap(MySettingsProperty.Settings.ForceMipmap.ToString().ToLower());
 					});
 					thread5.Start();
-					Thread thread6 = new Thread([SpecialName] () =>
+					Thread thread6 = new Thread(() =>
 					{
 						RunCommand.Run_debug_tool_offset_mipmap(MySettingsProperty.Settings.OffsetMipmap.ToString());
 					});
 					thread6.Start();
-					Thread thread7 = new Thread([SpecialName] () =>
+					Thread thread7 = new Thread(() =>
 					{
 						RunCommand.Run_debug_tool_fov("" + MySettingsProperty.Settings.FOVh + " " + MySettingsProperty.Settings.FOVv);
 					});
@@ -6567,7 +6563,7 @@ public class FrmMain : Form
 					{
 						if (MySettingsProperty.Settings.SetRiftAudioDefault == 2)
 						{
-							Thread thread8 = new Thread([SpecialName] () =>
+							Thread thread8 = new Thread(() =>
 							{
 								AudioSwitcher.SetFallbackAudioDevice();
 								AudioSwitcher.SetFallbackCommAudioDevice();
@@ -6576,7 +6572,7 @@ public class FrmMain : Form
 						}
 						if (MySettingsProperty.Settings.SetRiftMicDefault == 2)
 						{
-							Thread thread9 = new Thread([SpecialName] () =>
+							Thread thread9 = new Thread(() =>
 							{
 								AudioSwitcher.SetFallbackMicDevice();
 								AudioSwitcher.SetFallbackCommMicDevice();
@@ -6859,7 +6855,7 @@ public class FrmMain : Form
 			{
 				if (MySettingsProperty.Settings.SetRiftAudioDefault == 0)
 				{
-					Thread thread = new Thread([SpecialName] () =>
+					Thread thread = new Thread(() =>
 					{
 						AudioSwitcher.SetDefaultAudioDeviceOnStart(PlayLaunchDetected: false);
 					});
@@ -6867,7 +6863,7 @@ public class FrmMain : Form
 				}
 				if (MySettingsProperty.Settings.SetRiftMicDefault == 0)
 				{
-					Thread thread2 = new Thread([SpecialName] () =>
+					Thread thread2 = new Thread(() =>
 					{
 						AudioSwitcher.SetDefaultMicDeviceOnStart();
 					});
@@ -7011,7 +7007,7 @@ public class FrmMain : Form
 			}
 			if (MySettingsProperty.Settings.ASW == 0)
 			{
-				Thread thread = new Thread([SpecialName] () =>
+				Thread thread = new Thread(() =>
 				{
 					RunCommand.Run_debug_tool_asw("server:asw.Auto");
 				});
@@ -7021,7 +7017,7 @@ public class FrmMain : Form
 			}
 			if (MySettingsProperty.Settings.ASW == 1)
 			{
-				Thread thread2 = new Thread([SpecialName] () =>
+				Thread thread2 = new Thread(() =>
 				{
 					RunCommand.Run_debug_tool_asw("server:asw.Off");
 				});
@@ -7031,7 +7027,7 @@ public class FrmMain : Form
 			}
 			if (MySettingsProperty.Settings.ASW == 2)
 			{
-				Thread thread3 = new Thread([SpecialName] () =>
+				Thread thread3 = new Thread(() =>
 				{
 					RunCommand.Run_debug_tool_asw("server:asw.Clock45");
 				});
@@ -7041,7 +7037,7 @@ public class FrmMain : Form
 			}
 			if (MySettingsProperty.Settings.ASW == 3)
 			{
-				Thread thread4 = new Thread([SpecialName] () =>
+				Thread thread4 = new Thread(() =>
 				{
 					RunCommand.Run_debug_tool_asw("server:asw.Clock30");
 				});
@@ -7051,7 +7047,7 @@ public class FrmMain : Form
 			}
 			if (MySettingsProperty.Settings.ASW == 4)
 			{
-				Thread thread5 = new Thread([SpecialName] () =>
+				Thread thread5 = new Thread(() =>
 				{
 					RunCommand.Run_debug_tool_asw("server:asw.Clock18");
 				});
@@ -7061,7 +7057,7 @@ public class FrmMain : Form
 			}
 			if (MySettingsProperty.Settings.ASW == 5)
 			{
-				Thread thread6 = new Thread([SpecialName] () =>
+				Thread thread6 = new Thread(() =>
 				{
 					RunCommand.Run_debug_tool_asw("server:asw.Sim45");
 				});
@@ -7071,7 +7067,7 @@ public class FrmMain : Form
 			}
 			if (MySettingsProperty.Settings.ASW == 6)
 			{
-				Thread thread7 = new Thread([SpecialName] () =>
+				Thread thread7 = new Thread(() =>
 				{
 					RunCommand.Run_debug_tool_asw("server:asw.Adaptive");
 				});
@@ -7179,7 +7175,7 @@ public class FrmMain : Form
 					runningapp_displayname = OTTDB.GetDisplayName(runningApp);
 					Log.WriteToLog("Game launch detected using Timer:  " + runningapp_displayname + " with PID " + Conversions.ToString(pid) + " (" + appName + ")");
 					AddToListboxAndScroll(runningapp_displayname + ": Applying profile");
-					Thread thread = new Thread([SpecialName] () =>
+					Thread thread = new Thread(() =>
 					{
 						RunCommand.Run_debug_tool(CurrentSS);
 					});
@@ -7207,7 +7203,7 @@ public class FrmMain : Form
 					{
 						if (Operators.CompareString(value, "0", TextCompare: false) == 0)
 						{
-							Thread thread5 = new Thread([SpecialName] () =>
+							Thread thread5 = new Thread(() =>
 							{
 								RunCommand.Run_debug_tool_agps("false");
 							});
@@ -7215,7 +7211,7 @@ public class FrmMain : Form
 						}
 						else
 						{
-							Thread thread6 = new Thread([SpecialName] () =>
+							Thread thread6 = new Thread(() =>
 							{
 								RunCommand.Run_debug_tool_agps("true");
 							});
@@ -7233,7 +7229,7 @@ public class FrmMain : Form
 					}
 					if ((!GetConfig.SetRiftDefault | (MySettingsProperty.Settings.SetRiftAudioDefault != 2)) && MySettingsProperty.Settings.VoiceConfirmProfile)
 					{
-						Thread thread7 = new Thread([SpecialName] () =>
+						Thread thread7 = new Thread(() =>
 						{
 							MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\gamelaunchdetected.wav");
 						});
@@ -7245,7 +7241,7 @@ public class FrmMain : Form
 						{
 							if (MySettingsProperty.Settings.VoiceConfirmProfile)
 							{
-								Thread thread8 = new Thread([SpecialName] () =>
+								Thread thread8 = new Thread(() =>
 								{
 									AudioSwitcher.SetDefaultAudioDeviceOnStart(PlayLaunchDetected: true);
 								});
@@ -7253,7 +7249,7 @@ public class FrmMain : Form
 							}
 							else
 							{
-								Thread thread9 = new Thread([SpecialName] () =>
+								Thread thread9 = new Thread(() =>
 								{
 									AudioSwitcher.SetDefaultAudioDeviceOnStart(PlayLaunchDetected: false);
 								});
@@ -7262,7 +7258,7 @@ public class FrmMain : Form
 						}
 						if (MySettingsProperty.Settings.SetRiftMicDefault == 2)
 						{
-							Thread thread10 = new Thread([SpecialName] () =>
+							Thread thread10 = new Thread(() =>
 							{
 								AudioSwitcher.SetDefaultMicDeviceOnStart();
 							});
@@ -7375,7 +7371,7 @@ public class FrmMain : Form
 				}
 				if (Operators.CompareString(Path.GetFileNameWithoutExtension(runningApp), "OculusDash", TextCompare: false) == 0 && Operators.CompareString(MySettingsProperty.Settings.OVRSrvPrio, "Normal", TextCompare: false) != 0)
 				{
-					Thread thread = new Thread([SpecialName] () =>
+					Thread thread = new Thread(() =>
 					{
 						ChangeCPUPrioDash(MySettingsProperty.Settings.OVRSrvPrio);
 					});
@@ -7395,7 +7391,7 @@ public class FrmMain : Form
 						Log.WriteToLog(runningApp + ": Super Sampling @ " + CurrentSS);
 					}
 					AddToListboxAndScroll(runningapp_displayname + ": Applying profile");
-					Thread thread2 = new Thread([SpecialName] () =>
+					Thread thread2 = new Thread(() =>
 					{
 						RunCommand.Run_debug_tool(CurrentSS);
 					});
@@ -7403,7 +7399,7 @@ public class FrmMain : Form
 					string value2 = "";
 					if (profileFOV.TryGetValue(runningApp.ToLower(), out value2))
 					{
-						Thread thread3 = new Thread([SpecialName] () =>
+						Thread thread3 = new Thread(() =>
 						{
 							RunCommand.Run_debug_tool_fov(value2);
 						});
@@ -7412,7 +7408,7 @@ public class FrmMain : Form
 					string value3 = "";
 					if (profileForceMipMap.TryGetValue(runningApp.ToLower(), out value3))
 					{
-						Thread thread4 = new Thread([SpecialName] () =>
+						Thread thread4 = new Thread(() =>
 						{
 							RunCommand.Run_debug_tool_force_mipmap(value3.ToLower());
 						});
@@ -7421,7 +7417,7 @@ public class FrmMain : Form
 					string value4 = "";
 					if (profileOffsetMipMap.TryGetValue(runningApp.ToLower(), out value4))
 					{
-						Thread thread5 = new Thread([SpecialName] () =>
+						Thread thread5 = new Thread(() =>
 						{
 							RunCommand.Run_debug_tool_offset_mipmap(value4);
 						});
@@ -7432,7 +7428,7 @@ public class FrmMain : Form
 					{
 						if (Operators.CompareString(value5, "0", TextCompare: false) == 0)
 						{
-							Thread thread6 = new Thread([SpecialName] () =>
+							Thread thread6 = new Thread(() =>
 							{
 								RunCommand.Run_debug_tool_agps("false");
 							});
@@ -7440,7 +7436,7 @@ public class FrmMain : Form
 						}
 						else
 						{
-							Thread thread7 = new Thread([SpecialName] () =>
+							Thread thread7 = new Thread(() =>
 							{
 								RunCommand.Run_debug_tool_agps("true");
 							});
@@ -7458,7 +7454,7 @@ public class FrmMain : Form
 					}
 					if ((!GetConfig.SetRiftDefault | (MySettingsProperty.Settings.SetRiftAudioDefault != 2)) && MySettingsProperty.Settings.VoiceConfirmProfile)
 					{
-						Thread thread8 = new Thread([SpecialName] () =>
+						Thread thread8 = new Thread(() =>
 						{
 							MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\gamelaunchdetected.wav");
 						});
@@ -7470,7 +7466,7 @@ public class FrmMain : Form
 						{
 							if (MySettingsProperty.Settings.VoiceConfirmProfile)
 							{
-								Thread thread9 = new Thread([SpecialName] () =>
+								Thread thread9 = new Thread(() =>
 								{
 									AudioSwitcher.SetDefaultAudioDeviceOnStart(PlayLaunchDetected: true);
 								});
@@ -7478,7 +7474,7 @@ public class FrmMain : Form
 							}
 							else
 							{
-								Thread thread10 = new Thread([SpecialName] () =>
+								Thread thread10 = new Thread(() =>
 								{
 									AudioSwitcher.SetDefaultAudioDeviceOnStart(PlayLaunchDetected: false);
 								});
@@ -7487,7 +7483,7 @@ public class FrmMain : Form
 						}
 						if (MySettingsProperty.Settings.SetRiftMicDefault == 2)
 						{
-							Thread thread11 = new Thread([SpecialName] () =>
+							Thread thread11 = new Thread(() =>
 							{
 								AudioSwitcher.SetDefaultMicDeviceOnStart();
 							});
@@ -7538,7 +7534,7 @@ public class FrmMain : Form
 						string[] array = Strings.Split(MySettingsProperty.Settings.DesktopResolution, "x");
 						short num = (short)Conversions.ToInteger(array[0].Trim());
 						short num2 = (short)Conversions.ToInteger(array[1].Trim());
-						Thread thread12 = new Thread([SpecialName] () =>
+						Thread thread12 = new Thread(() =>
 						{
 							Resolution.ChangeDisplaySettings(num, num2);
 						});
@@ -7668,7 +7664,7 @@ public class FrmMain : Form
 			{
 				if (Operators.CompareString(value, "Auto", TextCompare: false) == 0)
 				{
-					Thread thread = new Thread([SpecialName] () =>
+					Thread thread = new Thread(() =>
 					{
 						RunCommand.Run_debug_tool_asw("server:asw.Auto");
 					});
@@ -7678,7 +7674,7 @@ public class FrmMain : Form
 				}
 				if (Operators.CompareString(value, "Off", TextCompare: false) == 0)
 				{
-					Thread thread2 = new Thread([SpecialName] () =>
+					Thread thread2 = new Thread(() =>
 					{
 						RunCommand.Run_debug_tool_asw("server:asw.Off");
 					});
@@ -7688,7 +7684,7 @@ public class FrmMain : Form
 				}
 				if ((Operators.CompareString(value, "45 Hz", TextCompare: false) == 0) | (Operators.CompareString(value, "45 fps", TextCompare: false) == 0))
 				{
-					Thread thread3 = new Thread([SpecialName] () =>
+					Thread thread3 = new Thread(() =>
 					{
 						RunCommand.Run_debug_tool_asw("server:asw.Clock45");
 					});
@@ -7698,7 +7694,7 @@ public class FrmMain : Form
 				}
 				if (Operators.CompareString(value, "30 Hz", TextCompare: false) == 0)
 				{
-					Thread thread4 = new Thread([SpecialName] () =>
+					Thread thread4 = new Thread(() =>
 					{
 						RunCommand.Run_debug_tool_asw("server:asw.Clock30");
 					});
@@ -7708,7 +7704,7 @@ public class FrmMain : Form
 				}
 				if (Operators.CompareString(value, "18 Hz", TextCompare: false) == 0)
 				{
-					Thread thread5 = new Thread([SpecialName] () =>
+					Thread thread5 = new Thread(() =>
 					{
 						RunCommand.Run_debug_tool_asw("server:asw.Clock18");
 					});
@@ -7718,7 +7714,7 @@ public class FrmMain : Form
 				}
 				if (Operators.CompareString(value, "45 Hz forced", TextCompare: false) == 0)
 				{
-					Thread thread6 = new Thread([SpecialName] () =>
+					Thread thread6 = new Thread(() =>
 					{
 						RunCommand.Run_debug_tool_asw("server:asw.Sim45");
 					});
@@ -7728,7 +7724,7 @@ public class FrmMain : Form
 				}
 				if (Operators.CompareString(value, "Adaptive", TextCompare: false) == 0)
 				{
-					Thread thread7 = new Thread([SpecialName] () =>
+					Thread thread7 = new Thread(() =>
 					{
 						RunCommand.Run_debug_tool_asw("server:asw.Adaptive");
 					});
@@ -7789,7 +7785,7 @@ public class FrmMain : Form
 		{
 			if (MySettingsProperty.Settings.SetRiftAudioDefault == 0)
 			{
-				Thread thread = new Thread([SpecialName] () =>
+				Thread thread = new Thread(() =>
 				{
 					AudioSwitcher.SetFallbackAudioDevice();
 					AudioSwitcher.SetFallbackCommAudioDevice();
@@ -7798,7 +7794,7 @@ public class FrmMain : Form
 			}
 			if (MySettingsProperty.Settings.SetRiftMicDefault == 0)
 			{
-				Thread thread2 = new Thread([SpecialName] () =>
+				Thread thread2 = new Thread(() =>
 				{
 					AudioSwitcher.SetFallbackMicDevice();
 					AudioSwitcher.SetFallbackCommMicDevice();
@@ -8236,7 +8232,7 @@ public class FrmMain : Form
 			MySettingsProperty.Settings.PPDPStartup = ComboSSstart.Text;
 			MySettingsProperty.Settings.Save();
 			GetConfig.ppdpstartup = ComboSSstart.Text;
-			Thread thread = new Thread([SpecialName] () =>
+			Thread thread = new Thread(() =>
 			{
 				RunCommand.Run_debug_tool(GetConfig.ppdpstartup);
 			});
@@ -8253,7 +8249,7 @@ public class FrmMain : Form
 		if (Operators.CompareString(ComboBox1.Text, "Auto", TextCompare: false) == 0)
 		{
 			MySettingsProperty.Settings.ASW = 0;
-			Thread thread = new Thread([SpecialName] () =>
+			Thread thread = new Thread(() =>
 			{
 				RunCommand.Run_debug_tool_asw("server:asw.Auto");
 			});
@@ -8263,7 +8259,7 @@ public class FrmMain : Form
 		if (Operators.CompareString(ComboBox1.Text, "Off", TextCompare: false) == 0)
 		{
 			MySettingsProperty.Settings.ASW = 1;
-			Thread thread2 = new Thread([SpecialName] () =>
+			Thread thread2 = new Thread(() =>
 			{
 				RunCommand.Run_debug_tool_asw("server:asw.Off");
 			});
@@ -8273,7 +8269,7 @@ public class FrmMain : Form
 		if (Operators.CompareString(ComboBox1.Text, "45 Hz", TextCompare: false) == 0)
 		{
 			MySettingsProperty.Settings.ASW = 2;
-			Thread thread3 = new Thread([SpecialName] () =>
+			Thread thread3 = new Thread(() =>
 			{
 				RunCommand.Run_debug_tool_asw("server:asw.Clock45");
 			});
@@ -8283,7 +8279,7 @@ public class FrmMain : Form
 		if (Operators.CompareString(ComboBox1.Text, "30 Hz", TextCompare: false) == 0)
 		{
 			MySettingsProperty.Settings.ASW = 3;
-			Thread thread4 = new Thread([SpecialName] () =>
+			Thread thread4 = new Thread(() =>
 			{
 				RunCommand.Run_debug_tool_asw("server:asw.Clock30");
 			});
@@ -8293,7 +8289,7 @@ public class FrmMain : Form
 		if (Operators.CompareString(ComboBox1.Text, "18 Hz", TextCompare: false) == 0)
 		{
 			MySettingsProperty.Settings.ASW = 4;
-			Thread thread5 = new Thread([SpecialName] () =>
+			Thread thread5 = new Thread(() =>
 			{
 				RunCommand.Run_debug_tool_asw("server:asw.Clock18");
 			});
@@ -8303,7 +8299,7 @@ public class FrmMain : Form
 		if (Operators.CompareString(ComboBox1.Text, "45 Hz forced", TextCompare: false) == 0)
 		{
 			MySettingsProperty.Settings.ASW = 5;
-			Thread thread6 = new Thread([SpecialName] () =>
+			Thread thread6 = new Thread(() =>
 			{
 				RunCommand.Run_debug_tool_asw("server:asw.Sim45");
 			});
@@ -8313,7 +8309,7 @@ public class FrmMain : Form
 		if (Operators.CompareString(ComboBox1.Text, "Adaptive", TextCompare: false) == 0)
 		{
 			MySettingsProperty.Settings.ASW = 6;
-			Thread thread7 = new Thread([SpecialName] () =>
+			Thread thread7 = new Thread(() =>
 			{
 				RunCommand.Run_debug_tool_asw("server:asw.Adaptive");
 			});
@@ -8358,7 +8354,7 @@ public class FrmMain : Form
 			}
 			if ((MySettingsProperty.Settings.JoystickActivationKeyContinous | MySettingsProperty.Settings.JoystickActivationKeyPush) && Operators.CompareString(MySettingsProperty.Settings.JoystickVoiceActivationButton, "", TextCompare: false) != 0)
 			{
-				Thread thread = new Thread([SpecialName] () =>
+				Thread thread = new Thread(() =>
 				{
 					GetControllers.CaptureButtonPushToTalk();
 				});
@@ -8659,7 +8655,7 @@ public class FrmMain : Form
 			if (MySettingsProperty.Settings.ShowHomeToast & !HomeToTray.ToastShown)
 			{
 				HomeToTray.ToastShown = true;
-				Thread thread = new Thread([SpecialName] () =>
+				Thread thread = new Thread(() =>
 				{
 					MyProject.Forms.frmHomeTrayToast.ShowDialog();
 				});
@@ -9013,7 +9009,7 @@ public class FrmMain : Form
 			MySettingsProperty.Settings.FOVh = Conversions.ToString(NumericFOVh.Value);
 			MySettingsProperty.Settings.FOVv = Conversions.ToString(NumericFOVv.Value);
 			MySettingsProperty.Settings.Save();
-			Thread thread = new Thread([SpecialName] () =>
+			Thread thread = new Thread(() =>
 			{
 				RunCommand.Run_debug_tool_fov(MySettingsProperty.Settings.FOVh.ToString() + " " + MySettingsProperty.Settings.FOVv.ToString());
 			});
@@ -9314,7 +9310,7 @@ public class FrmMain : Form
 		if (CheckConnection.HaveiConnection)
 		{
 			Log.WriteToLog("Internet connection looks good");
-			Thread thread = new Thread([SpecialName] () =>
+			Thread thread = new Thread(() =>
 			{
 				CheckUpdate.CheckForUpdate(manual: false);
 			});
@@ -9402,7 +9398,7 @@ public class FrmMain : Form
 			{
 				Log.WriteToLog("Resetting Visual HUD to None");
 			}
-			Thread thread = new Thread([SpecialName] () =>
+			Thread thread = new Thread(() =>
 			{
 				RunCommand.Run_debug_tool_info("perfhud reset\r\nlayerhud reset");
 			});
@@ -9415,7 +9411,7 @@ public class FrmMain : Form
 			{
 				Log.WriteToLog("Enabling Layer Overlay");
 			}
-			Thread thread2 = new Thread([SpecialName] () =>
+			Thread thread2 = new Thread(() =>
 			{
 				RunCommand.Run_debug_tool_info("layerhud set-mode 1\r\nperfhud set-mode 0");
 			});
@@ -9428,7 +9424,7 @@ public class FrmMain : Form
 			{
 				Log.WriteToLog("Enabling Performance Overlay");
 			}
-			Thread thread3 = new Thread([SpecialName] () =>
+			Thread thread3 = new Thread(() =>
 			{
 				RunCommand.Run_debug_tool_info("layerhud set-mode 0\r\nperfhud set-mode 1");
 			});
@@ -9441,7 +9437,7 @@ public class FrmMain : Form
 			{
 				Log.WriteToLog("Enabling ASW Overlay");
 			}
-			Thread thread4 = new Thread([SpecialName] () =>
+			Thread thread4 = new Thread(() =>
 			{
 				RunCommand.Run_debug_tool_info("layerhud set-mode 0\r\nperfhud set-mode 6");
 			});
@@ -9454,7 +9450,7 @@ public class FrmMain : Form
 			{
 				Log.WriteToLog("Enabling Latency Timing Overlay");
 			}
-			Thread thread5 = new Thread([SpecialName] () =>
+			Thread thread5 = new Thread(() =>
 			{
 				RunCommand.Run_debug_tool_info("layerhud set-mode 0\r\nperfhud set-mode 2");
 			});
@@ -9467,7 +9463,7 @@ public class FrmMain : Form
 			{
 				Log.WriteToLog("Enabling Application Render Timing Overlay");
 			}
-			Thread thread6 = new Thread([SpecialName] () =>
+			Thread thread6 = new Thread(() =>
 			{
 				RunCommand.Run_debug_tool_info("layerhud set-mode 0\r\nperfhud set-mode 3");
 			});
@@ -9480,7 +9476,7 @@ public class FrmMain : Form
 			{
 				Log.WriteToLog("Enabling Compositor Render Timing Overlay");
 			}
-			Thread thread7 = new Thread([SpecialName] () =>
+			Thread thread7 = new Thread(() =>
 			{
 				RunCommand.Run_debug_tool_info("layerhud set-mode 0\r\nperfhud set-mode 4");
 			});
@@ -9493,7 +9489,7 @@ public class FrmMain : Form
 			{
 				Log.WriteToLog("Enabling Version Info Overlay");
 			}
-			Thread thread8 = new Thread([SpecialName] () =>
+			Thread thread8 = new Thread(() =>
 			{
 				RunCommand.Run_debug_tool_info("layerhud set-mode 0\r\nperfhud set-mode 5");
 			});
@@ -9619,7 +9615,7 @@ public class FrmMain : Form
 					RunCommand.Run_debug_tool_asw("server:asw.Auto");
 					if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
 					{
-						Thread thread = new Thread([SpecialName] () =>
+						Thread thread = new Thread(() =>
 						{
 							MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\enabled.wav");
 						});
@@ -9632,7 +9628,7 @@ public class FrmMain : Form
 					RunCommand.Run_debug_tool_asw("server:asw.Off");
 					if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
 					{
-						Thread thread2 = new Thread([SpecialName] () =>
+						Thread thread2 = new Thread(() =>
 						{
 							MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\disabled.wav");
 						});
@@ -9645,7 +9641,7 @@ public class FrmMain : Form
 					RunCommand.Run_debug_tool_asw("server:asw.Clock45");
 					if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
 					{
-						Thread thread3 = new Thread([SpecialName] () =>
+						Thread thread3 = new Thread(() =>
 						{
 							MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\frameratelocked.wav");
 						});
@@ -9736,14 +9732,14 @@ public class FrmMain : Form
 					if (Operators.CompareString(left, "45", TextCompare: false) == 0)
 					{
 						AddToListboxAndScroll("Setting ASW to Clock45");
-						Thread thread4 = new Thread([SpecialName] () =>
+						Thread thread4 = new Thread(() =>
 						{
 							RunCommand.Run_debug_tool_asw("server:asw.Clock45");
 						});
 						thread4.Start();
 						if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
 						{
-							Thread thread5 = new Thread([SpecialName] () =>
+							Thread thread5 = new Thread(() =>
 							{
 								MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\frameratelockedat45fps.wav");
 							});
@@ -9753,14 +9749,14 @@ public class FrmMain : Form
 					if (Operators.CompareString(left, "Off", TextCompare: false) == 0)
 					{
 						AddToListboxAndScroll("Setting ASW to Off");
-						Thread thread6 = new Thread([SpecialName] () =>
+						Thread thread6 = new Thread(() =>
 						{
 							RunCommand.Run_debug_tool_asw("server:asw.Off");
 						});
 						thread6.Start();
 						if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
 						{
-							Thread thread7 = new Thread([SpecialName] () =>
+							Thread thread7 = new Thread(() =>
 							{
 								MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\disabled.wav");
 							});
@@ -9770,14 +9766,14 @@ public class FrmMain : Form
 					if (Operators.CompareString(left, "Auto", TextCompare: false) == 0)
 					{
 						AddToListboxAndScroll("Setting ASW to Auto");
-						Thread thread8 = new Thread([SpecialName] () =>
+						Thread thread8 = new Thread(() =>
 						{
 							RunCommand.Run_debug_tool_asw("server:asw.Auto");
 						});
 						thread8.Start();
 						if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
 						{
-							Thread thread9 = new Thread([SpecialName] () =>
+							Thread thread9 = new Thread(() =>
 							{
 								MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\enabled.wav");
 							});
@@ -9787,14 +9783,14 @@ public class FrmMain : Form
 					if (Operators.CompareString(left, "30", TextCompare: false) == 0)
 					{
 						AddToListboxAndScroll("Setting ASW to 30Hz");
-						Thread thread10 = new Thread([SpecialName] () =>
+						Thread thread10 = new Thread(() =>
 						{
 							RunCommand.Run_debug_tool_asw("server:asw.Clock30");
 						});
 						thread10.Start();
 						if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
 						{
-							Thread thread11 = new Thread([SpecialName] () =>
+							Thread thread11 = new Thread(() =>
 							{
 								MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\frameratelockedat30fps.wav");
 							});
@@ -9804,14 +9800,14 @@ public class FrmMain : Form
 					if (Operators.CompareString(left, "18", TextCompare: false) == 0)
 					{
 						AddToListboxAndScroll("Setting ASW to 18Hz");
-						Thread thread12 = new Thread([SpecialName] () =>
+						Thread thread12 = new Thread(() =>
 						{
 							RunCommand.Run_debug_tool_asw("server:asw.Clock18");
 						});
 						thread12.Start();
 						if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
 						{
-							Thread thread13 = new Thread([SpecialName] () =>
+							Thread thread13 = new Thread(() =>
 							{
 								MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\frameratelockedat18fps.wav");
 							});
@@ -9821,14 +9817,14 @@ public class FrmMain : Form
 					if (Operators.CompareString(left, "45f", TextCompare: false) == 0)
 					{
 						AddToListboxAndScroll("Setting ASW to 45Hz (Forced)");
-						Thread thread14 = new Thread([SpecialName] () =>
+						Thread thread14 = new Thread(() =>
 						{
 							RunCommand.Run_debug_tool_asw("server:asw.Sim45");
 						});
 						thread14.Start();
 						if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
 						{
-							Thread thread15 = new Thread([SpecialName] () =>
+							Thread thread15 = new Thread(() =>
 							{
 								MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\framerateforcedto45fps.wav");
 							});
@@ -9838,14 +9834,14 @@ public class FrmMain : Form
 					if (Operators.CompareString(left, "Adaptive", TextCompare: false) == 0)
 					{
 						AddToListboxAndScroll("Setting ASW to Adaptive");
-						Thread thread16 = new Thread([SpecialName] () =>
+						Thread thread16 = new Thread(() =>
 						{
 							RunCommand.Run_debug_tool_asw("server:asw.Adaptive");
 						});
 						thread16.Start();
 						if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
 						{
-							Thread thread17 = new Thread([SpecialName] () =>
+							Thread thread17 = new Thread(() =>
 							{
 								MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\adaptiveframerateenabled.wav");
 							});
@@ -9870,7 +9866,7 @@ public class FrmMain : Form
 						RunCommand.Run_debug_tool_asw("server:asw.Clock45");
 						if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
 						{
-							Thread thread18 = new Thread([SpecialName] () =>
+							Thread thread18 = new Thread(() =>
 							{
 								MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\frameratelockedat45fps.wav");
 							});
@@ -9883,7 +9879,7 @@ public class FrmMain : Form
 						RunCommand.Run_debug_tool_asw("server:asw.Off");
 						if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
 						{
-							Thread thread19 = new Thread([SpecialName] () =>
+							Thread thread19 = new Thread(() =>
 							{
 								MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\disabled.wav");
 							});
@@ -9896,7 +9892,7 @@ public class FrmMain : Form
 						RunCommand.Run_debug_tool_asw("server:asw.Auto");
 						if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
 						{
-							Thread thread20 = new Thread([SpecialName] () =>
+							Thread thread20 = new Thread(() =>
 							{
 								MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\enabled.wav");
 							});
@@ -9906,14 +9902,14 @@ public class FrmMain : Form
 					if (Operators.CompareString(left2, "30", TextCompare: false) == 0)
 					{
 						AddToListboxAndScroll("Setting ASW to 30Hz");
-						Thread thread21 = new Thread([SpecialName] () =>
+						Thread thread21 = new Thread(() =>
 						{
 							RunCommand.Run_debug_tool_asw("server:asw.Clock30");
 						});
 						thread21.Start();
 						if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
 						{
-							Thread thread22 = new Thread([SpecialName] () =>
+							Thread thread22 = new Thread(() =>
 							{
 								MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\frameratelockedat30fps.wav");
 							});
@@ -9923,14 +9919,14 @@ public class FrmMain : Form
 					if (Operators.CompareString(left2, "18", TextCompare: false) == 0)
 					{
 						AddToListboxAndScroll("Setting ASW to 18Hz");
-						Thread thread23 = new Thread([SpecialName] () =>
+						Thread thread23 = new Thread(() =>
 						{
 							RunCommand.Run_debug_tool_asw("server:asw.Clock18");
 						});
 						thread23.Start();
 						if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
 						{
-							Thread thread24 = new Thread([SpecialName] () =>
+							Thread thread24 = new Thread(() =>
 							{
 								MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\frameratelockedat18fps.wav");
 							});
@@ -9940,14 +9936,14 @@ public class FrmMain : Form
 					if (Operators.CompareString(left2, "45f", TextCompare: false) == 0)
 					{
 						AddToListboxAndScroll("Setting ASW to 45Hz (forced)");
-						Thread thread25 = new Thread([SpecialName] () =>
+						Thread thread25 = new Thread(() =>
 						{
 							RunCommand.Run_debug_tool_asw("server:asw.Sim45");
 						});
 						thread25.Start();
 						if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
 						{
-							Thread thread26 = new Thread([SpecialName] () =>
+							Thread thread26 = new Thread(() =>
 							{
 								MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\framerateforcedto45fps.wav");
 							});
@@ -9957,14 +9953,14 @@ public class FrmMain : Form
 					if (Operators.CompareString(left2, "Adaptive", TextCompare: false) == 0)
 					{
 						AddToListboxAndScroll("Setting ASW to Adaptive");
-						Thread thread27 = new Thread([SpecialName] () =>
+						Thread thread27 = new Thread(() =>
 						{
 							RunCommand.Run_debug_tool_asw("server:asw.Adaptive");
 						});
 						thread27.Start();
 						if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
 						{
-							Thread thread28 = new Thread([SpecialName] () =>
+							Thread thread28 = new Thread(() =>
 							{
 								MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\adaptiveframerateenabled.wav");
 							});
@@ -9985,7 +9981,7 @@ public class FrmMain : Form
 					SetTitleIsListening();
 					if (!MySettingsProperty.Settings.DisableVoiceControlAudioFeedback)
 					{
-						Thread thread29 = new Thread([SpecialName] () =>
+						Thread thread29 = new Thread(() =>
 						{
 							MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\speechon.wav", AudioPlayMode.Background);
 						});
@@ -10001,7 +9997,7 @@ public class FrmMain : Form
 				{
 					if (!MySettingsProperty.Settings.DisableVoiceControlAudioFeedback)
 					{
-						Thread thread30 = new Thread([SpecialName] () =>
+						Thread thread30 = new Thread(() =>
 						{
 							MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\speechoff.wav", AudioPlayMode.Background);
 						});
@@ -10017,7 +10013,7 @@ public class FrmMain : Form
 			}
 			if (!MySettingsProperty.Settings.DisableVoiceControlAudioFeedback)
 			{
-				Thread thread31 = new Thread([SpecialName] () =>
+				Thread thread31 = new Thread(() =>
 				{
 					MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\speechon.wav", AudioPlayMode.Background);
 				});
@@ -10041,7 +10037,7 @@ public class FrmMain : Form
 		}
 		if (!MySettingsProperty.Settings.DisableVoiceControlAudioFeedback)
 		{
-			Thread thread = new Thread([SpecialName] () =>
+			Thread thread = new Thread(() =>
 			{
 				MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\speechoff.wav", AudioPlayMode.Background);
 			});
@@ -10415,7 +10411,7 @@ public class FrmMain : Form
 		{
 			MySettingsProperty.Settings.ForceMipmap = ComboBox8.Text;
 			MySettingsProperty.Settings.Save();
-			Thread thread = new Thread([SpecialName] () =>
+			Thread thread = new Thread(() =>
 			{
 				RunCommand.Run_debug_tool_force_mipmap(MySettingsProperty.Settings.ForceMipmap.ToString().ToLower());
 			});
@@ -10429,7 +10425,7 @@ public class FrmMain : Form
 		{
 			MySettingsProperty.Settings.OffsetMipmap = ComboBox9.Text;
 			MySettingsProperty.Settings.Save();
-			Thread thread = new Thread([SpecialName] () =>
+			Thread thread = new Thread(() =>
 			{
 				RunCommand.Run_debug_tool_offset_mipmap(MySettingsProperty.Settings.OffsetMipmap.ToString());
 			});
@@ -10454,7 +10450,7 @@ public class FrmMain : Form
 				MySettingsProperty.Settings.PPDPStartup = ComboSSstart.Text;
 				MySettingsProperty.Settings.Save();
 				GetConfig.ppdpstartup = ComboSSstart.Text;
-				Thread thread = new Thread([SpecialName] () =>
+				Thread thread = new Thread(() =>
 				{
 					RunCommand.Run_debug_tool(GetConfig.ppdpstartup);
 				});

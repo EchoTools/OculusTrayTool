@@ -3,7 +3,6 @@ using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows.Forms;
 using CoreAudio;
@@ -250,7 +249,7 @@ internal sealed class VoiceCommands
 			{
 				if (!MySettingsProperty.Settings.DisableVoiceControlAudioFeedback)
 				{
-					Thread thread = new Thread([SpecialName] () =>
+					Thread thread = new Thread(() =>
 					{
 						MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\speechon.wav", AudioPlayMode.Background);
 					});
@@ -271,7 +270,7 @@ internal sealed class VoiceCommands
 				isListening = false;
 				if (!MySettingsProperty.Settings.DisableVoiceControlAudioFeedback)
 				{
-					Thread thread2 = new Thread([SpecialName] () =>
+					Thread thread2 = new Thread(() =>
 					{
 						MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\speechoff.wav");
 					});
@@ -333,14 +332,14 @@ internal sealed class VoiceCommands
 		FrmMain.fmain.AddToListboxAndScroll("Recognized '" + e.Result.Text + "'. Confidence: " + Conversions.ToString(Math.Round(e.Result.Confidence * 100f)) + "%");
 		if (Operators.CompareString(e.Result.Grammar.Name, "SS", TextCompare: false) == 0)
 		{
-			Thread thread = new Thread([SpecialName] () =>
+			Thread thread = new Thread(() =>
 			{
 				RunCommand.Run_debug_tool(e.Result.Words.Last().Text);
 			});
 			thread.Start();
 			if (!MySettingsProperty.Settings.DisableCallback)
 			{
-				Thread thread2 = new Thread([SpecialName] () =>
+				Thread thread2 = new Thread(() =>
 				{
 					MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\affirmative.wav");
 				});
@@ -365,7 +364,7 @@ internal sealed class VoiceCommands
 		}
 		if (Operators.CompareString(e.Result.Grammar.Name, "EnableASW", TextCompare: false) == 0)
 		{
-			Thread thread3 = new Thread([SpecialName] () =>
+			Thread thread3 = new Thread(() =>
 			{
 				RunCommand.Run_debug_tool_asw("server:asw.Auto");
 			});
@@ -376,7 +375,7 @@ internal sealed class VoiceCommands
 			GetConfig.IsReading = false;
 			if (!MySettingsProperty.Settings.DisableCallback)
 			{
-				Thread thread4 = new Thread([SpecialName] () =>
+				Thread thread4 = new Thread(() =>
 				{
 					MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\enabled.wav");
 				});
@@ -394,7 +393,7 @@ internal sealed class VoiceCommands
 		}
 		if (Operators.CompareString(e.Result.Grammar.Name, "DisableASW", TextCompare: false) == 0)
 		{
-			Thread thread5 = new Thread([SpecialName] () =>
+			Thread thread5 = new Thread(() =>
 			{
 				RunCommand.Run_debug_tool_asw("server:asw.Off");
 			});
@@ -405,7 +404,7 @@ internal sealed class VoiceCommands
 			GetConfig.IsReading = false;
 			if (!MySettingsProperty.Settings.DisableCallback)
 			{
-				Thread thread6 = new Thread([SpecialName] () =>
+				Thread thread6 = new Thread(() =>
 				{
 					MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\disabled.wav");
 				});
@@ -423,7 +422,7 @@ internal sealed class VoiceCommands
 		}
 		if (Operators.CompareString(e.Result.Grammar.Name, "LockASWOn", TextCompare: false) == 0)
 		{
-			Thread thread7 = new Thread([SpecialName] () =>
+			Thread thread7 = new Thread(() =>
 			{
 				RunCommand.Run_debug_tool_asw("server:asw.Clock45");
 			});
@@ -434,7 +433,7 @@ internal sealed class VoiceCommands
 			GetConfig.IsReading = false;
 			if (!MySettingsProperty.Settings.DisableCallback)
 			{
-				Thread thread8 = new Thread([SpecialName] () =>
+				Thread thread8 = new Thread(() =>
 				{
 					MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\frameratelocked.wav");
 				});
@@ -490,7 +489,7 @@ internal sealed class VoiceCommands
 				FrmMain.fmain.AddToListboxAndScroll("Launching SteamVR");
 				if (!MySettingsProperty.Settings.DisableCallback)
 				{
-					Thread thread9 = new Thread([SpecialName] () =>
+					Thread thread9 = new Thread(() =>
 					{
 						MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\onemoment.wav");
 					});
@@ -515,7 +514,7 @@ internal sealed class VoiceCommands
 		}
 		if (!MySettingsProperty.Settings.DisableVoiceControlAudioFeedback)
 		{
-			Thread thread10 = new Thread([SpecialName] () =>
+			Thread thread10 = new Thread(() =>
 			{
 				MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\speechoff.wav");
 			});

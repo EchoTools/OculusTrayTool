@@ -1511,7 +1511,7 @@ public class frmImportSteamApps : Form
 			frmProcessing frmProcessing2 = new frmProcessing();
 			BackgroundWorker backgroundWorker = new BackgroundWorker();
 			backgroundWorker.WorkerReportsProgress = false;
-			backgroundWorker.DoWork += [SpecialName] (object sender, DoWorkEventArgs e) =>
+			backgroundWorker.DoWork += (object sender, DoWorkEventArgs e) =>
 			{
 				foreach (SteamNode item in steamList)
 				{
@@ -1519,7 +1519,7 @@ public class frmImportSteamApps : Form
 					{
 						Log.WriteToLog("Importing '" + item.Name + "'");
 						Globals.oculus.TryCreateManifest(item, SteamLaunchType.App);
-						Globals.oculus.TryDownloadAppHeader(item, [SpecialName] (object _sender, DownloadProgressChangedEventArgs _e) =>
+						Globals.oculus.TryDownloadAppHeader(item, (object _sender, DownloadProgressChangedEventArgs _e) =>
 						{
 							object[] array = (object[])_e.UserState;
 							Uri uri = (Uri)array[0];
@@ -1531,7 +1531,7 @@ public class frmImportSteamApps : Form
 				}
 				Globals.oculus.TryRestartOculusService();
 			};
-			backgroundWorker.RunWorkerCompleted += [SpecialName] (object sender, RunWorkerCompletedEventArgs e) =>
+			backgroundWorker.RunWorkerCompleted += (object sender, RunWorkerCompletedEventArgs e) =>
 			{
 				backgroundWorker.Dispose();
 				frmProcessing2.Close();
@@ -1588,7 +1588,7 @@ public class frmImportSteamApps : Form
 			frmProcessing frmProcessing2 = new frmProcessing();
 			BackgroundWorker backgroundWorker = new BackgroundWorker();
 			backgroundWorker.WorkerReportsProgress = false;
-			backgroundWorker.DoWork += [SpecialName] (object sender, DoWorkEventArgs e) =>
+			backgroundWorker.DoWork += (object sender, DoWorkEventArgs e) =>
 			{
 				string path = Path.Combine(Application.StartupPath, "Assets");
 				List<DownloadFileNode> list = new List<DownloadFileNode>();
@@ -1616,11 +1616,11 @@ public class frmImportSteamApps : Form
 					}
 				}
 				FileDownloader fileDownloader = new FileDownloader(list);
-				fileDownloader.FileDownloadProgressChanged += [SpecialName] (object _sender, FileDownloadProgressChangedEventArgs _e) =>
+				fileDownloader.FileDownloadProgressChanged += (object _sender, FileDownloadProgressChangedEventArgs _e) =>
 				{
 					frmProcessing2.UpdateProgressBar(_e.TotalProgressPercentage, "Downloading Assets...");
 				};
-				fileDownloader.AllFilesDownloadCompleted += [SpecialName] (object _sender, EventArgs _e) =>
+				fileDownloader.AllFilesDownloadCompleted += (object _sender, EventArgs _e) =>
 				{
 					object obj2 = objectValue;
 					ObjectFlowControl.CheckForSyncLockOnValueType(obj2);
@@ -1655,7 +1655,7 @@ public class frmImportSteamApps : Form
 					}
 				}
 			};
-			backgroundWorker.RunWorkerCompleted += [SpecialName] (object sender, RunWorkerCompletedEventArgs e) =>
+			backgroundWorker.RunWorkerCompleted += (object sender, RunWorkerCompletedEventArgs e) =>
 			{
 				backgroundWorker.Dispose();
 				frmProcessing2.Close();
@@ -1748,7 +1748,7 @@ public class frmImportSteamApps : Form
 			List<string> assetDirectoryList = null;
 			if (Globals.oculus.TryGetManifestFileNameAndAssetFolderList(steamNode, ref manifestFileList, ref assetDirectoryList))
 			{
-				if (Conversions.ToInteger(control.Invoke((Func<DialogResult>)([SpecialName] () => MessageBox.Show(control, $"'{steamNode.Name}' Is In Your Library.\r\nDo You Want To Delete It?", "Delete App?", MessageBoxButtons.YesNo)))) != 6)
+				if (Conversions.ToInteger(control.Invoke((Func<DialogResult>)(() => MessageBox.Show(control, $"'{steamNode.Name}' Is In Your Library.\r\nDo You Want To Delete It?", "Delete App?", MessageBoxButtons.YesNo)))) != 6)
 				{
 					result = false;
 					return result;

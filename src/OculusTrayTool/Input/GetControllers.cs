@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows.Forms;
 using Microsoft.VisualBasic;
@@ -147,7 +146,7 @@ internal sealed class GetControllers
 							{
 								if (!MySettingsProperty.Settings.DisableVoiceControlAudioFeedback)
 								{
-									Thread thread = new Thread([SpecialName] () =>
+									Thread thread = new Thread(() =>
 									{
 										MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\speechon.wav", AudioPlayMode.Background);
 									});
@@ -163,7 +162,7 @@ internal sealed class GetControllers
 							VoiceCommands.isListening = false;
 							if (!MySettingsProperty.Settings.DisableVoiceControlAudioFeedback)
 							{
-								Thread thread2 = new Thread([SpecialName] () =>
+								Thread thread2 = new Thread(() =>
 								{
 									MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\speechoff.wav", AudioPlayMode.Background);
 								});
@@ -181,7 +180,7 @@ internal sealed class GetControllers
 						VoiceCommands.isListening = true;
 						if (!MySettingsProperty.Settings.DisableVoiceControlAudioFeedback)
 						{
-							Thread thread3 = new Thread([SpecialName] () =>
+							Thread thread3 = new Thread(() =>
 							{
 								MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\speechon.wav", AudioPlayMode.Background);
 							});
@@ -196,7 +195,7 @@ internal sealed class GetControllers
 					VoiceCommands.isListening = false;
 					if (!MySettingsProperty.Settings.DisableVoiceControlAudioFeedback)
 					{
-						Thread thread4 = new Thread([SpecialName] () =>
+						Thread thread4 = new Thread(() =>
 						{
 							MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\speechoff.wav", AudioPlayMode.Background);
 						});

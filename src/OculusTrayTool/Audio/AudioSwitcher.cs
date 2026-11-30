@@ -1,5 +1,4 @@
 using System;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows.Forms;
 using CoreAudio;
@@ -46,7 +45,7 @@ internal sealed class AudioSwitcher
 				if (PlayLaunchDetected)
 				{
 					PlayLaunchDetected = false;
-					Thread thread = new Thread([SpecialName] () =>
+					Thread thread = new Thread(() =>
 					{
 						MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\gamelaunchdetected.wav");
 					});
