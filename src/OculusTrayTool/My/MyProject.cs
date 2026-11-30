@@ -1,7 +1,5 @@
 ﻿using System;
-using System.CodeDom.Compiler;
 using System.Collections;
-using System.ComponentModel;
 using System.ComponentModel.Design;
 using System.Reflection;
 using System.Runtime.CompilerServices;
@@ -15,101 +13,70 @@ namespace OculusTrayTool.My;
 
 [StandardModule]
 [HideModuleName]
-[GeneratedCode("MyTemplate", "11.0.0.0")]
 internal sealed class MyProject
 {
-	[EditorBrowsable(EditorBrowsableState.Never)]
 	[MyGroupCollection("System.Windows.Forms.Form", "Create__Instance__", "Dispose__Instance__", "My.MyProject.Forms")]
 	internal sealed class MyForms
 	{
 		[ThreadStatic]
 		private static Hashtable m_FormBeingCreated;
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public frmAbout m_frmAbout;
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public frmAddCustomVoice m_frmAddCustomVoice;
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public frmAddVoiceProfile m_frmAddVoiceProfile;
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public frmCreateEditProfile m_frmCreateEditProfile;
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public frmDownloading m_frmDownloading;
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public frmEditAllSelected m_frmEditAllSelected;
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public frmEditVoiceCommand m_frmEditVoiceCommand;
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public frmHomeless m_frmHomeless;
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public frmHomeTrayToast m_frmHomeTrayToast;
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public frmHotKeys m_frmHotKeys;
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public FrmIgnoredApps m_FrmIgnoredApps;
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public frmImportSteamApps m_frmImportSteamApps;
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public frmLaunchOptions m_frmLaunchOptions;
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public frmLibrary m_frmLibrary;
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public frmLinkPresets m_frmLinkPresets;
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public frmLoading m_frmLoading;
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public FrmMain m_FrmMain;
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public frmMicNotDefaultWarning m_frmMicNotDefaultWarning;
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public frmProcessing m_frmProcessing;
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public frmProfiles m_frmProfiles;
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public frmProperties m_frmProperties;
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public frmRemoveProgress m_frmRemoveProgress;
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public FrmSetFallback m_FrmSetFallback;
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public frmSetLibraryPath m_frmSetLibraryPath;
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public frmSSChanged m_frmSSChanged;
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public frmStartupType m_frmStartupType;
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public frmStillRunningToast m_frmStillRunningToast;
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public frmUpdateToast m_frmUpdateToast;
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public frmVoiceSettings m_frmVoiceSettings;
 
 		public frmAbout frmAbout
@@ -735,59 +702,49 @@ internal sealed class MyProject
 			instance = null;
 		}
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public MyForms()
 		{
 		}
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public override bool Equals(object o)
 		{
 			return base.Equals(RuntimeHelpers.GetObjectValue(o));
 		}
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public override int GetHashCode()
 		{
 			return base.GetHashCode();
 		}
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		internal new Type GetType()
 		{
 			return typeof(MyForms);
 		}
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public override string ToString()
 		{
 			return base.ToString();
 		}
 	}
 
-	[EditorBrowsable(EditorBrowsableState.Never)]
 	[MyGroupCollection("System.Web.Services.Protocols.SoapHttpClientProtocol", "Create__Instance__", "Dispose__Instance__", "")]
 	internal sealed class MyWebServices
 	{
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public override bool Equals(object o)
 		{
 			return base.Equals(RuntimeHelpers.GetObjectValue(o));
 		}
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public override int GetHashCode()
 		{
 			return base.GetHashCode();
 		}
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		internal new Type GetType()
 		{
 			return typeof(MyWebServices);
 		}
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public override string ToString()
 		{
 			return base.ToString();
@@ -807,13 +764,11 @@ internal sealed class MyProject
 			instance = default;
 		}
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public MyWebServices()
 		{
 		}
 	}
 
-	[EditorBrowsable(EditorBrowsableState.Never)]
 	[ComVisible(false)]
 	internal sealed class ThreadSafeObjectProvider<T> where T : new()
 	{
@@ -833,7 +788,6 @@ internal sealed class MyProject
 			}
 		}
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public ThreadSafeObjectProvider()
 		{
 		}
@@ -849,7 +803,6 @@ internal sealed class MyProject
 
 	private static readonly ThreadSafeObjectProvider<MyWebServices> m_MyWebServicesObjectProvider = new ThreadSafeObjectProvider<MyWebServices>();
 
-	[HelpKeyword("My.Computer")]
 	internal static MyComputer Computer
 	{
 		get
@@ -858,7 +811,6 @@ internal sealed class MyProject
 		}
 	}
 
-	[HelpKeyword("My.Application")]
 	internal static MyApplication Application
 	{
 		get
@@ -867,7 +819,6 @@ internal sealed class MyProject
 		}
 	}
 
-	[HelpKeyword("My.User")]
 	internal static User User
 	{
 		get
@@ -876,7 +827,6 @@ internal sealed class MyProject
 		}
 	}
 
-	[HelpKeyword("My.Forms")]
 	internal static MyForms Forms
 	{
 		get
@@ -885,7 +835,6 @@ internal sealed class MyProject
 		}
 	}
 
-	[HelpKeyword("My.WebServices")]
 	internal static MyWebServices WebServices
 	{
 		get

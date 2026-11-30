@@ -1,5 +1,4 @@
 using System;
-using System.CodeDom.Compiler;
 using System.ComponentModel;
 using System.ComponentModel.Design;
 using System.Runtime.CompilerServices;
@@ -12,32 +11,26 @@ namespace SteamVR.My;
 
 [StandardModule]
 [HideModuleName]
-[GeneratedCode("MyTemplate", "11.0.0.0")]
 internal sealed class MyProject
 {
 	[MyGroupCollection("System.Web.Services.Protocols.SoapHttpClientProtocol", "Create__Instance__", "Dispose__Instance__", "")]
-	[EditorBrowsable(EditorBrowsableState.Never)]
 	internal sealed class MyWebServices
 	{
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public override bool Equals(object o)
 		{
 			return base.Equals(RuntimeHelpers.GetObjectValue(o));
 		}
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public override int GetHashCode()
 		{
 			return base.GetHashCode();
 		}
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		internal new Type GetType()
 		{
 			return typeof(MyWebServices);
 		}
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public override string ToString()
 		{
 			return base.ToString();
@@ -57,13 +50,11 @@ internal sealed class MyProject
 			instance = default;
 		}
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public MyWebServices()
 		{
 		}
 	}
 
-	[EditorBrowsable(EditorBrowsableState.Never)]
 	[ComVisible(false)]
 	internal sealed class ThreadSafeObjectProvider<T> where T : new()
 	{
@@ -83,7 +74,6 @@ internal sealed class MyProject
 			}
 		}
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		public ThreadSafeObjectProvider()
 		{
 		}
@@ -97,7 +87,6 @@ internal sealed class MyProject
 
 	private static readonly ThreadSafeObjectProvider<MyWebServices> m_MyWebServicesObjectProvider = new ThreadSafeObjectProvider<MyWebServices>();
 
-	[HelpKeyword("My.Computer")]
 	internal static MyComputer Computer
 	{
 		get
@@ -106,7 +95,6 @@ internal sealed class MyProject
 		}
 	}
 
-	[HelpKeyword("My.Application")]
 	internal static MyApplication Application
 	{
 		get
@@ -115,7 +103,6 @@ internal sealed class MyProject
 		}
 	}
 
-	[HelpKeyword("My.User")]
 	internal static User User
 	{
 		get
@@ -124,7 +111,6 @@ internal sealed class MyProject
 		}
 	}
 
-	[HelpKeyword("My.WebServices")]
 	internal static MyWebServices WebServices
 	{
 		get

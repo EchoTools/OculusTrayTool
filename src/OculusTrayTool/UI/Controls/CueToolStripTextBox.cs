@@ -120,13 +120,11 @@ public class CueToolStripTextBox : ToolStripTextBox
 	[DllImport("user32.dll", CharSet = CharSet.Auto)]
 	private static extern IntPtr SendMessage(HandleRef hWnd, uint Msg, IntPtr wParam, string lParam);
 
-	[EditorBrowsable(EditorBrowsableState.Advanced)]
 	protected virtual void OnCueTextChanged(EventArgs e)
 	{
 		CueTextChanged?.Invoke(this, e);
 	}
 
-	[EditorBrowsable(EditorBrowsableState.Advanced)]
 	protected virtual void OnShowCueTextWithFocusChanged(EventArgs e)
 	{
 		ShowCueTextWithFocusChanged?.Invoke(this, e);

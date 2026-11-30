@@ -1,5 +1,4 @@
-﻿using System.CodeDom.Compiler;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Drawing;
 using System.Globalization;
 using System.Resources;
@@ -10,7 +9,6 @@ using Microsoft.VisualBasic.CompilerServices;
 namespace OculusTrayTool.My.Resources;
 
 [StandardModule]
-[GeneratedCode("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
 [CompilerGenerated]
 [HideModuleName]
 internal sealed class Resources
@@ -19,7 +17,6 @@ internal sealed class Resources
 
 	private static CultureInfo resourceCulture;
 
-	[EditorBrowsable(EditorBrowsableState.Advanced)]
 	internal static ResourceManager ResourceManager
 	{
 		get
@@ -33,7 +30,6 @@ internal sealed class Resources
 		}
 	}
 
-	[EditorBrowsable(EditorBrowsableState.Advanced)]
 	internal static CultureInfo Culture
 	{
 		get

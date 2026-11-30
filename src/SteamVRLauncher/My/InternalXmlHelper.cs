@@ -1,17 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Xml.Linq;
 
 namespace SteamVR.My;
 
-[EditorBrowsable(EditorBrowsableState.Never)]
 [CompilerGenerated]
 internal sealed class InternalXmlHelper
 {
-	[EditorBrowsable(EditorBrowsableState.Never)]
 	[CompilerGenerated]
 	private sealed class RemoveNamespaceAttributesClosure
 	{
@@ -21,7 +18,6 @@ internal sealed class InternalXmlHelper
 
 		private readonly List<XAttribute> m_attributes;
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		internal RemoveNamespaceAttributesClosure(string[] inScopePrefixes, XNamespace[] inScopeNs, List<XAttribute> attributes)
 		{
 			m_inScopePrefixes = inScopePrefixes;
@@ -29,13 +25,11 @@ internal sealed class InternalXmlHelper
 			m_attributes = attributes;
 		}
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		internal XElement ProcessXElement(XElement elem)
 		{
 			return RemoveNamespaceAttributes(m_inScopePrefixes, m_inScopeNs, m_attributes, elem);
 		}
 
-		[EditorBrowsable(EditorBrowsableState.Never)]
 		internal object ProcessObject(object obj)
 		{
 			if (obj is XElement e)
@@ -102,12 +96,10 @@ internal sealed class InternalXmlHelper
 		source.SetAttributeValue(name, value);
 	}
 
-	[EditorBrowsable(EditorBrowsableState.Never)]
 	private InternalXmlHelper()
 	{
 	}
 
-	[EditorBrowsable(EditorBrowsableState.Never)]
 	public static XAttribute CreateAttribute(XName name, object value)
 	{
 		if (value == null)
@@ -117,7 +109,6 @@ internal sealed class InternalXmlHelper
 		return new XAttribute(name, RuntimeHelpers.GetObjectValue(value));
 	}
 
-	[EditorBrowsable(EditorBrowsableState.Never)]
 	public static XAttribute CreateNamespaceAttribute(XName name, XNamespace ns)
 	{
 		XAttribute xAttribute = new XAttribute(name, ns.NamespaceName);
@@ -125,7 +116,6 @@ internal sealed class InternalXmlHelper
 		return xAttribute;
 	}
 
-	[EditorBrowsable(EditorBrowsableState.Never)]
 	public static object RemoveNamespaceAttributes(string[] inScopePrefixes, XNamespace[] inScopeNs, List<XAttribute> attributes, object obj)
 	{
 		if (obj != null)
@@ -142,7 +132,6 @@ internal sealed class InternalXmlHelper
 		return obj;
 	}
 
-	[EditorBrowsable(EditorBrowsableState.Never)]
 	public static IEnumerable RemoveNamespaceAttributes(string[] inScopePrefixes, XNamespace[] inScopeNs, List<XAttribute> attributes, IEnumerable obj)
 	{
 		if (obj != null)
@@ -156,7 +145,6 @@ internal sealed class InternalXmlHelper
 		return obj;
 	}
 
-	[EditorBrowsable(EditorBrowsableState.Never)]
 	public static XElement RemoveNamespaceAttributes(string[] inScopePrefixes, XNamespace[] inScopeNs, List<XAttribute> attributes, XElement e)
 	{
 		checked
