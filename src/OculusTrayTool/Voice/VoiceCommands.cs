@@ -236,7 +236,7 @@ internal sealed class VoiceCommands
 		else
 		{
 			FrmMain.fmain.AddToListboxAndScroll("Recognized '" + e.Result.Text + "'. Confidence: " + Conversions.ToString(Math.Round(e.Result.Confidence * 100f)) + "%");
-			if (Operators.CompareString(e.Result.Grammar.Name, "Start", TextCompare: false) == 0 && !isListening)
+			if (e.Result.Grammar.Name == "Start" && !isListening)
 			{
 				if (!MySettingsProperty.Settings.DisableVoiceControlAudioFeedback)
 				{
@@ -254,7 +254,7 @@ internal sealed class VoiceCommands
 				buildGrammars();
 				isListening = true;
 			}
-			if (Operators.CompareString(e.Result.Grammar.Name, "Stop", TextCompare: false) == 0 && isListening)
+			if (e.Result.Grammar.Name == "Stop" && isListening)
 			{
 				sRecognize.RecognizeAsyncCancel();
 				sRecognize.SpeechRecognized -= sRecognize_SpeechRecognized;
@@ -321,7 +321,7 @@ internal sealed class VoiceCommands
 			return;
 		}
 		FrmMain.fmain.AddToListboxAndScroll("Recognized '" + e.Result.Text + "'. Confidence: " + Conversions.ToString(Math.Round(e.Result.Confidence * 100f)) + "%");
-		if (Operators.CompareString(e.Result.Grammar.Name, "SS", TextCompare: false) == 0)
+		if (e.Result.Grammar.Name == "SS")
 		{
 			Thread thread = new Thread(() =>
 			{
@@ -353,7 +353,7 @@ internal sealed class VoiceCommands
 				FrmMain.fmain.AddToListboxAndScroll(e.Result.Text);
 			}
 		}
-		if (Operators.CompareString(e.Result.Grammar.Name, "EnableASW", TextCompare: false) == 0)
+		if (e.Result.Grammar.Name == "EnableASW")
 		{
 			Thread thread3 = new Thread(() =>
 			{
@@ -382,7 +382,7 @@ internal sealed class VoiceCommands
 				}
 			}
 		}
-		if (Operators.CompareString(e.Result.Grammar.Name, "DisableASW", TextCompare: false) == 0)
+		if (e.Result.Grammar.Name == "DisableASW")
 		{
 			Thread thread5 = new Thread(() =>
 			{
@@ -411,7 +411,7 @@ internal sealed class VoiceCommands
 				}
 			}
 		}
-		if (Operators.CompareString(e.Result.Grammar.Name, "LockASWOn", TextCompare: false) == 0)
+		if (e.Result.Grammar.Name == "LockASWOn")
 		{
 			Thread thread7 = new Thread(() =>
 			{
@@ -440,39 +440,39 @@ internal sealed class VoiceCommands
 				}
 			}
 		}
-		if (Operators.CompareString(e.Result.Grammar.Name, "Close", TextCompare: false) == 0)
+		if (e.Result.Grammar.Name == "Close")
 		{
 			MyProject.Forms.FrmMain.ComboVisualHUD.SelectedIndex = 0;
 		}
-		if (Operators.CompareString(e.Result.Grammar.Name, "ShowPD", TextCompare: false) == 0)
+		if (e.Result.Grammar.Name == "ShowPD")
 		{
 			MyProject.Forms.FrmMain.ComboVisualHUD.SelectedIndex = 1;
 		}
-		if (Operators.CompareString(e.Result.Grammar.Name, "ShowPerf", TextCompare: false) == 0)
+		if (e.Result.Grammar.Name == "ShowPerf")
 		{
 			MyProject.Forms.FrmMain.ComboVisualHUD.SelectedIndex = 2;
 		}
-		if (Operators.CompareString(e.Result.Grammar.Name, "ShowASW", TextCompare: false) == 0)
+		if (e.Result.Grammar.Name == "ShowASW")
 		{
 			MyProject.Forms.FrmMain.ComboVisualHUD.SelectedIndex = 3;
 		}
-		if (Operators.CompareString(e.Result.Grammar.Name, "ShowLatency", TextCompare: false) == 0)
+		if (e.Result.Grammar.Name == "ShowLatency")
 		{
 			MyProject.Forms.FrmMain.ComboVisualHUD.SelectedIndex = 4;
 		}
-		if (Operators.CompareString(e.Result.Grammar.Name, "ShowApplicationRender", TextCompare: false) == 0)
+		if (e.Result.Grammar.Name == "ShowApplicationRender")
 		{
 			MyProject.Forms.FrmMain.ComboVisualHUD.SelectedIndex = 5;
 		}
-		if (Operators.CompareString(e.Result.Grammar.Name, "ShowCompositorRender", TextCompare: false) == 0)
+		if (e.Result.Grammar.Name == "ShowCompositorRender")
 		{
 			MyProject.Forms.FrmMain.ComboVisualHUD.SelectedIndex = 6;
 		}
-		if (Operators.CompareString(e.Result.Grammar.Name, "ShowVersion", TextCompare: false) == 0)
+		if (e.Result.Grammar.Name == "ShowVersion")
 		{
 			MyProject.Forms.FrmMain.ComboVisualHUD.SelectedIndex = 7;
 		}
-		if (Operators.CompareString(e.Result.Grammar.Name, "StartSteam", TextCompare: false) == 0)
+		if (e.Result.Grammar.Name == "StartSteam")
 		{
 			if (File.Exists(MyProject.Forms.FrmMain.SteamPath + "\\Steam.exe"))
 			{

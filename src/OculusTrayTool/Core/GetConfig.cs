@@ -67,7 +67,7 @@ internal sealed class GetConfig
 			{
 				Log.WriteToLog("Reading setting PowerPlanStart");
 			}
-			if (Operators.CompareString(MySettingsProperty.Settings.PowerPlanStart, "Not Used", TextCompare: false) != 0)
+			if (MySettingsProperty.Settings.PowerPlanStart != "Not Used")
 			{
 				if (MySettingsProperty.Settings.ApplyPowerPlan == 0)
 				{
@@ -75,7 +75,7 @@ internal sealed class GetConfig
 				}
 				MyProject.Forms.FrmMain.ComboPowerPlanStart.Text = MySettingsProperty.Settings.PowerPlanStart;
 			}
-			else if ((Operators.CompareString(MySettingsProperty.Settings.PowerPlanStart, "Not Used", TextCompare: false) == 0) | (string.IsNullOrEmpty(MySettingsProperty.Settings.PowerPlanStart)))
+			else if ((MySettingsProperty.Settings.PowerPlanStart == "Not Used") | (string.IsNullOrEmpty(MySettingsProperty.Settings.PowerPlanStart)))
 			{
 				MyProject.Forms.FrmMain.ComboPowerPlanStart.Text = "Not Used";
 				PowerPlans.GetActivePowerPlan();
@@ -84,11 +84,11 @@ internal sealed class GetConfig
 			{
 				Log.WriteToLog("Reading setting PowerPlanExit");
 			}
-			if (Operators.CompareString(MySettingsProperty.Settings.PowerPlanExit, "Not Used", TextCompare: false) != 0)
+			if (MySettingsProperty.Settings.PowerPlanExit != "Not Used")
 			{
 				MyProject.Forms.FrmMain.ComboPowerPlanExit.Text = MySettingsProperty.Settings.PowerPlanExit;
 			}
-			else if ((Operators.CompareString(MySettingsProperty.Settings.PowerPlanExit, "Not Used", TextCompare: false) == 0) | (string.IsNullOrEmpty(MySettingsProperty.Settings.PowerPlanExit)))
+			else if ((MySettingsProperty.Settings.PowerPlanExit == "Not Used") | (string.IsNullOrEmpty(MySettingsProperty.Settings.PowerPlanExit)))
 			{
 				MyProject.Forms.FrmMain.ComboPowerPlanExit.Text = "Not Used";
 			}

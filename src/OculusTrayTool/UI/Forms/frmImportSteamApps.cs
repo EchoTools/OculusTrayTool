@@ -1225,7 +1225,7 @@ public class frmImportSteamApps : Form
 			lvwAppList.Items.AddRange(list.ToArray());
 			foreach (ColumnHeader column in lvwAppList.Columns)
 			{
-				if (Operators.CompareString(column.Text, "Description", TextCompare: false) != 0)
+				if (column.Text != "Description")
 				{
 					column.Width = -2;
 				}

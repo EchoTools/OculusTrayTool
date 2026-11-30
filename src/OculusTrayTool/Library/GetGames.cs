@@ -129,13 +129,13 @@ internal sealed class GetGames
 				{
 					item.CreateReader();
 					string name = item.Name;
-					if (Operators.CompareString(name, "displayName", TextCompare: false) != 0)
+					if (name != "displayName")
 					{
-						if (Operators.CompareString(name, "launchFile", TextCompare: false) == 0)
+						if (name == "launchFile")
 						{
 							fileName = Path.GetFileName(item.Value.ToString().Replace("\\\\", "\\").Replace("/", "\\"));
 							text4 = item.Value.ToString().Replace("\\\\", "\\").Replace("/", "\\");
-							if (text5.ToLower().EndsWith(".exe") | (Operators.CompareString(text5.ToLower(), "unknown app", TextCompare: false) == 0))
+							if (text5.ToLower().EndsWith(".exe") | (text5.ToLower() == "unknown app"))
 							{
 								text5 = Path.GetFileNameWithoutExtension(fileName);
 							}

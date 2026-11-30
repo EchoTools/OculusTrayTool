@@ -139,7 +139,7 @@ internal sealed class GetControllers
 					{
 						if (!VoiceCommands.isListening)
 						{
-							if (Operators.CompareString(joystickUpdate.Value.ToString(), "128", TextCompare: false) == 0)
+							if (joystickUpdate.Value.ToString() == "128")
 							{
 								if (!MySettingsProperty.Settings.DisableVoiceControlAudioFeedback)
 								{
@@ -154,7 +154,7 @@ internal sealed class GetControllers
 								break;
 							}
 						}
-						else if (Operators.CompareString(joystickUpdate.Value.ToString(), "128", TextCompare: false) == 0)
+						else if (joystickUpdate.Value.ToString() == "128")
 						{
 							VoiceCommands.isListening = false;
 							if (!MySettingsProperty.Settings.DisableVoiceControlAudioFeedback)
@@ -172,7 +172,7 @@ internal sealed class GetControllers
 					{
 						continue;
 					}
-					if (Operators.CompareString(joystickUpdate.Value.ToString(), "128", TextCompare: false) == 0)
+					if (joystickUpdate.Value.ToString() == "128")
 					{
 						VoiceCommands.isListening = true;
 						if (!MySettingsProperty.Settings.DisableVoiceControlAudioFeedback)
@@ -185,7 +185,7 @@ internal sealed class GetControllers
 						}
 						FrmMain.fmain.SetTitleIsListening();
 					}
-					if (Operators.CompareString(joystickUpdate.Value.ToString(), "0", TextCompare: false) != 0)
+					if (joystickUpdate.Value.ToString() != "0")
 					{
 						continue;
 					}

@@ -28,7 +28,7 @@ internal sealed class AudioSwitcher
 			}
 			else
 			{
-				if (Operators.CompareString(MySettingsProperty.Settings.DefaultAudio, "Use current default", TextCompare: false) == 0)
+				if (MySettingsProperty.Settings.DefaultAudio == "Use current default")
 				{
 					Log.WriteToLog(Conversions.ToString(Operators.ConcatenateObject(Operators.ConcatenateObject("Storing current default audio device '", GetDevices.GetDefaultAudioDeviceName()), "'")));
 					MySettingsProperty.Settings.SystemDefaultAudioGuid = Conversions.ToString(GetDevices.GetDefaultAudioDevice());
@@ -74,7 +74,7 @@ internal sealed class AudioSwitcher
 		{
 			if (!string.IsNullOrEmpty(MySettingsProperty.Settings.SetAudioCommOnStart))
 			{
-				if (Operators.CompareString(MySettingsProperty.Settings.SetAudioCommOnStart, "Use current default", TextCompare: false) == 0)
+				if (MySettingsProperty.Settings.SetAudioCommOnStart == "Use current default")
 				{
 					Log.WriteToLog(Conversions.ToString(Operators.ConcatenateObject(Operators.ConcatenateObject("Storing current default audio comm device '", GetDevices.GetDefaultAudioCommDeviceName()), "'")));
 					MySettingsProperty.Settings.SetAudioCommOnStartGuid = Conversions.ToString(GetDevices.GetDefaultAudioCommDevice());
@@ -121,7 +121,7 @@ internal sealed class AudioSwitcher
 			}
 			else
 			{
-				if (Operators.CompareString(MySettingsProperty.Settings.SetMicOnStart, "Use current default", TextCompare: false) == 0)
+				if (MySettingsProperty.Settings.SetMicOnStart == "Use current default")
 				{
 					Log.WriteToLog(Conversions.ToString(Operators.ConcatenateObject(Operators.ConcatenateObject("Storing current default mic device '", GetDevices.GetDefaultMicDeviceName()), "'")));
 					MySettingsProperty.Settings.SetMicOnStartGuid = Conversions.ToString(GetDevices.GetDefaultMicDevice());
@@ -162,7 +162,7 @@ internal sealed class AudioSwitcher
 		{
 			if (!string.IsNullOrEmpty(MySettingsProperty.Settings.SetMicCommOnStart))
 			{
-				if (Operators.CompareString(MySettingsProperty.Settings.SetMicCommOnStart, "Use current default", TextCompare: false) == 0)
+				if (MySettingsProperty.Settings.SetMicCommOnStart == "Use current default")
 				{
 					Log.WriteToLog(Conversions.ToString(Operators.ConcatenateObject(Operators.ConcatenateObject("Storing current default mic comm device '", GetDevices.GetDefaultMicCommDeviceName()), "'")));
 					MySettingsProperty.Settings.SetMicCommOnStartGuid = Conversions.ToString(GetDevices.GetDefaultMicCommDevice());

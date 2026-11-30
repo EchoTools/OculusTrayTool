@@ -1942,11 +1942,11 @@ public class frmLibrary : Form
 					IL_02a9:
 					num2 = 41;
 					name = jProperty.Name;
-					if (Operators.CompareString(name, "displayName", TextCompare: false) == 0)
+					if (name == "displayName")
 					{
 						goto IL_02d6;
 					}
-					if (Operators.CompareString(name, "launchFile", TextCompare: false) == 0)
+					if (name == "launchFile")
 					{
 						goto IL_02ea;
 					}
@@ -2176,7 +2176,7 @@ public class frmLibrary : Form
 				Log.WriteToLog("Could not locate local icon for '" + DisplayName + "'");
 				text3 = "Default Unknown";
 			}
-			if (DisplayName.ToLower().EndsWith(".exe") | (Operators.CompareString(DisplayName.ToLower(), "unknown app", TextCompare: false) == 0))
+			if (DisplayName.ToLower().EndsWith(".exe") | (DisplayName.ToLower() == "unknown app"))
 			{
 				DisplayName = Path.GetFileNameWithoutExtension(LaunchFile);
 			}
@@ -2688,7 +2688,7 @@ public class frmLibrary : Form
 			string value2 = "";
 			if (MyProject.Forms.FrmMain.profileAGPS.TryGetValue(MyProject.Forms.FrmMain.runningApp.ToLower(), out value2))
 			{
-				if (Operators.CompareString(value2, "0", TextCompare: false) == 0)
+				if (value2 == "0")
 				{
 					Thread thread2 = new Thread(() =>
 					{
@@ -2765,7 +2765,7 @@ public class frmLibrary : Form
 				FrmMain.fmain.AddToListboxAndScroll(MyProject.Forms.FrmMain.runningapp_displayname + ": Applying ASW setting in " + value4 + " seconds");
 			}
 			string value5 = "";
-			if (MyProject.Forms.FrmMain.profileMirror.TryGetValue(MyProject.Forms.FrmMain.runningApp, out value5) && Operators.CompareString(value5, "1", TextCompare: false) == 0)
+			if (MyProject.Forms.FrmMain.profileMirror.TryGetValue(MyProject.Forms.FrmMain.runningApp, out value5) && value5 == "1")
 			{
 				System.Timers.Timer timer3 = new System.Timers.Timer();
 				timer3.AutoReset = false;
@@ -3027,7 +3027,7 @@ public class frmLibrary : Form
 					Log.WriteToLog(" Json Launchfile: " + value);
 				}
 				string text = array[3];
-				if (Operators.CompareString(text, "3rdParty", TextCompare: false) == 0)
+				if (text == "3rdParty")
 				{
 					text = value.Replace("\\\\", "\\").Replace("/", "\\");
 				}
@@ -3193,7 +3193,7 @@ public class frmLibrary : Form
 			string[] files = Directory.GetFiles(steam_assets);
 			foreach (string text3 in files)
 			{
-				if ((Operators.CompareString(Path.GetExtension(text3), ".bat", TextCompare: false) != 0) & (Operators.CompareString(Path.GetExtension(text3), ".exe", TextCompare: false) != 0))
+				if ((Path.GetExtension(text3) != ".bat") & (Path.GetExtension(text3) != ".exe"))
 				{
 					Log.WriteToLog("Copying " + Path.GetFileName(text3) + " -> " + text2);
 					File.Copy(text3, text2 + "\\" + Path.GetFileName(text3), overwrite: true);
@@ -3201,7 +3201,7 @@ public class frmLibrary : Form
 					string value = Conversions.ToString(GenerateSHA256Hash(text3));
 					dictionary.Add(Path.GetFileName(text3), value);
 				}
-				if (Operators.CompareString(Path.GetExtension(text3), ".bat", TextCompare: false) == 0)
+				if (Path.GetExtension(text3) == ".bat")
 				{
 					File.Copy(text3, MyProject.Forms.FrmMain.steamvr + Path.GetFileName(text3), overwrite: true);
 				}
@@ -3398,7 +3398,7 @@ public class frmLibrary : Form
 			Log.WriteToLog(" Json Launchfile: " + value);
 		}
 		string text = array[3];
-		if (Operators.CompareString(text, "3rdParty", TextCompare: false) == 0)
+		if (text == "3rdParty")
 		{
 			text = value.Replace("\\\\", "\\").Replace("/", "\\");
 		}

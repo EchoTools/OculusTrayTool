@@ -300,75 +300,75 @@ public class frmEditVoiceCommand : Form
 			TextBoxPhrase.Text = TextBoxPhrase.Text.TrimEnd(';');
 		}
 		TextBoxPhrase.Text = TextBoxPhrase.Text.Replace(";;", ";");
-		if (Operators.CompareString(LabelAction.Text, "Enable Voice Control", TextCompare: false) == 0)
+		if (LabelAction.Text == "Enable Voice Control")
 		{
 			MySettingsProperty.Settings.StartVoice = TextBoxPhrase.Text;
 		}
-		if (Operators.CompareString(LabelAction.Text, "Disable Voice Control", TextCompare: false) == 0)
+		if (LabelAction.Text == "Disable Voice Control")
 		{
 			MySettingsProperty.Settings.StopVoice = TextBoxPhrase.Text;
 		}
-		if (Operators.CompareString(LabelAction.Text, "Set Pixel Density", TextCompare: false) == 0)
+		if (LabelAction.Text == "Set Pixel Density")
 		{
 			MySettingsProperty.Settings.SetPD = TextBoxPhrase.Text;
 			MySettingsProperty.Settings.SetPDEnabled = Conversions.ToBoolean(ComboEnabled.Text);
 		}
-		if (Operators.CompareString(LabelAction.Text, "Disable ASW", TextCompare: false) == 0)
+		if (LabelAction.Text == "Disable ASW")
 		{
 			MySettingsProperty.Settings.DisableASW = TextBoxPhrase.Text;
 			MySettingsProperty.Settings.DisableASWEnabled = Conversions.ToBoolean(ComboEnabled.Text);
 		}
-		if (Operators.CompareString(LabelAction.Text, "Enable ASW", TextCompare: false) == 0)
+		if (LabelAction.Text == "Enable ASW")
 		{
 			MySettingsProperty.Settings.EnableASW = TextBoxPhrase.Text;
 			MySettingsProperty.Settings.EnableASWEnabled = Conversions.ToBoolean(ComboEnabled.Text);
 		}
-		if (Operators.CompareString(LabelAction.Text, "45 fps, ASW On", TextCompare: false) == 0)
+		if (LabelAction.Text == "45 fps, ASW On")
 		{
 			MySettingsProperty.Settings.LockASWOn = TextBoxPhrase.Text;
 			MySettingsProperty.Settings.LockASWOnEnabled = Conversions.ToBoolean(ComboEnabled.Text);
 		}
-		if (Operators.CompareString(LabelAction.Text, "Show ASW Status", TextCompare: false) == 0)
+		if (LabelAction.Text == "Show ASW Status")
 		{
 			MySettingsProperty.Settings.ShowASW = TextBoxPhrase.Text;
 			MySettingsProperty.Settings.ShowASWEnabled = Conversions.ToBoolean(ComboEnabled.Text);
 		}
-		if (Operators.CompareString(LabelAction.Text, "Show Pixel Density", TextCompare: false) == 0)
+		if (LabelAction.Text == "Show Pixel Density")
 		{
 			MySettingsProperty.Settings.ShowPD = TextBoxPhrase.Text;
 			MySettingsProperty.Settings.ShowPDEnabled = Conversions.ToBoolean(ComboEnabled.Text);
 		}
-		if (Operators.CompareString(LabelAction.Text, "Show Performance", TextCompare: false) == 0)
+		if (LabelAction.Text == "Show Performance")
 		{
 			MySettingsProperty.Settings.ShowPerf = TextBoxPhrase.Text;
 			MySettingsProperty.Settings.ShowPerfEnabled = Conversions.ToBoolean(ComboEnabled.Text);
 		}
-		if (Operators.CompareString(LabelAction.Text, "Show Latency Timing", TextCompare: false) == 0)
+		if (LabelAction.Text == "Show Latency Timing")
 		{
 			MySettingsProperty.Settings.ShowLatency = TextBoxPhrase.Text;
 			MySettingsProperty.Settings.ShowLatencyEnabled = Conversions.ToBoolean(ComboEnabled.Text);
 		}
-		if (Operators.CompareString(LabelAction.Text, "Show Application Render Timing", TextCompare: false) == 0)
+		if (LabelAction.Text == "Show Application Render Timing")
 		{
 			MySettingsProperty.Settings.ShowApplicationRender = TextBoxPhrase.Text;
 			MySettingsProperty.Settings.ShowApplicationRenderEnabled = Conversions.ToBoolean(ComboEnabled.Text);
 		}
-		if (Operators.CompareString(LabelAction.Text, "Show Compositor Render Timing", TextCompare: false) == 0)
+		if (LabelAction.Text == "Show Compositor Render Timing")
 		{
 			MySettingsProperty.Settings.ShowCompositorRender = TextBoxPhrase.Text;
 			MySettingsProperty.Settings.ShowCompositorRenderEnabled = Conversions.ToBoolean(ComboEnabled.Text);
 		}
-		if (Operators.CompareString(LabelAction.Text, "Show Version Info", TextCompare: false) == 0)
+		if (LabelAction.Text == "Show Version Info")
 		{
 			MySettingsProperty.Settings.ShowVersion = TextBoxPhrase.Text;
 			MySettingsProperty.Settings.ShowVersionEnabled = Conversions.ToBoolean(ComboEnabled.Text);
 		}
-		if (Operators.CompareString(LabelAction.Text, "Close Overlay", TextCompare: false) == 0)
+		if (LabelAction.Text == "Close Overlay")
 		{
 			MySettingsProperty.Settings.Close = TextBoxPhrase.Text;
 			MySettingsProperty.Settings.CloseEnabled = Conversions.ToBoolean(ComboEnabled.Text);
 		}
-		if (Operators.CompareString(LabelAction.Text, "Launch SteamVR", TextCompare: false) == 0)
+		if (LabelAction.Text == "Launch SteamVR")
 		{
 			MySettingsProperty.Settings.LaunchSteam = TextBoxPhrase.Text;
 			MySettingsProperty.Settings.LaunchSteamEnabled = Conversions.ToBoolean(ComboEnabled.Text);

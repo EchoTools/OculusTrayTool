@@ -1488,7 +1488,7 @@ public class frmCreateEditProfile : Form
 			return;
 		}
 		MyProject.Forms.frmProfiles.TopMost = true;
-		if (Operators.CompareString(TextDisplayName.Text, "- All Games & Apps -", TextCompare: false) != 0)
+		if (TextDisplayName.Text != "- All Games & Apps -")
 		{
 			pLaunchfile = Path.GetFileName(TextBoxPath.Text);
 			pPath = TextBoxPath.Text;
@@ -1596,7 +1596,7 @@ public class frmCreateEditProfile : Form
 
 	private void ComboBox1_SelectedIndexChanged(object sender, EventArgs e)
 	{
-		if (Operators.CompareString(ComboBox1.SelectedItem.ToString(), "- All Games & Apps -", TextCompare: false) != 0)
+		if (ComboBox1.SelectedItem.ToString() != "- All Games & Apps -")
 		{
 			GameItem gameItem = (GameItem)ComboBox1.SelectedItem;
 			TextBoxPath.Text = gameItem.info;

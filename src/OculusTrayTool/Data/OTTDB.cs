@@ -483,7 +483,7 @@ internal sealed class OTTDB
 						string text14 = Conversions.ToString(sQLiteDataReader[14]);
 						string text15 = Conversions.ToString(sQLiteDataReader[15]);
 						string text16 = Conversions.ToString(sQLiteDataReader[16]);
-						if (Operators.CompareString(text16, "No", TextCompare: false) == 0)
+						if (text16 == "No")
 						{
 							num++;
 						}
@@ -508,22 +508,22 @@ internal sealed class OTTDB
 							Log.WriteToLog(text + "," + text3 + "," + text2 + "," + text4 + "," + text5 + "," + text6 + "," + text7);
 						}
 						GetConfig.numprofiles++;
-						if (Operators.CompareString(text16, "Yes", TextCompare: false) == 0)
+						if (text16 == "Yes")
 						{
 							MyProject.Forms.FrmMain.profileDisplayNames.Add(text6, text);
-							if (Operators.CompareString(text7, "WMI", TextCompare: false) == 0)
+							if (text7 == "WMI")
 							{
 								MyProject.Forms.FrmMain.profileList.Add(text6.ToLower(), text2);
 								numWMI++;
 							}
-							if (Operators.CompareString(text7, "Timer", TextCompare: false) == 0)
+							if (text7 == "Timer")
 							{
 								MyProject.Forms.FrmMain.profileTimerList.Add(text6, text2);
 								numTimer++;
 							}
 							MyProject.Forms.frmLibrary.ManualStartProfiles.Add(text6.ToLower(), text2);
 							MyProject.Forms.FrmMain.profileASWList.Add(text6.ToLower(), text3);
-							if (Operators.CompareString(text4, "Default", TextCompare: false) != 0)
+							if (text4 != "Default")
 							{
 								MyProject.Forms.FrmMain.profilePriorityList.Add(text6.ToLower(), text4);
 								MyProject.Forms.FrmMain.profileCpuDelay.Add(text6.ToLower(), text9);
@@ -1084,7 +1084,7 @@ internal sealed class OTTDB
 						int num3 = Conversions.ToInteger(sQLiteDataReader3[0]);
 						string left = Conversions.ToString(sQLiteDataReader3[1]);
 						string text = Conversions.ToString(sQLiteDataReader3[2]);
-						if ((Operators.CompareString(left, "0", TextCompare: false) != 0) & (Operators.CompareString(left, "1", TextCompare: false) != 0) & (Operators.CompareString(left, "2", TextCompare: false) != 0))
+						if ((left != "0") & (left != "1") & (left != "2"))
 						{
 							Log.WriteToLog(text + " has incorrect value for 'Mirror' in profiles, correcting it");
 							MyProject.Forms.FrmMain.AddToListboxAndScroll(text + " has incorrect value for 'Mirror' in profiles, correcting it");

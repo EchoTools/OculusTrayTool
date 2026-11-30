@@ -2124,7 +2124,7 @@ public class frmProfiles : Form
 			string value2 = "";
 			if (MyProject.Forms.FrmMain.profileAGPS.TryGetValue(appName.ToLower(), out value2))
 			{
-				if (Operators.CompareString(value2, "0", TextCompare: false) == 0)
+				if (value2 == "0")
 				{
 					Thread thread2 = new Thread(() =>
 					{

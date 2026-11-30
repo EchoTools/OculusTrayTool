@@ -1415,12 +1415,12 @@ public class frmVoiceSettings : Form
 	{
 		ButtonListen.Image = ImageList1.Images[0];
 		ButtonListen.Refresh();
-		if ((Operators.CompareString(ComboDevice.SelectedItem.ToString(), "Keyboard", TextCompare: false) != 0) & (!string.IsNullOrEmpty(ComboDevice.SelectedItem.ToString())))
+		if ((ComboDevice.SelectedItem.ToString() != "Keyboard") & (!string.IsNullOrEmpty(ComboDevice.SelectedItem.ToString())))
 		{
 			UpdateButtonLabel("Push button");
 			GetControllers.CaptureSelectedButton();
 		}
-		if ((Operators.CompareString(ComboDevice.SelectedItem.ToString(), "Keyboard", TextCompare: false) == 0) & (!string.IsNullOrEmpty(ComboDevice.SelectedItem.ToString())))
+		if ((ComboDevice.SelectedItem.ToString() == "Keyboard") & (!string.IsNullOrEmpty(ComboDevice.SelectedItem.ToString())))
 		{
 			LabelKey.Text = "Press key";
 		}
@@ -1429,7 +1429,7 @@ public class frmVoiceSettings : Form
 	private void ComboDevice_SelectedIndexChanged(object sender, EventArgs e)
 	{
 		GetControllers.selectedDevice = ComboDevice.SelectedItem.ToString();
-		if (Operators.CompareString(ComboDevice.SelectedItem.ToString(), "Keyboard", TextCompare: false) != 0)
+		if (ComboDevice.SelectedItem.ToString() != "Keyboard")
 		{
 			GetControllers.SelectController();
 			if (Operators.CompareString(MySettingsProperty.Settings.JoystickDeviceName, ComboDevice.SelectedItem.ToString(), TextCompare: false) == 0)
@@ -1535,7 +1535,7 @@ public class frmVoiceSettings : Form
 
 	private void frmVoiceSettings_KeyDown(object sender, KeyEventArgs e)
 	{
-		if (Operators.CompareString(LabelKey.Text, "Press key", TextCompare: false) == 0)
+		if (LabelKey.Text == "Press key")
 		{
 			UpdateButtonLabel(e.KeyCode.ToString().ToUpper());
 			ButtonListen.Image = ImageList1.Images[1];
@@ -1613,7 +1613,7 @@ public class frmVoiceSettings : Form
 		{
 			MyProject.Forms.frmEditVoiceCommand.LabelAction.Text = listViewHitTestInfo.Item.Text;
 			MyProject.Forms.frmEditVoiceCommand.TextBoxPhrase.Text = listViewHitTestInfo.Item.SubItems[1].Text + ";";
-			if (Operators.CompareString(listViewHitTestInfo.Item.SubItems[2].Text, "True", TextCompare: false) == 0)
+			if (listViewHitTestInfo.Item.SubItems[2].Text == "True")
 			{
 				MyProject.Forms.frmEditVoiceCommand.ComboEnabled.SelectedIndex = 0;
 			}
@@ -1664,7 +1664,7 @@ public class frmVoiceSettings : Form
 					foreach (string expression in array3)
 					{
 						string[] array4 = Strings.Split(expression, ":");
-						if (Operators.CompareString(array4[0], "wait", TextCompare: false) != 0)
+						if (array4[0] != "wait")
 						{
 							listViewItem.SubItems.Add(array4[0] + " '" + array4[1] + "'");
 						}

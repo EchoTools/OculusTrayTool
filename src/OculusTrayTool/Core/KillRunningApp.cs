@@ -30,7 +30,7 @@ internal sealed class KillRunningApp
 			Log.WriteToLog("PID " + Conversions.ToString(pid) + " belongs to " + proc.ProcessName + " which was started by " + pParent.ProcessName + " with PID " + Conversions.ToString(pParent.Id));
 			killChildrenProcessesOf(((uint)pid));
 			KillApp(pid, proc.ProcessName);
-			if ((Operators.CompareString(pParent.ProcessName.ToLower(), "steam", TextCompare: false) != 0) & (Operators.CompareString(pParent.ProcessName.ToLower(), "explorer", TextCompare: false) != 0) & (Operators.CompareString(pParent.ProcessName.ToLower(), "ovrserver_x64", TextCompare: false) != 0))
+			if ((pParent.ProcessName.ToLower() != "steam") & (pParent.ProcessName.ToLower() != "explorer") & (pParent.ProcessName.ToLower() != "ovrserver_x64"))
 			{
 				KillApp(pParent.Id, pParent.ProcessName);
 			}

@@ -37,7 +37,7 @@ internal sealed class MigrateSettings
 				{
 					MySettingsProperty.Settings.StartMinimized = false;
 				}
-				else if (Operators.CompareString(xmlNode2.InnerText, "True", TextCompare: false) == 0)
+				else if (xmlNode2.InnerText == "True")
 				{
 					MySettingsProperty.Settings.StartMinimized = true;
 				}
@@ -65,7 +65,7 @@ internal sealed class MigrateSettings
 				{
 					MySettingsProperty.Settings.UseVoiceCommands = false;
 				}
-				else if (Operators.CompareString(xmlNode2.InnerText, "True", TextCompare: false) == 0)
+				else if (xmlNode2.InnerText == "True")
 				{
 					MySettingsProperty.Settings.UseVoiceCommands = true;
 				}
@@ -83,11 +83,11 @@ internal sealed class MigrateSettings
 				}
 				else
 				{
-					if (Operators.CompareString(xmlNode2.InnerText, "False", TextCompare: false) == 0)
+					if (xmlNode2.InnerText == "False")
 					{
 						MySettingsProperty.Settings.DisableFrescoPower = false;
 					}
-					if (Operators.CompareString(xmlNode2.InnerText, "True", TextCompare: false) == 0)
+					if (xmlNode2.InnerText == "True")
 					{
 						MySettingsProperty.Settings.DisableFrescoPower = true;
 					}
@@ -126,11 +126,11 @@ internal sealed class MigrateSettings
 				XmlNode xmlNode2 = xmlDocument.SelectSingleNode("/Config/SpoofCPU");
 				if (!string.IsNullOrEmpty(xmlNode2.InnerText))
 				{
-					if (Operators.CompareString(xmlNode2.InnerText, "False", TextCompare: false) == 0)
+					if (xmlNode2.InnerText == "False")
 					{
 						MySettingsProperty.Settings.SpoofCPU = false;
 					}
-					if (Operators.CompareString(xmlNode2.InnerText, "True", TextCompare: false) == 0)
+					if (xmlNode2.InnerText == "True")
 					{
 						MySettingsProperty.Settings.SpoofCPU = true;
 					}
@@ -143,7 +143,7 @@ internal sealed class MigrateSettings
 				{
 					MySettingsProperty.Settings.StopOVR = false;
 				}
-				else if (Operators.CompareString(xmlNode2.InnerText, "False", TextCompare: false) == 0)
+				else if (xmlNode2.InnerText == "False")
 				{
 					MySettingsProperty.Settings.StopOVR = false;
 				}
@@ -159,7 +159,7 @@ internal sealed class MigrateSettings
 				{
 					MySettingsProperty.Settings.StartHomeOnServiceStart = false;
 				}
-				else if (Operators.CompareString(xmlNode2.InnerText, "False", TextCompare: false) == 0)
+				else if (xmlNode2.InnerText == "False")
 				{
 					MySettingsProperty.Settings.StartHomeOnServiceStart = false;
 				}
@@ -190,7 +190,7 @@ internal sealed class MigrateSettings
 				{
 					MySettingsProperty.Settings.StartOVR = false;
 				}
-				else if (Operators.CompareString(xmlNode2.InnerText, "False", TextCompare: false) == 0)
+				else if (xmlNode2.InnerText == "False")
 				{
 					MySettingsProperty.Settings.StartOVR = false;
 				}
@@ -202,7 +202,7 @@ internal sealed class MigrateSettings
 			if (!Information.IsNothing(xmlNode["OVRServerPriority"]))
 			{
 				XmlNode xmlNode2 = xmlDocument.SelectSingleNode("/Config/OVRServerPriority");
-				if (Operators.CompareString(xmlNode2.InnerText, "False", TextCompare: false) == 0)
+				if (xmlNode2.InnerText == "False")
 				{
 					MySettingsProperty.Settings.OVRServerPriority = false;
 				}
@@ -218,7 +218,7 @@ internal sealed class MigrateSettings
 				{
 					MySettingsProperty.Settings.StartHomeOnToolStart = false;
 				}
-				else if (Operators.CompareString(xmlNode2.InnerText, "False", TextCompare: false) == 0)
+				else if (xmlNode2.InnerText == "False")
 				{
 					MySettingsProperty.Settings.StartHomeOnToolStart = false;
 				}
@@ -234,7 +234,7 @@ internal sealed class MigrateSettings
 				{
 					MySettingsProperty.Settings.CloseHomeOnExit = false;
 				}
-				else if (Operators.CompareString(xmlNode2.InnerText, "False", TextCompare: false) == 0)
+				else if (xmlNode2.InnerText == "False")
 				{
 					MySettingsProperty.Settings.CloseHomeOnExit = false;
 				}
@@ -250,7 +250,7 @@ internal sealed class MigrateSettings
 				{
 					MySettingsProperty.Settings.HideAltTab = false;
 				}
-				else if (Operators.CompareString(xmlNode2.InnerText, "False", TextCompare: false) == 0)
+				else if (xmlNode2.InnerText == "False")
 				{
 					MySettingsProperty.Settings.HideAltTab = false;
 				}
@@ -290,7 +290,7 @@ internal sealed class MigrateSettings
 				{
 					MySettingsProperty.Settings.SetRiftAsDefault = false;
 				}
-				else if (Operators.CompareString(xmlNode2.InnerText, "False", TextCompare: false) == 0)
+				else if (xmlNode2.InnerText == "False")
 				{
 					MySettingsProperty.Settings.SetRiftAsDefault = false;
 				}
@@ -306,7 +306,7 @@ internal sealed class MigrateSettings
 				{
 					MySettingsProperty.Settings.SetRiftAudioDefault = 0;
 				}
-				else if (Operators.CompareString(xmlNode2.InnerText, "False", TextCompare: false) == 0)
+				else if (xmlNode2.InnerText == "False")
 				{
 					MySettingsProperty.Settings.SetRiftAudioDefault = 0;
 				}
@@ -322,7 +322,7 @@ internal sealed class MigrateSettings
 				{
 					MySettingsProperty.Settings.SetRiftMicDefault = 0;
 				}
-				else if (Operators.CompareString(xmlNode2.InnerText, "False", TextCompare: false) == 0)
+				else if (xmlNode2.InnerText == "False")
 				{
 					MySettingsProperty.Settings.SetRiftMicDefault = 0;
 				}
@@ -338,7 +338,7 @@ internal sealed class MigrateSettings
 				{
 					MySettingsProperty.Settings.UseHotKeys = false;
 				}
-				else if (Operators.CompareString(xmlNode2.InnerText, "False", TextCompare: false) == 0)
+				else if (xmlNode2.InnerText == "False")
 				{
 					MySettingsProperty.Settings.UseHotKeys = false;
 				}
@@ -366,7 +366,7 @@ internal sealed class MigrateSettings
 				{
 					MySettingsProperty.Settings.CloseOnX = false;
 				}
-				else if (Operators.CompareString(xmlNode2.InnerText, "False", TextCompare: false) == 0)
+				else if (xmlNode2.InnerText == "False")
 				{
 					MySettingsProperty.Settings.CloseOnX = false;
 				}
@@ -470,9 +470,9 @@ internal sealed class MigrateSettings
 				{
 					item.CreateReader();
 					string name = item.Name;
-					if (Operators.CompareString(name, "displayName", TextCompare: false) != 0)
+					if (name != "displayName")
 					{
-						if (Operators.CompareString(name, "launchFile", TextCompare: false) == 0)
+						if (name == "launchFile")
 						{
 							fileName = Path.GetFileName(item.Value.ToString().Replace("\\\\", "\\"));
 							text4 = item.Value.ToString().Replace("\\\\", "\\");

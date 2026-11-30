@@ -553,7 +553,7 @@ internal sealed class RunCommand
 		catch (Win32Exception ex3)
 		{
 			Win32Exception ex4 = ex3;
-			if (Operators.CompareString(ex4.HResult.ToString(), "0x80004005", TextCompare: false) == 0)
+			if (ex4.HResult.ToString() == "0x80004005")
 			{
 			}
 			else

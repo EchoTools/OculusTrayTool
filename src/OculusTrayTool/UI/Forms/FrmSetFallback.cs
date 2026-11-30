@@ -879,7 +879,7 @@ public class FrmSetFallback : Form
 		{
 			if (ComboBox6.SelectedItem != null)
 			{
-				if (Operators.CompareString(ComboBox6.Text, "Use current default", TextCompare: false) == 0)
+				if (ComboBox6.Text == "Use current default")
 				{
 					MySettingsProperty.Settings.SetAudioOnStart = Conversions.ToString(GetDevices.GetDefaultAudioDeviceName());
 					MySettingsProperty.Settings.SetAudioOnStartGuid = Conversions.ToString(GetDevices.GetDefaultAudioDevice());
@@ -895,7 +895,7 @@ public class FrmSetFallback : Form
 			}
 			if (ComboAudioFallback.SelectedItem != null)
 			{
-				if (Operators.CompareString(ComboAudioFallback.Text, "Use current default", TextCompare: false) == 0)
+				if (ComboAudioFallback.Text == "Use current default")
 				{
 					MySettingsProperty.Settings.DefaultAudio = Conversions.ToString(GetDevices.GetDefaultAudioDeviceName());
 					MySettingsProperty.Settings.SystemDefaultAudioGuid = Conversions.ToString(GetDevices.GetDefaultAudioDevice());
@@ -911,7 +911,7 @@ public class FrmSetFallback : Form
 			}
 			if (ComboBox5.SelectedItem != null)
 			{
-				if (Operators.CompareString(ComboBox5.Text, "Use current default", TextCompare: false) == 0)
+				if (ComboBox5.Text == "Use current default")
 				{
 					MySettingsProperty.Settings.SetMicOnStart = Conversions.ToString(GetDevices.GetDefaultMicDeviceName());
 					MySettingsProperty.Settings.SetMicOnStartGuid = Conversions.ToString(GetDevices.GetDefaultMicDevice());
@@ -927,7 +927,7 @@ public class FrmSetFallback : Form
 			}
 			if (ComboMicFallback.SelectedItem != null)
 			{
-				if (Operators.CompareString(ComboMicFallback.Text, "Use current default", TextCompare: false) == 0)
+				if (ComboMicFallback.Text == "Use current default")
 				{
 					MySettingsProperty.Settings.DefaultMic = Conversions.ToString(GetDevices.GetDefaultMicDeviceName());
 					MySettingsProperty.Settings.SystemDefaultMicGuid = Conversions.ToString(GetDevices.GetDefaultMicDevice());
@@ -943,7 +943,7 @@ public class FrmSetFallback : Form
 			}
 			if (ComboBox4.SelectedItem != null)
 			{
-				if (Operators.CompareString(ComboBox4.Text, "Use current default", TextCompare: false) == 0)
+				if (ComboBox4.Text == "Use current default")
 				{
 					MySettingsProperty.Settings.SetAudioCommOnStart = Conversions.ToString(GetDevices.GetDefaultAudioCommDeviceName());
 					MySettingsProperty.Settings.SetAudioCommOnStartGuid = Conversions.ToString(GetDevices.GetDefaultAudioCommDevice());
@@ -959,7 +959,7 @@ public class FrmSetFallback : Form
 			}
 			if (ComboCommFallback.SelectedItem != null)
 			{
-				if (Operators.CompareString(ComboCommFallback.Text, "Use current default", TextCompare: false) == 0)
+				if (ComboCommFallback.Text == "Use current default")
 				{
 					MySettingsProperty.Settings.DefaultCommAudio = Conversions.ToString(GetDevices.GetDefaultAudioCommDeviceName());
 					MySettingsProperty.Settings.SystemDefaultCommAudioGuid = Conversions.ToString(GetDevices.GetDefaultAudioCommDevice());
@@ -975,7 +975,7 @@ public class FrmSetFallback : Form
 			}
 			if (ComboBox3.SelectedItem != null)
 			{
-				if (Operators.CompareString(ComboBox3.Text, "Use current default", TextCompare: false) == 0)
+				if (ComboBox3.Text == "Use current default")
 				{
 					MySettingsProperty.Settings.SetMicCommOnStart = Conversions.ToString(GetDevices.GetDefaultMicCommDeviceName());
 					MySettingsProperty.Settings.SetMicCommOnStartGuid = Conversions.ToString(GetDevices.GetDefaultMicCommDevice());
@@ -991,7 +991,7 @@ public class FrmSetFallback : Form
 			}
 			if (ComboCommMicFallback.SelectedItem != null)
 			{
-				if (Operators.CompareString(ComboCommFallback.Text, "Use current default", TextCompare: false) == 0)
+				if (ComboCommFallback.Text == "Use current default")
 				{
 					MySettingsProperty.Settings.DefaultComm = Conversions.ToString(GetDevices.GetDefaultMicCommDeviceName());
 					MySettingsProperty.Settings.SystemDefaultCommGuid = Conversions.ToString(GetDevices.GetDefaultMicCommDevice());

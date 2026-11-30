@@ -3892,13 +3892,13 @@ public class FrmMain : Form
 			string[] array = commandLineArgs;
 			foreach (string left in array)
 			{
-				if (Operators.CompareString(left, "-r", TextCompare: false) == 0)
+				if (left == "-r")
 				{
 					MySettingsProperty.Settings.Reset();
 					MySettingsProperty.Settings.Save();
 					Shutdown();
 				}
-				if (Operators.CompareString(left, "-d", TextCompare: false) == 0)
+				if (left == "-d")
 				{
 					Globals.dbg = true;
 				}
@@ -3906,7 +3906,7 @@ public class FrmMain : Form
 				{
 					Globals.dbg = false;
 				}
-				if (Operators.CompareString(left, "-u", TextCompare: false) == 0)
+				if (left == "-u")
 				{
 					MySettingsProperty.Settings.UpgradeRequired = true;
 				}
@@ -4595,7 +4595,7 @@ public class FrmMain : Form
 			{
 				OTTDB.ott_cnn.Close();
 			}
-			if (Operators.CompareString(MySettingsProperty.Settings.PowerPlanExit, "Not Used", TextCompare: false) != 0 && MySettingsProperty.Settings.ApplyPowerPlan == 0)
+			if (MySettingsProperty.Settings.PowerPlanExit != "Not Used" && MySettingsProperty.Settings.ApplyPowerPlan == 0)
 			{
 				PowerPlans.SetActivePowerPlan(MySettingsProperty.Settings.PowerPlanExit);
 				PowerPlans.GetSetUsbSuspend(PowerPlans.filter, change: false);
@@ -4662,7 +4662,7 @@ public class FrmMain : Form
 			{
 				CloseClient();
 			}
-			if (Operators.CompareString(MySettingsProperty.Settings.PowerPlanExit, "Not Used", TextCompare: false) != 0 && MySettingsProperty.Settings.ApplyPowerPlan == 0)
+			if (MySettingsProperty.Settings.PowerPlanExit != "Not Used" && MySettingsProperty.Settings.ApplyPowerPlan == 0)
 			{
 				PowerPlans.SetActivePowerPlan(MySettingsProperty.Settings.PowerPlanExit);
 				PowerPlans.GetSetUsbSuspend(PowerPlans.filter, change: false);
@@ -5284,7 +5284,7 @@ public class FrmMain : Form
 				ToolStripStartOVR.Enabled = false;
 				ToolStripStopOVR.Enabled = true;
 				ToolStripRestartOVR.Enabled = true;
-				if ((!string.IsNullOrEmpty(GetConfig.ppdpstartup)) & (Operators.CompareString(GetConfig.ppdpstartup, "0", TextCompare: false) != 0))
+				if ((!string.IsNullOrEmpty(GetConfig.ppdpstartup)) & (GetConfig.ppdpstartup != "0"))
 				{
 					Thread thread = new Thread(() =>
 					{
@@ -5293,7 +5293,7 @@ public class FrmMain : Form
 					thread.Start();
 				}
 				ComboOVRPrio.Text = MySettingsProperty.Settings.OVRSrvPrio;
-				if (Operators.CompareString(MySettingsProperty.Settings.OVRSrvPrio, "Normal", TextCompare: false) != 0)
+				if (MySettingsProperty.Settings.OVRSrvPrio != "Normal")
 				{
 					ChangeCPUPrioOVR(MySettingsProperty.Settings.OVRSrvPrio);
 				}
@@ -5453,7 +5453,7 @@ public class FrmMain : Form
 			foreach (ManagementObject item in managementObjectSearcher.Get())
 			{
 				string left = item.GetPropertyValue("StartMode").ToString().Replace("\"", "");
-				if (Operators.CompareString(left, "Disabled", TextCompare: false) == 0)
+				if (left == "Disabled")
 				{
 					AddToListboxAndScroll("* Oculus Service Is set to Disabled, cannot continue");
 					hasError = true;
@@ -6412,7 +6412,7 @@ public class FrmMain : Form
 				string value = "";
 				if (profileAGPS.TryGetValue(runningApp.ToLower(), out value))
 				{
-					if (Operators.CompareString(value, "0", TextCompare: false) == 0)
+					if (value == "0")
 					{
 						Thread thread5 = new Thread(() =>
 						{
@@ -6498,7 +6498,7 @@ public class FrmMain : Form
 				string value4 = "";
 				if (profileMirror.TryGetValue(runningApp.ToLower(), out value4))
 				{
-					if (Operators.CompareString(value4, "1", TextCompare: false) == 0)
+					if (value4 == "1")
 					{
 						MinMaxApp.MinimizeCount = 0;
 						mirrorTimer.AutoReset = true;
@@ -6506,7 +6506,7 @@ public class FrmMain : Form
 						mirrorTimer.Elapsed += ApplyMirrorTick;
 						mirrorTimer.Start();
 					}
-					if (Operators.CompareString(value4, "2", TextCompare: false) == 0)
+					if (value4 == "2")
 					{
 						Log.WriteToLog("Starting Oculus Mirror");
 						Process.Start(OculusPath + "Support\\oculus-diagnostics\\OculusMirror.exe");
@@ -6571,7 +6571,7 @@ public class FrmMain : Form
 			{
 				return;
 			}
-			if (Operators.CompareString(Path.GetFileNameWithoutExtension(runningApp), "OculusDash", TextCompare: false) == 0 && Operators.CompareString(MySettingsProperty.Settings.OVRSrvPrio, "Normal", TextCompare: false) != 0)
+			if (Path.GetFileNameWithoutExtension(runningApp) == "OculusDash" && MySettingsProperty.Settings.OVRSrvPrio != "Normal")
 			{
 				Thread thread = new Thread(() =>
 				{
@@ -6628,7 +6628,7 @@ public class FrmMain : Form
 				string value5 = "";
 				if (profileAGPS.TryGetValue(runningApp.ToLower(), out value5))
 				{
-					if (Operators.CompareString(value5, "0", TextCompare: false) == 0)
+					if (value5 == "0")
 					{
 						Thread thread6 = new Thread(() =>
 						{
@@ -6715,7 +6715,7 @@ public class FrmMain : Form
 				string value8 = "";
 				if (profileMirror.TryGetValue(runningApp.ToLower(), out value8))
 				{
-					if (Operators.CompareString(value8, "1", TextCompare: false) == 0)
+					if (value8 == "1")
 					{
 						MinMaxApp.MinimizeCount = 0;
 						mirrorTimer.AutoReset = true;
@@ -6723,7 +6723,7 @@ public class FrmMain : Form
 						mirrorTimer.Elapsed += ApplyMirrorTick;
 						mirrorTimer.Start();
 					}
-					if (Operators.CompareString(value8, "2", TextCompare: false) == 0)
+					if (value8 == "2")
 					{
 						Log.WriteToLog("Starting Oculus Mirror");
 						Process.Start(OculusPath + "Support\\oculus-diagnostics\\OculusMirror.exe");
@@ -6855,9 +6855,9 @@ public class FrmMain : Form
 				return;
 			}
 			string value = "";
-			if (profileASWList.TryGetValue(runningApp.ToLower(), out value) && Operators.CompareString(value, "Inherit", TextCompare: false) != 0)
+			if (profileASWList.TryGetValue(runningApp.ToLower(), out value) && value != "Inherit")
 			{
-				if (Operators.CompareString(value, "Auto", TextCompare: false) == 0)
+				if (value == "Auto")
 				{
 					Thread thread = new Thread(() =>
 					{
@@ -6867,7 +6867,7 @@ public class FrmMain : Form
 					AddToListboxAndScroll(runningapp_displayname + ": ASW set to Auto");
 					Log.WriteToLog(runningapp_displayname + ": ASW set to Auto");
 				}
-				if (Operators.CompareString(value, "Off", TextCompare: false) == 0)
+				if (value == "Off")
 				{
 					Thread thread2 = new Thread(() =>
 					{
@@ -6877,7 +6877,7 @@ public class FrmMain : Form
 					AddToListboxAndScroll(runningapp_displayname + ": ASW set to Off");
 					Log.WriteToLog(runningapp_displayname + ": ASW set to Off");
 				}
-				if ((Operators.CompareString(value, "45 Hz", TextCompare: false) == 0) | (Operators.CompareString(value, "45 fps", TextCompare: false) == 0))
+				if ((value == "45 Hz") | (value == "45 fps"))
 				{
 					Thread thread3 = new Thread(() =>
 					{
@@ -6887,7 +6887,7 @@ public class FrmMain : Form
 					AddToListboxAndScroll(runningapp_displayname + ": Framerate @ 45 Hz");
 					Log.WriteToLog(runningapp_displayname + ": Framerate @ 45 Hz");
 				}
-				if (Operators.CompareString(value, "30 Hz", TextCompare: false) == 0)
+				if (value == "30 Hz")
 				{
 					Thread thread4 = new Thread(() =>
 					{
@@ -6897,7 +6897,7 @@ public class FrmMain : Form
 					AddToListboxAndScroll(runningapp_displayname + ": Framerate @ 30 Hz");
 					Log.WriteToLog(runningapp_displayname + ": Framerate @ 30 Hz");
 				}
-				if (Operators.CompareString(value, "18 Hz", TextCompare: false) == 0)
+				if (value == "18 Hz")
 				{
 					Thread thread5 = new Thread(() =>
 					{
@@ -6907,7 +6907,7 @@ public class FrmMain : Form
 					AddToListboxAndScroll(runningapp_displayname + ": Framerate @ 18 Hz");
 					Log.WriteToLog(runningapp_displayname + ": Framerate @ 18 Hz");
 				}
-				if (Operators.CompareString(value, "45 Hz forced", TextCompare: false) == 0)
+				if (value == "45 Hz forced")
 				{
 					Thread thread6 = new Thread(() =>
 					{
@@ -6917,7 +6917,7 @@ public class FrmMain : Form
 					AddToListboxAndScroll(runningapp_displayname + ": Framerate @ 45 Hz forced");
 					Log.WriteToLog(runningapp_displayname + ": Framerate forced to 45 Hz");
 				}
-				if (Operators.CompareString(value, "Adaptive", TextCompare: false) == 0)
+				if (value == "Adaptive")
 				{
 					Thread thread7 = new Thread(() =>
 					{
@@ -7040,7 +7040,7 @@ public class FrmMain : Form
 	private void ToolStripMenuItem3_Click(object sender, EventArgs e)
 	{
 		Cursor = Cursors.WaitCursor;
-		if (Operators.CompareString(ToolStripMenuItem3.Text, "Set Rift as default Audio/Mic", TextCompare: false) == 0)
+		if (ToolStripMenuItem3.Text == "Set Rift as default Audio/Mic")
 		{
 			if (!string.IsNullOrEmpty(MySettingsProperty.Settings.RiftAudioGuid))
 			{
@@ -7058,7 +7058,7 @@ public class FrmMain : Form
 			Cursor = Cursors.Default;
 			return;
 		}
-		if (Operators.CompareString(ToolStripMenuItem3.Text, "Set Fallback as default Audio/Mic", TextCompare: false) == 0)
+		if (ToolStripMenuItem3.Text == "Set Fallback as default Audio/Mic")
 		{
 			if (!string.IsNullOrEmpty(MySettingsProperty.Settings.SystemDefaultAudioGuid))
 			{
@@ -7174,7 +7174,7 @@ public class FrmMain : Form
 			RegistryKey registryKey = MyProject.Computer.Registry.LocalMachine.OpenSubKey("HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0");
 			cpuid = Conversions.ToString(registryKey.GetValue("ProcessorNameString"));
 			Log.WriteToLog("Current CPU ID: " + cpuid);
-			if ((Operators.CompareString(cpuid, "Intel(R) Core(TM) i7-4770K CPU @ 3.90GHz", TextCompare: false) == 0) | (Operators.CompareString(cpuid, "AMD Ryzen 7 1700X Eight-Core Processor", TextCompare: false) == 0))
+			if ((cpuid == "Intel(R) Core(TM) i7-4770K CPU @ 3.90GHz") | (cpuid == "AMD Ryzen 7 1700X Eight-Core Processor"))
 			{
 				AddToListboxAndScroll("Spoofing CPU ID not needed, already set or equal");
 				Log.WriteToLog("Spoofing CPU ID not needed, already set or equal");
@@ -7423,7 +7423,7 @@ public class FrmMain : Form
 		{
 			return;
 		}
-		if (Operators.CompareString(ComboBox1.Text, "Auto", TextCompare: false) == 0)
+		if (ComboBox1.Text == "Auto")
 		{
 			MySettingsProperty.Settings.ASW = 0;
 			Thread thread = new Thread(() =>
@@ -7433,7 +7433,7 @@ public class FrmMain : Form
 			thread.Start();
 			AddToListboxAndScroll("ASW set to Auto");
 		}
-		if (Operators.CompareString(ComboBox1.Text, "Off", TextCompare: false) == 0)
+		if (ComboBox1.Text == "Off")
 		{
 			MySettingsProperty.Settings.ASW = 1;
 			Thread thread2 = new Thread(() =>
@@ -7443,7 +7443,7 @@ public class FrmMain : Form
 			thread2.Start();
 			AddToListboxAndScroll("ASW set to Off");
 		}
-		if (Operators.CompareString(ComboBox1.Text, "45 Hz", TextCompare: false) == 0)
+		if (ComboBox1.Text == "45 Hz")
 		{
 			MySettingsProperty.Settings.ASW = 2;
 			Thread thread3 = new Thread(() =>
@@ -7453,7 +7453,7 @@ public class FrmMain : Form
 			thread3.Start();
 			AddToListboxAndScroll("Framerate @ 45 Hz");
 		}
-		if (Operators.CompareString(ComboBox1.Text, "30 Hz", TextCompare: false) == 0)
+		if (ComboBox1.Text == "30 Hz")
 		{
 			MySettingsProperty.Settings.ASW = 3;
 			Thread thread4 = new Thread(() =>
@@ -7463,7 +7463,7 @@ public class FrmMain : Form
 			thread4.Start();
 			AddToListboxAndScroll("Framerate @ 30 Hz");
 		}
-		if (Operators.CompareString(ComboBox1.Text, "18 Hz", TextCompare: false) == 0)
+		if (ComboBox1.Text == "18 Hz")
 		{
 			MySettingsProperty.Settings.ASW = 4;
 			Thread thread5 = new Thread(() =>
@@ -7473,7 +7473,7 @@ public class FrmMain : Form
 			thread5.Start();
 			AddToListboxAndScroll("Framerate @ 18 Hz");
 		}
-		if (Operators.CompareString(ComboBox1.Text, "45 Hz forced", TextCompare: false) == 0)
+		if (ComboBox1.Text == "45 Hz forced")
 		{
 			MySettingsProperty.Settings.ASW = 5;
 			Thread thread6 = new Thread(() =>
@@ -7483,7 +7483,7 @@ public class FrmMain : Form
 			thread6.Start();
 			AddToListboxAndScroll("Framerate forced to 45 Hz");
 		}
-		if (Operators.CompareString(ComboBox1.Text, "Adaptive", TextCompare: false) == 0)
+		if (ComboBox1.Text == "Adaptive")
 		{
 			MySettingsProperty.Settings.ASW = 6;
 			Thread thread7 = new Thread(() =>
@@ -7500,7 +7500,7 @@ public class FrmMain : Form
 	{
 		if (!GetConfig.IsReading)
 		{
-			if (Operators.CompareString(ComboVoice.Text, "Enabled", TextCompare: false) == 0)
+			if (ComboVoice.Text == "Enabled")
 			{
 				MySettingsProperty.Settings.UseVoiceCommands = true;
 				MySettingsProperty.Settings.Save();
@@ -7601,7 +7601,7 @@ public class FrmMain : Form
 			}
 			MySettingsProperty.Settings.PowerPlanStart = ComboPowerPlanStart.Text;
 			MySettingsProperty.Settings.Save();
-			if (Operators.CompareString(ComboPowerPlanStart.Text, "Not Used", TextCompare: false) != 0)
+			if (ComboPowerPlanStart.Text != "Not Used")
 			{
 				if (MySettingsProperty.Settings.ApplyPowerPlan == 0)
 				{
@@ -8724,7 +8724,7 @@ public class FrmMain : Form
 		FuncToKeyDictionary.TryGetValue(Key.ToString().ToUpper(), out value);
 		if (!string.IsNullOrEmpty(value))
 		{
-			if (Operators.CompareString(value, "ASW Auto", TextCompare: false) == 0)
+			if (value == "ASW Auto")
 			{
 				AddToListboxAndScroll("Setting ASW to Auto");
 				RunCommand.Run_debug_tool_asw("server:asw.Auto");
@@ -8737,7 +8737,7 @@ public class FrmMain : Form
 					thread.Start();
 				}
 			}
-			if (Operators.CompareString(value, "ASW Off", TextCompare: false) == 0)
+			if (value == "ASW Off")
 			{
 				AddToListboxAndScroll("Setting ASW to Off");
 				RunCommand.Run_debug_tool_asw("server:asw.Off");
@@ -8750,7 +8750,7 @@ public class FrmMain : Form
 					thread2.Start();
 				}
 			}
-			if (Operators.CompareString(value, "ASW 45", TextCompare: false) == 0)
+			if (value == "ASW 45")
 			{
 				AddToListboxAndScroll("Setting ASW to Clock45");
 				RunCommand.Run_debug_tool_asw("server:asw.Clock45");
@@ -8763,39 +8763,39 @@ public class FrmMain : Form
 					thread3.Start();
 				}
 			}
-			if (Operators.CompareString(value, "Close HUD", TextCompare: false) == 0)
+			if (value == "Close HUD")
 			{
 				RunCommand.Run_debug_tool_info("perfhud reset\r\nlayerhud reset");
 			}
-			if (Operators.CompareString(value, "HUD ASW Mode", TextCompare: false) == 0)
+			if (value == "HUD ASW Mode")
 			{
 				RunCommand.Run_debug_tool_info("layerhud set-mode 0\r\nperfhud set-mode 6");
 			}
-			if (Operators.CompareString(value, "HUD Performance", TextCompare: false) == 0)
+			if (value == "HUD Performance")
 			{
 				RunCommand.Run_debug_tool_info("layerhud set-mode 0\r\nperfhud set-mode 1");
 			}
-			if (Operators.CompareString(value, "HUD Pixel Density", TextCompare: false) == 0)
+			if (value == "HUD Pixel Density")
 			{
 				RunCommand.Run_debug_tool_info("layerhud set-mode 1\r\nperfhud set-mode 0");
 			}
-			if (Operators.CompareString(value, "HUD Latency", TextCompare: false) == 0)
+			if (value == "HUD Latency")
 			{
 				RunCommand.Run_debug_tool_info("layerhud set-mode 0\r\nperfhud set-mode 2");
 			}
-			if (Operators.CompareString(value, "HUD Application Render", TextCompare: false) == 0)
+			if (value == "HUD Application Render")
 			{
 				RunCommand.Run_debug_tool_info("layerhud set-mode 0\r\nperfhud set-mode 3");
 			}
-			if (Operators.CompareString(value, "HUD Compositor Render", TextCompare: false) == 0)
+			if (value == "HUD Compositor Render")
 			{
 				RunCommand.Run_debug_tool_info("layerhud set-mode 0\r\nperfhud set-mode 4");
 			}
-			if (Operators.CompareString(value, "Exit running VR app", TextCompare: false) == 0)
+			if (value == "Exit running VR app")
 			{
 				try
 				{
-					if (((Operators.CompareString(runningAppExe, "cmd.exe", TextCompare: false) != 0) & (!string.IsNullOrEmpty(runningapp_displayname)) & (pid != 0)) && AllAppsList.ContainsValue(runningapp_displayname))
+					if (((runningAppExe != "cmd.exe") & (!string.IsNullOrEmpty(runningapp_displayname)) & (pid != 0)) && AllAppsList.ContainsValue(runningapp_displayname))
 					{
 						KillRunningApp.GetParentProcess(pid);
 						pid = 0;
@@ -8808,7 +8808,7 @@ public class FrmMain : Form
 					pid = 0;
 				}
 			}
-			if (Operators.CompareString(value, "Next HUD", TextCompare: false) == 0)
+			if (value == "Next HUD")
 			{
 				if (ComboVisualHUD.SelectedIndex == ComboVisualHUD.Items.Count - 1)
 				{
@@ -8819,7 +8819,7 @@ public class FrmMain : Form
 					ComboVisualHUD.SelectedIndex += 1;
 				}
 			}
-			if (Operators.CompareString(value, "Previous HUD", TextCompare: false) == 0)
+			if (value == "Previous HUD")
 			{
 				if (ComboVisualHUD.SelectedIndex == 0)
 				{
@@ -8830,7 +8830,7 @@ public class FrmMain : Form
 					ComboVisualHUD.SelectedIndex -= 1;
 				}
 			}
-			if (Operators.CompareString(value, "Next ASW Mode", TextCompare: false) == 0)
+			if (value == "Next ASW Mode")
 			{
 				if (CurrentASW != NextASW.Count - 1)
 				{
@@ -8841,7 +8841,7 @@ public class FrmMain : Form
 					CurrentASW = 0;
 				}
 				string left = NextASW[CurrentASW];
-				if (Operators.CompareString(left, "45", TextCompare: false) == 0)
+				if (left == "45")
 				{
 					AddToListboxAndScroll("Setting ASW to Clock45");
 					Thread thread4 = new Thread(() =>
@@ -8858,7 +8858,7 @@ public class FrmMain : Form
 						thread5.Start();
 					}
 				}
-				if (Operators.CompareString(left, "Off", TextCompare: false) == 0)
+				if (left == "Off")
 				{
 					AddToListboxAndScroll("Setting ASW to Off");
 					Thread thread6 = new Thread(() =>
@@ -8875,7 +8875,7 @@ public class FrmMain : Form
 						thread7.Start();
 					}
 				}
-				if (Operators.CompareString(left, "Auto", TextCompare: false) == 0)
+				if (left == "Auto")
 				{
 					AddToListboxAndScroll("Setting ASW to Auto");
 					Thread thread8 = new Thread(() =>
@@ -8892,7 +8892,7 @@ public class FrmMain : Form
 						thread9.Start();
 					}
 				}
-				if (Operators.CompareString(left, "30", TextCompare: false) == 0)
+				if (left == "30")
 				{
 					AddToListboxAndScroll("Setting ASW to 30Hz");
 					Thread thread10 = new Thread(() =>
@@ -8909,7 +8909,7 @@ public class FrmMain : Form
 						thread11.Start();
 					}
 				}
-				if (Operators.CompareString(left, "18", TextCompare: false) == 0)
+				if (left == "18")
 				{
 					AddToListboxAndScroll("Setting ASW to 18Hz");
 					Thread thread12 = new Thread(() =>
@@ -8926,7 +8926,7 @@ public class FrmMain : Form
 						thread13.Start();
 					}
 				}
-				if (Operators.CompareString(left, "45f", TextCompare: false) == 0)
+				if (left == "45f")
 				{
 					AddToListboxAndScroll("Setting ASW to 45Hz (Forced)");
 					Thread thread14 = new Thread(() =>
@@ -8943,7 +8943,7 @@ public class FrmMain : Form
 						thread15.Start();
 					}
 				}
-				if (Operators.CompareString(left, "Adaptive", TextCompare: false) == 0)
+				if (left == "Adaptive")
 				{
 					AddToListboxAndScroll("Setting ASW to Adaptive");
 					Thread thread16 = new Thread(() =>
@@ -8961,7 +8961,7 @@ public class FrmMain : Form
 					}
 				}
 			}
-			if (Operators.CompareString(value, "Previous ASW Mode", TextCompare: false) == 0)
+			if (value == "Previous ASW Mode")
 			{
 				if (CurrentASW != 0)
 				{
@@ -8972,7 +8972,7 @@ public class FrmMain : Form
 					CurrentASW = NextASW.Count - 1;
 				}
 				string left2 = NextASW[CurrentASW];
-				if (Operators.CompareString(left2, "45", TextCompare: false) == 0)
+				if (left2 == "45")
 				{
 					AddToListboxAndScroll("Setting ASW to 45hz");
 					RunCommand.Run_debug_tool_asw("server:asw.Clock45");
@@ -8985,7 +8985,7 @@ public class FrmMain : Form
 						thread18.Start();
 					}
 				}
-				if (Operators.CompareString(left2, "Off", TextCompare: false) == 0)
+				if (left2 == "Off")
 				{
 					AddToListboxAndScroll("Setting ASW to Off");
 					RunCommand.Run_debug_tool_asw("server:asw.Off");
@@ -8998,7 +8998,7 @@ public class FrmMain : Form
 						thread19.Start();
 					}
 				}
-				if (Operators.CompareString(left2, "Auto", TextCompare: false) == 0)
+				if (left2 == "Auto")
 				{
 					AddToListboxAndScroll("Setting ASW to Auto");
 					RunCommand.Run_debug_tool_asw("server:asw.Auto");
@@ -9011,7 +9011,7 @@ public class FrmMain : Form
 						thread20.Start();
 					}
 				}
-				if (Operators.CompareString(left2, "30", TextCompare: false) == 0)
+				if (left2 == "30")
 				{
 					AddToListboxAndScroll("Setting ASW to 30Hz");
 					Thread thread21 = new Thread(() =>
@@ -9028,7 +9028,7 @@ public class FrmMain : Form
 						thread22.Start();
 					}
 				}
-				if (Operators.CompareString(left2, "18", TextCompare: false) == 0)
+				if (left2 == "18")
 				{
 					AddToListboxAndScroll("Setting ASW to 18Hz");
 					Thread thread23 = new Thread(() =>
@@ -9045,7 +9045,7 @@ public class FrmMain : Form
 						thread24.Start();
 					}
 				}
-				if (Operators.CompareString(left2, "45f", TextCompare: false) == 0)
+				if (left2 == "45f")
 				{
 					AddToListboxAndScroll("Setting ASW to 45Hz (forced)");
 					Thread thread25 = new Thread(() =>
@@ -9062,7 +9062,7 @@ public class FrmMain : Form
 						thread26.Start();
 					}
 				}
-				if (Operators.CompareString(left2, "Adaptive", TextCompare: false) == 0)
+				if (left2 == "Adaptive")
 				{
 					AddToListboxAndScroll("Setting ASW to Adaptive");
 					Thread thread27 = new Thread(() =>
@@ -9205,7 +9205,7 @@ public class FrmMain : Form
 		try
 		{
 			Cursor = Cursors.WaitCursor;
-			if (Operators.CompareString(ComboBox4.Text, "Disabled", TextCompare: false) == 0)
+			if (ComboBox4.Text == "Disabled")
 			{
 				MyProject.Computer.Registry.CurrentUser.DeleteSubKey("Software\\Oculus\\RemoteHeadset", throwOnMissingSubKey: false);
 				Log.WriteToLog("Disabled Quest Link options");
@@ -9252,17 +9252,17 @@ public class FrmMain : Form
 			}
 			if (!string.IsNullOrEmpty(ComboBox7.Text))
 			{
-				if (Operators.CompareString(ComboBox7.Text, "Disabled", TextCompare: false) == 0)
+				if (ComboBox7.Text == "Disabled")
 				{
 					registryKey.SetValue("LinkSharpeningEnabled", "1", RegistryValueKind.DWord);
 					Log.WriteToLog("Quest Link option set: LinkSharpeningEnabled = " + ComboBox7.Text);
 				}
-				if (Operators.CompareString(ComboBox7.Text, "Enabled", TextCompare: false) == 0)
+				if (ComboBox7.Text == "Enabled")
 				{
 					registryKey.SetValue("LinkSharpeningEnabled", "2", RegistryValueKind.DWord);
 					Log.WriteToLog("Quest Link option set: LinkSharpeningEnabled = " + ComboBox7.Text);
 				}
-				if (Operators.CompareString(ComboBox7.Text, "Auto", TextCompare: false) == 0 && registryKey.GetValue("LinkSharpeningEnabled", null) != null)
+				if (ComboBox7.Text == "Auto" && registryKey.GetValue("LinkSharpeningEnabled", null) != null)
 				{
 					registryKey.DeleteValue("LinkSharpeningEnabled");
 					Log.WriteToLog("Quest Link option set: LinkSharpeningEnabled = " + ComboBox7.Text);
@@ -9286,7 +9286,7 @@ public class FrmMain : Form
 				Log.WriteToLog("Quest Link option set: Encode Dynamic Bitrate = " + ComboBox10.Items[2].ToString());
 				break;
 			}
-			if (Operators.CompareString(ComboBox11.Text, "0", TextCompare: false) == 0)
+			if (ComboBox11.Text == "0")
 			{
 				if (registryKey.GetValue("DBRMax", null) != null)
 				{
@@ -9299,7 +9299,7 @@ public class FrmMain : Form
 				registryKey.SetValue("DBRMax", ComboBox11.Text, RegistryValueKind.DWord);
 				Log.WriteToLog("Quest Link option set: Dynamic Bitrate Max = " + ComboBox11.Text);
 			}
-			if ((Operators.CompareString(ComboBox4.Text, "GTX 970+", TextCompare: false) == 0) | (Operators.CompareString(ComboBox4.Text, "GTX 1070+", TextCompare: false) == 0) | (Operators.CompareString(ComboBox4.Text, "RTX 2070+", TextCompare: false) == 0) | (Operators.CompareString(ComboBox4.Text, "GTX 1080Ti/RTX 2080+", TextCompare: false) == 0))
+			if ((ComboBox4.Text == "GTX 970+") | (ComboBox4.Text == "GTX 1070+") | (ComboBox4.Text == "RTX 2070+") | (ComboBox4.Text == "GTX 1080Ti/RTX 2080+"))
 			{
 				isCopy = true;
 				MyProject.Forms.frmLinkPresets.ShowDialog();

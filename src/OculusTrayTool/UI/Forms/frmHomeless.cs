@@ -472,7 +472,7 @@ public class frmHomeless : Form
 			streamWriter.WriteLine(text);
 			streamWriter.Close();
 			Log.WriteToLog("Homeless background color set to " + text);
-			if (Operators.CompareString(ComboMusic.Text, "None", TextCompare: false) != 0)
+			if (ComboMusic.Text != "None")
 			{
 				if (File.Exists(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData) + "\\OculusTrayTool\\Music\\" + ComboMusic.Text))
 				{

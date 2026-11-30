@@ -603,8 +603,8 @@ public class Steam
 				executable = (string)item["executable"];
 				arguments = (string)item["arguments"];
 				type = (string)item["type"];
-				bool flag2 = !windowsOnly || Operators.CompareString(oslist, "windows", TextCompare: false) == 0;
-				bool flag3 = !vrOnly || Operators.CompareString(type, "vr", TextCompare: false) == 0 || Operators.CompareString(type, "othervr", TextCompare: false) == 0;
+				bool flag2 = !windowsOnly || oslist == "windows";
+				bool flag3 = !vrOnly || type == "vr" || type == "othervr";
 				if (jToken != null)
 				{
 					oslist = (string)jToken["oslist"];

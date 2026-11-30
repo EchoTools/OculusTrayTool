@@ -138,7 +138,7 @@ internal sealed class PowerPlans
 				}
 				if (change)
 				{
-					if (Operators.CompareString(MyProject.Forms.FrmMain.ComboUSBsusp.Text, "Disabled", TextCompare: false) == 0)
+					if (MyProject.Forms.FrmMain.ComboUSBsusp.Text == "Disabled")
 					{
 						Log.WriteToLog("Changing USB Selective Suspend for " + activePlanName + " to Disabled");
 						item.SetPropertyValue("SettingIndexValue", 0);
@@ -178,7 +178,7 @@ internal sealed class PowerPlans
 			{
 				Log.WriteToLog("Entering SetActivePowerPlan");
 			}
-			if (Operators.CompareString(name, "Not Used", TextCompare: false) == 0)
+			if (name == "Not Used")
 			{
 				Log.WriteToLog("No power plan set for OTT start");
 				return;

@@ -1216,24 +1216,24 @@ public class frmEditAllSelected : Form
 				string aswdelay = array[6];
 				string cpudelay = array[7];
 				string text = array[8];
-				if (Operators.CompareString(text, "Default", TextCompare: false) == 0)
+				if (text == "Default")
 				{
 					text = "0";
 				}
-				if (Operators.CompareString(text, "Minimized", TextCompare: false) == 0)
+				if (text == "Minimized")
 				{
 					text = "1";
 				}
-				if (Operators.CompareString(text, "Forced", TextCompare: false) == 0)
+				if (text == "Forced")
 				{
 					text = "2";
 				}
 				string text2 = array[9];
-				if (Operators.CompareString(text2, "On", TextCompare: false) == 0)
+				if (text2 == "On")
 				{
 					text2 = Conversions.ToString(1);
 				}
-				if (Operators.CompareString(text2, "Off", TextCompare: false) == 0)
+				if (text2 == "Off")
 				{
 					text2 = Conversions.ToString(0);
 				}

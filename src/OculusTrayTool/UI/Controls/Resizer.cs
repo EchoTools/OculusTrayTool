@@ -37,7 +37,7 @@ public class Resizer
 		{
 			try
 			{
-				if (!Information.IsNothing(control.Parent) && ((control is Label) | (control is ComboBox) | (control is Button) | (control is CheckBox) | (control is ListBox) | (control is RichTextBox) | (control is DotNetBarTabcontrol)) && ((Operators.CompareString(control.Name, "Label8", TextCompare: false) != 0) & (Operators.CompareString(control.Name, "Button2", TextCompare: false) != 0) & (Operators.CompareString(control.Name, "LabelPropertiesFilename", TextCompare: false) != 0) & (Operators.CompareString(control.Name, "LabelProperties", TextCompare: false) != 0) & (Operators.CompareString(control.Name, "LabelProperties2", TextCompare: false) != 0)))
+				if (!Information.IsNothing(control.Parent) && ((control is Label) | (control is ComboBox) | (control is Button) | (control is CheckBox) | (control is ListBox) | (control is RichTextBox) | (control is DotNetBarTabcontrol)) && ((control.Name != "Label8") & (control.Name != "Button2") & (control.Name != "LabelPropertiesFilename") & (control.Name != "LabelProperties") & (control.Name != "LabelProperties2")))
 				{
 					ControlInfo value = new ControlInfo
 					{

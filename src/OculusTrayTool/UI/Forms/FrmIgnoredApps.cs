@@ -303,7 +303,7 @@ public class FrmIgnoredApps : Form
 				case "launchFile":
 					text3 = Path.GetFileName(item2.Value.ToString().Replace("\\\\", "\\").Replace("/", "\\"));
 					text4 = item2.Value.ToString().Replace("\\\\", "\\").Replace("/", "\\");
-					if (text2.ToLower().EndsWith(".exe") | (Operators.CompareString(text2.ToLower(), "unknown app", TextCompare: false) == 0))
+					if (text2.ToLower().EndsWith(".exe") | (text2.ToLower() == "unknown app"))
 					{
 						text2 = Path.GetFileNameWithoutExtension(text3);
 					}

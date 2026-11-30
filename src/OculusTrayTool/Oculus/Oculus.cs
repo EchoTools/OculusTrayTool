@@ -700,23 +700,23 @@ public class Oculus
 				foreach (JProperty item2 in jEnumerable)
 				{
 					item2.CreateReader();
-					if (Operators.CompareString(item2.Name, "displayName", TextCompare: false) == 0)
+					if (item2.Name == "displayName")
 					{
 						text2 = item2.Value.ToString();
 					}
-					else if (Operators.CompareString(item2.Name, "launchFile", TextCompare: false) == 0)
+					else if (item2.Name == "launchFile")
 					{
 						string path3 = item2.Value.ToString().Replace("\\\\", "\\").Replace("/", "\\");
 						text4 = Path.GetDirectoryName(path3);
 						text3 = Path.GetFileName(path3);
 						libraryFolder = ((!string.IsNullOrEmpty(text4)) ? Path.GetDirectoryName(text4) : "");
 						installDir = ((!string.IsNullOrEmpty(text4)) ? Path.GetFileName(text4) : "");
-						if (text2.ToLower().EndsWith(".exe") || Operators.CompareString(text2.ToLower(), "unknown app", TextCompare: false) == 0)
+						if (text2.ToLower().EndsWith(".exe") || text2.ToLower() == "unknown app")
 						{
 							text2 = Path.GetFileNameWithoutExtension(text3);
 						}
 					}
-					else if (Operators.CompareString(item2.Name, "launchParameters", TextCompare: false) == 0)
+					else if (item2.Name == "launchParameters")
 					{
 						parameters = item2.Value.ToString();
 						break;

@@ -164,7 +164,7 @@ internal sealed class GetDevices
 		}
 		catch (Exception ex)
 		{
-			if (Operators.CompareString(ex.HResult.ToString(), "-2147023728", TextCompare: false) == 0)
+			if (ex.HResult.ToString() == "-2147023728")
 			{
 				Log.WriteToLog("No microphone devices found!");
 				FrmMain.fmain.AddToListboxAndScroll("No microphone devices found!");
