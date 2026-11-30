@@ -910,7 +910,13 @@ internal sealed class OTTDB
 		try
 		{
 			SQLiteCommand sQLiteCommand = new SQLiteCommand(ott_cnn);
-			sQLiteCommand.CommandText = "insert or replace into LinkPresets (ID, Name, Curve, Encoding, Bitrate, Sharpening, DBR) values ((select ID from LinkPresets where Name = \"" + name + "\"), \"" + name + "\",\"" + curve + "\",\"" + encoding + "\",\"" + bitrate + "\",\"" + sharpening + "\",\"" + dbr + "\")";
+			sQLiteCommand.CommandText = "insert or replace into LinkPresets (ID, Name, Curve, Encoding, Bitrate, Sharpening, DBR) values ((select ID from LinkPresets where Name = @name), @name, @curve, @encoding, @bitrate, @sharpening, @dbr)";
+			AddText(sQLiteCommand, "@name", name);
+			AddText(sQLiteCommand, "@curve", curve);
+			AddText(sQLiteCommand, "@encoding", encoding);
+			AddText(sQLiteCommand, "@bitrate", bitrate);
+			AddText(sQLiteCommand, "@sharpening", sharpening);
+			AddText(sQLiteCommand, "@dbr", dbr);
 			sQLiteCommand.ExecuteNonQuery();
 		}
 		catch (Exception ex)
@@ -919,13 +925,20 @@ internal sealed class OTTDB
 		}
 	}
 
+	private static readonly HashSet<string> LinkPresetColumns = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "Curve", "Encoding", "Bitrate", "Sharpening", "DBR" };
+
 	public static string GetLinkPresetValueByName(string name, string value)
 	{
 		string result = default;
 		try
 		{
+			if (value == null || !LinkPresetColumns.Contains(value))
+			{
+				throw new ArgumentException("Unknown Link preset column: " + value);
+			}
 			SQLiteCommand sQLiteCommand = new SQLiteCommand(ott_cnn);
-			sQLiteCommand.CommandText = "select " + value + " from LinkPresets where Name = \"" + name + "\" COLLATE NOCASE";
+			sQLiteCommand.CommandText = "select " + value + " from LinkPresets where Name = @name COLLATE NOCASE";
+			AddText(sQLiteCommand, "@name", name);
 			using SQLiteDataReader sQLiteDataReader = sQLiteCommand.ExecuteReader();
 			if (sQLiteDataReader.HasRows && sQLiteDataReader.Read())
 			{
@@ -946,7 +959,12 @@ internal sealed class OTTDB
 		try
 		{
 			SQLiteCommand sQLiteCommand = new SQLiteCommand(ott_cnn);
-			sQLiteCommand.CommandText = "select Name from LinkPresets where Curve = \"" + curve + "\" AND Encoding = \"" + encoding + "\" AND Bitrate = \"" + bitrate + "\" AND Sharpening = \"" + sharpening + "\" AND DBR = \"" + dbr + "\"";
+			sQLiteCommand.CommandText = "select Name from LinkPresets where Curve = @curve AND Encoding = @encoding AND Bitrate = @bitrate AND Sharpening = @sharpening AND DBR = @dbr";
+			AddText(sQLiteCommand, "@curve", curve);
+			AddText(sQLiteCommand, "@encoding", encoding);
+			AddText(sQLiteCommand, "@bitrate", bitrate);
+			AddText(sQLiteCommand, "@sharpening", sharpening);
+			AddText(sQLiteCommand, "@dbr", dbr);
 			using SQLiteDataReader sQLiteDataReader = sQLiteCommand.ExecuteReader();
 			if (sQLiteDataReader.HasRows && sQLiteDataReader.Read())
 			{
@@ -966,7 +984,8 @@ internal sealed class OTTDB
 		try
 		{
 			SQLiteCommand sQLiteCommand = new SQLiteCommand(ott_cnn);
-			sQLiteCommand.CommandText = "delete from LinkPresets where Name = \"" + name + "\"";
+			sQLiteCommand.CommandText = "delete from LinkPresets where Name = @name";
+			AddText(sQLiteCommand, "@name", name);
 			sQLiteCommand.ExecuteNonQuery();
 			Log.WriteToLog("Link Preset '" + name + "' has been removed");
 			FrmMain.fmain.AddToListboxAndScroll("Link Preset '" + name + "' has been removed");
