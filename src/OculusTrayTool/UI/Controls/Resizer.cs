@@ -52,8 +52,7 @@ public class Resizer
 			}
 			catch (Exception ex)
 			{
-				Exception ex2 = ex;
-				Debug.Print(ex2.Message);
+				Debug.Print(ex.Message);
 			}
 			if (control.Controls.Count > 0)
 			{
@@ -84,9 +83,8 @@ public class Resizer
 					}
 				}
 			}
-			catch (Exception ex)
+			catch (Exception)
 			{
-				Exception ex2 = ex;
 			}
 			if (control.Controls.Count > 0)
 			{

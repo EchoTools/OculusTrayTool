@@ -492,11 +492,10 @@ internal sealed class GetConfig
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			FrmMain.fmain.AddToListboxAndScroll("Error reading configuration parameters: " + ex2.Message);
+			FrmMain.fmain.AddToListboxAndScroll("Error reading configuration parameters: " + ex.Message);
 			MyProject.Forms.FrmMain.hasError = true;
-			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
-			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
+			StackTrace stackTrace = new StackTrace(ex, fNeedFileInfo: true);
+			Log.WriteToLog(ex.ToString() + stackTrace.ToString());
 		}
 	}
 

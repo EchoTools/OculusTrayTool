@@ -1284,8 +1284,7 @@ public class frmEditAllSelected : Form
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("Update all selected profiles: " + ex2.Message);
+			Log.WriteToLog("Update all selected profiles: " + ex.Message);
 		}
 		Cursor = Cursors.Default;
 		Close();

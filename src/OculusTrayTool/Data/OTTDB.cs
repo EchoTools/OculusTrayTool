@@ -80,8 +80,7 @@ internal sealed class OTTDB
 						}
 						catch (Exception ex)
 						{
-							Exception ex2 = ex;
-							Log.WriteToLog("Error creating table 'ignoredApps': " + ex2.Message);
+							Log.WriteToLog("Error creating table 'ignoredApps': " + ex.Message);
 						}
 					}
 				}
@@ -100,8 +99,7 @@ internal sealed class OTTDB
 						}
 						catch (Exception ex3)
 						{
-							Exception ex4 = ex3;
-							Log.WriteToLog("Error creating table 'knownApps': " + ex4.Message);
+							Log.WriteToLog("Error creating table 'knownApps': " + ex3.Message);
 						}
 					}
 				}
@@ -120,8 +118,7 @@ internal sealed class OTTDB
 						}
 						catch (Exception ex5)
 						{
-							Exception ex6 = ex5;
-							Log.WriteToLog("Error creating table 'profiles': " + ex6.Message);
+							Log.WriteToLog("Error creating table 'profiles': " + ex5.Message);
 						}
 					}
 					else
@@ -138,8 +135,7 @@ internal sealed class OTTDB
 						}
 						catch (Exception ex7)
 						{
-							Exception ex8 = ex7;
-							Log.WriteToLog("Error adding missing column 'ASWDelay': " + ex8.Message);
+							Log.WriteToLog("Error adding missing column 'ASWDelay': " + ex7.Message);
 						}
 						try
 						{
@@ -153,8 +149,7 @@ internal sealed class OTTDB
 						}
 						catch (Exception ex9)
 						{
-							Exception ex10 = ex9;
-							Log.WriteToLog("Error adding missing column 'CPUDelay': " + ex10.Message);
+							Log.WriteToLog("Error adding missing column 'CPUDelay': " + ex9.Message);
 						}
 						try
 						{
@@ -168,8 +163,7 @@ internal sealed class OTTDB
 						}
 						catch (Exception ex11)
 						{
-							Exception ex12 = ex11;
-							Log.WriteToLog("Error adding missing column 'Mirror': " + ex12.Message);
+							Log.WriteToLog("Error adding missing column 'Mirror': " + ex11.Message);
 						}
 						try
 						{
@@ -183,8 +177,7 @@ internal sealed class OTTDB
 						}
 						catch (Exception ex13)
 						{
-							Exception ex14 = ex13;
-							Log.WriteToLog("Error adding missing column 'GPUScaling': " + ex14.Message);
+							Log.WriteToLog("Error adding missing column 'GPUScaling': " + ex13.Message);
 						}
 						try
 						{
@@ -198,8 +191,7 @@ internal sealed class OTTDB
 						}
 						catch (Exception ex15)
 						{
-							Exception ex16 = ex15;
-							Log.WriteToLog("Error adding missing column 'Comment': " + ex16.Message);
+							Log.WriteToLog("Error adding missing column 'Comment': " + ex15.Message);
 						}
 						try
 						{
@@ -213,8 +205,7 @@ internal sealed class OTTDB
 						}
 						catch (Exception ex17)
 						{
-							Exception ex18 = ex17;
-							Log.WriteToLog("Error adding missing column 'FOV': " + ex18.Message);
+							Log.WriteToLog("Error adding missing column 'FOV': " + ex17.Message);
 						}
 						try
 						{
@@ -228,8 +219,7 @@ internal sealed class OTTDB
 						}
 						catch (Exception ex19)
 						{
-							Exception ex20 = ex19;
-							Log.WriteToLog("Error adding missing column 'ForceMipMap': " + ex20.Message);
+							Log.WriteToLog("Error adding missing column 'ForceMipMap': " + ex19.Message);
 						}
 						try
 						{
@@ -243,8 +233,7 @@ internal sealed class OTTDB
 						}
 						catch (Exception ex21)
 						{
-							Exception ex22 = ex21;
-							Log.WriteToLog("Error adding missing column 'OffsetMipMap': " + ex22.Message);
+							Log.WriteToLog("Error adding missing column 'OffsetMipMap': " + ex21.Message);
 						}
 						try
 						{
@@ -258,8 +247,7 @@ internal sealed class OTTDB
 						}
 						catch (Exception ex23)
 						{
-							Exception ex24 = ex23;
-							Log.WriteToLog("Error adding missing column 'Enabled': " + ex24.Message);
+							Log.WriteToLog("Error adding missing column 'Enabled': " + ex23.Message);
 						}
 					}
 				}
@@ -278,8 +266,7 @@ internal sealed class OTTDB
 						}
 						catch (Exception ex25)
 						{
-							Exception ex26 = ex25;
-							Log.WriteToLog("Error creating table 'hiddenApps': " + ex26.Message);
+							Log.WriteToLog("Error creating table 'hiddenApps': " + ex25.Message);
 						}
 					}
 				}
@@ -298,8 +285,7 @@ internal sealed class OTTDB
 						}
 						catch (Exception ex27)
 						{
-							Exception ex28 = ex27;
-							Log.WriteToLog("Error creating table 'customVoice': " + ex28.Message);
+							Log.WriteToLog("Error creating table 'customVoice': " + ex27.Message);
 						}
 					}
 				}
@@ -318,8 +304,7 @@ internal sealed class OTTDB
 						}
 						catch (Exception ex29)
 						{
-							Exception ex30 = ex29;
-							Log.WriteToLog("Error creating table 'includedApps': " + ex30.Message);
+							Log.WriteToLog("Error creating table 'includedApps': " + ex29.Message);
 						}
 					}
 				}
@@ -337,8 +322,7 @@ internal sealed class OTTDB
 					}
 					catch (Exception ex31)
 					{
-						Exception ex32 = ex31;
-						Log.WriteToLog("Error creating table 'LinkPresets': " + ex32.Message);
+						Log.WriteToLog("Error creating table 'LinkPresets': " + ex31.Message);
 					}
 				}
 				try
@@ -353,8 +337,7 @@ internal sealed class OTTDB
 				}
 				catch (Exception ex33)
 				{
-					Exception ex34 = ex33;
-					Log.WriteToLog("Error adding missing column 'Bitrate': " + ex34.Message);
+					Log.WriteToLog("Error adding missing column 'Bitrate': " + ex33.Message);
 				}
 				try
 				{
@@ -368,8 +351,7 @@ internal sealed class OTTDB
 				}
 				catch (Exception ex35)
 				{
-					Exception ex36 = ex35;
-					Log.WriteToLog("Error adding missing column 'Sharpening': " + ex36.Message);
+					Log.WriteToLog("Error adding missing column 'Sharpening': " + ex35.Message);
 				}
 				try
 				{
@@ -383,16 +365,14 @@ internal sealed class OTTDB
 				}
 				catch (Exception ex37)
 				{
-					Exception ex38 = ex37;
-					Log.WriteToLog("Error adding missing column 'DBR': " + ex38.Message);
+					Log.WriteToLog("Error adding missing column 'DBR': " + ex37.Message);
 				}
 			}
 			Log.WriteToLog("Database is open for business");
 		}
 		catch (Exception ex39)
 		{
-			Exception ex40 = ex39;
-			Log.WriteToLog("OpenOttDb " + ex40.Message);
+			Log.WriteToLog("OpenOttDb " + ex39.Message);
 		}
 	}
 
@@ -567,8 +547,7 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("GetProfiles(): " + ex2.Message);
+			Log.WriteToLog("GetProfiles(): " + ex.Message);
 		}
 	}
 
@@ -599,8 +578,7 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("AddProfile: " + ex2.Message);
+			Log.WriteToLog("AddProfile: " + ex.Message);
 		}
 	}
 
@@ -624,8 +602,7 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("UpdateProfile: " + ex2.Message);
+			Log.WriteToLog("UpdateProfile: " + ex.Message);
 		}
 	}
 
@@ -642,8 +619,7 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("RemoveProfile: " + ex2.Message);
+			Log.WriteToLog("RemoveProfile: " + ex.Message);
 		}
 	}
 
@@ -661,8 +637,7 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("RemoveAllProfiles: " + ex2.Message);
+			Log.WriteToLog("RemoveAllProfiles: " + ex.Message);
 		}
 	}
 
@@ -677,8 +652,7 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("HideApp: " + ex2.Message);
+			Log.WriteToLog("HideApp: " + ex.Message);
 		}
 	}
 
@@ -693,8 +667,7 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("UnHideApp: " + ex2.Message);
+			Log.WriteToLog("UnHideApp: " + ex.Message);
 		}
 	}
 
@@ -831,8 +804,7 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("AddKnownApp: " + ex2.Message);
+			Log.WriteToLog("AddKnownApp: " + ex.Message);
 		}
 	}
 
@@ -846,8 +818,7 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("AddIgnoreApp: " + ex2.Message);
+			Log.WriteToLog("AddIgnoreApp: " + ex.Message);
 		}
 	}
 
@@ -861,8 +832,7 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("AddIncludedApp: " + ex2.Message);
+			Log.WriteToLog("AddIncludedApp: " + ex.Message);
 		}
 	}
 
@@ -882,8 +852,7 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("UpdateProfile: " + ex2.Message);
+			Log.WriteToLog("UpdateProfile: " + ex.Message);
 		}
 		return result;
 	}
@@ -898,8 +867,7 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("AddLinkPreset: " + ex2.Message);
+			Log.WriteToLog("AddLinkPreset: " + ex.Message);
 		}
 	}
 
@@ -919,8 +887,7 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("GetLinkPresetValueByName: " + ex2.Message);
+			Log.WriteToLog("GetLinkPresetValueByName: " + ex.Message);
 		}
 		return result;
 	}
@@ -941,8 +908,7 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("GetLinkPresetValueByValues: " + ex2.Message);
+			Log.WriteToLog("GetLinkPresetValueByValues: " + ex.Message);
 		}
 		return result;
 	}
@@ -959,8 +925,7 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("RemoveLinkPresetValueByName: " + ex2.Message);
+			Log.WriteToLog("RemoveLinkPresetValueByName: " + ex.Message);
 		}
 		string result = default;
 		return result;
@@ -1007,8 +972,7 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("GetLinkPresetCurve: " + ex2.Message);
+			Log.WriteToLog("GetLinkPresetCurve: " + ex.Message);
 		}
 		List<string> result = default;
 		return result;
@@ -1056,9 +1020,8 @@ internal sealed class OTTDB
 					}
 				}
 			}
-			catch (Exception ex)
+			catch (Exception)
 			{
-				Exception ex2 = ex;
 				if (Globals.dbg)
 				{
 					Log.WriteToLog("Table 'knownApps' does not exist yet, ignoring");
@@ -1103,9 +1066,8 @@ internal sealed class OTTDB
 					}
 				}
 			}
-			catch (Exception ex3)
+			catch (Exception)
 			{
-				Exception ex4 = ex3;
 				if (Globals.dbg)
 				{
 					Log.WriteToLog("Table 'profiles' does not exist!");
@@ -1135,9 +1097,8 @@ internal sealed class OTTDB
 					}
 				}
 			}
-			catch (Exception ex5)
+			catch (Exception)
 			{
-				Exception ex6 = ex5;
 				if (Globals.dbg)
 				{
 					Log.WriteToLog("Table 'profiles' does not exist!");
@@ -1159,11 +1120,10 @@ internal sealed class OTTDB
 		}
 		catch (Exception ex7)
 		{
-			Exception ex8 = ex7;
 			ott_cnn.Close();
 			MySettingsProperty.Settings.DBCheck = false;
 			MySettingsProperty.Settings.Save();
-			Log.WriteToLog("CheckDB: " + ex8.Message);
+			Log.WriteToLog("CheckDB: " + ex7.Message);
 		}
 	}
 

@@ -1018,9 +1018,8 @@ public class FrmSetFallback : Form
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("Error setting Audio fallback device: " + ex2.Message);
-			Interaction.MsgBox("Error setting Audio fallback device: " + ex2.Message, MsgBoxStyle.Critical, "Error");
+			Log.WriteToLog("Error setting Audio fallback device: " + ex.Message);
+			Interaction.MsgBox("Error setting Audio fallback device: " + ex.Message, MsgBoxStyle.Critical, "Error");
 		}
 		Close();
 	}

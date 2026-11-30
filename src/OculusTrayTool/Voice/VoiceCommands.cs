@@ -33,8 +33,7 @@ internal sealed class VoiceCommands
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("Initialize: " + ex2.Message);
+			Log.WriteToLog("Initialize: " + ex.Message);
 		}
 	}
 
@@ -83,11 +82,10 @@ internal sealed class VoiceCommands
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			FrmMain.fmain.AddToListboxAndScroll("Voice recognition initialization failed: " + ex2.Message);
-			Log.WriteToLog("Voice recognition initialization failed: " + ex2.Message);
-			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
-			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
+			FrmMain.fmain.AddToListboxAndScroll("Voice recognition initialization failed: " + ex.Message);
+			Log.WriteToLog("Voice recognition initialization failed: " + ex.Message);
+			StackTrace stackTrace = new StackTrace(ex, fNeedFileInfo: true);
+			Log.WriteToLog(ex.ToString() + stackTrace.ToString());
 		}
 	}
 
@@ -223,10 +221,9 @@ internal sealed class VoiceCommands
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("Grammar construction failed: " + ex2.Message);
-			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
-			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
+			Log.WriteToLog("Grammar construction failed: " + ex.Message);
+			StackTrace stackTrace = new StackTrace(ex, fNeedFileInfo: true);
+			Log.WriteToLog(ex.ToString() + stackTrace.ToString());
 		}
 	}
 

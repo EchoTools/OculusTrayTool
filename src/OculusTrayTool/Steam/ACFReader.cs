@@ -40,8 +40,7 @@ public class ACFReader
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryProcessFolder: " + ex2.Message);
+			Log.WriteToLog("TryProcessFolder: " + ex.Message);
 			result = false;
 			goto IL_007a;
 		}
@@ -79,8 +78,7 @@ public class ACFReader
 			}
 			catch (Exception ex)
 			{
-				Exception ex2 = ex;
-				Log.WriteToLog("TryProcessFile: " + ex2.Message);
+				Log.WriteToLog("TryProcessFile: " + ex.Message);
 				result = false;
 				goto IL_00c4;
 			}
@@ -148,8 +146,7 @@ public class ACFReader
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("AcfToJson: " + ex2.Message);
+			Log.WriteToLog("AcfToJson: " + ex.Message);
 			result = false;
 			goto IL_014f;
 		}

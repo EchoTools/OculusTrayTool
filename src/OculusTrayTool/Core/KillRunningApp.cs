@@ -21,8 +21,7 @@ internal sealed class KillRunningApp
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("GetParentProcess: " + ex2.Message);
+			Log.WriteToLog("GetParentProcess: " + ex.Message);
 			return;
 		}
 		try
@@ -38,8 +37,7 @@ internal sealed class KillRunningApp
 		}
 		catch (Exception ex3)
 		{
-			Exception ex4 = ex3;
-			Log.WriteToLog("GetParentProcess: " + ex4.Message);
+			Log.WriteToLog("GetParentProcess: " + ex3.Message);
 		}
 	}
 
@@ -81,8 +79,7 @@ internal sealed class KillRunningApp
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("killChildrenProcessesOf: " + ex2.Message);
+			Log.WriteToLog("killChildrenProcessesOf: " + ex.Message);
 		}
 	}
 }

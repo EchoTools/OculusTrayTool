@@ -48,12 +48,11 @@ internal sealed class CreateTask
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
 			MyProject.Forms.FrmMain.CheckStartWindows.Checked = false;
-			FrmMain.fmain.AddToListboxAndScroll("* Start with Windows: " + ex2.Message);
+			FrmMain.fmain.AddToListboxAndScroll("* Start with Windows: " + ex.Message);
 			MyProject.Forms.FrmMain.hasWarning = true;
-			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
-			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
+			StackTrace stackTrace = new StackTrace(ex, fNeedFileInfo: true);
+			Log.WriteToLog(ex.ToString() + stackTrace.ToString());
 		}
 	}
 
@@ -82,11 +81,10 @@ internal sealed class CreateTask
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			FrmMain.fmain.AddToListboxAndScroll("* Start with Windows: " + ex2.Message);
+			FrmMain.fmain.AddToListboxAndScroll("* Start with Windows: " + ex.Message);
 			MyProject.Forms.FrmMain.hasWarning = true;
-			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
-			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
+			StackTrace stackTrace = new StackTrace(ex, fNeedFileInfo: true);
+			Log.WriteToLog(ex.ToString() + stackTrace.ToString());
 		}
 	}
 
@@ -111,11 +109,10 @@ internal sealed class CreateTask
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			FrmMain.fmain.AddToListboxAndScroll("* Start with Windows: " + ex2.Message);
+			FrmMain.fmain.AddToListboxAndScroll("* Start with Windows: " + ex.Message);
 			MyProject.Forms.FrmMain.hasWarning = true;
-			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
-			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
+			StackTrace stackTrace = new StackTrace(ex, fNeedFileInfo: true);
+			Log.WriteToLog(ex.ToString() + stackTrace.ToString());
 		}
 		return result;
 	}

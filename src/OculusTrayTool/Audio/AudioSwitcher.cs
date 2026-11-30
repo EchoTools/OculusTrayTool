@@ -59,9 +59,8 @@ internal sealed class AudioSwitcher
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("SetDefaultAudioDeviceOnStart: " + ex2.Message);
-			FrmMain.fmain.AddToListboxAndScroll("Could not change default audio device: " + ex2.Message);
+			Log.WriteToLog("SetDefaultAudioDeviceOnStart: " + ex.Message);
+			FrmMain.fmain.AddToListboxAndScroll("Could not change default audio device: " + ex.Message);
 		}
 	}
 
@@ -93,9 +92,8 @@ internal sealed class AudioSwitcher
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("SetDefaultAudioCommDeviceOnStart: " + ex2.Message);
-			FrmMain.fmain.AddToListboxAndScroll("Could not change default audio communications device: " + ex2.Message);
+			Log.WriteToLog("SetDefaultAudioCommDeviceOnStart: " + ex.Message);
+			FrmMain.fmain.AddToListboxAndScroll("Could not change default audio communications device: " + ex.Message);
 		}
 	}
 
@@ -149,9 +147,8 @@ internal sealed class AudioSwitcher
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("SetDefaultMicDeviceOnStart: " + ex2.Message);
-			FrmMain.fmain.AddToListboxAndScroll("Could not change default mic device: " + ex2.Message);
+			Log.WriteToLog("SetDefaultMicDeviceOnStart: " + ex.Message);
+			FrmMain.fmain.AddToListboxAndScroll("Could not change default mic device: " + ex.Message);
 		}
 	}
 
@@ -183,9 +180,8 @@ internal sealed class AudioSwitcher
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("SetDefaultMicCommDeviceOnStart: " + ex2.Message);
-			FrmMain.fmain.AddToListboxAndScroll("Could not change default mic communications device: " + ex2.Message);
+			Log.WriteToLog("SetDefaultMicCommDeviceOnStart: " + ex.Message);
+			FrmMain.fmain.AddToListboxAndScroll("Could not change default mic communications device: " + ex.Message);
 		}
 	}
 
@@ -216,8 +212,7 @@ internal sealed class AudioSwitcher
 				}
 				catch (Exception ex)
 				{
-					Exception ex2 = ex;
-					Log.WriteToLog("Could not set '" + MySettingsProperty.Settings.DefaultAudio + "' as default audio device: " + ex2.Message);
+					Log.WriteToLog("Could not set '" + MySettingsProperty.Settings.DefaultAudio + "' as default audio device: " + ex.Message);
 				}
 			}
 			else
@@ -232,9 +227,8 @@ internal sealed class AudioSwitcher
 		}
 		catch (Exception ex3)
 		{
-			Exception ex4 = ex3;
-			Log.WriteToLog("SetFallbackAudioDevice: " + ex4.Message);
-			FrmMain.fmain.AddToListboxAndScroll("Could not set fallback audio device: " + ex4.Message);
+			Log.WriteToLog("SetFallbackAudioDevice: " + ex3.Message);
+			FrmMain.fmain.AddToListboxAndScroll("Could not set fallback audio device: " + ex3.Message);
 		}
 	}
 
@@ -265,8 +259,7 @@ internal sealed class AudioSwitcher
 				}
 				catch (Exception ex)
 				{
-					Exception ex2 = ex;
-					Log.WriteToLog("Could not set '" + MySettingsProperty.Settings.DefaultMic + "' as default microphone device: " + ex2.Message);
+					Log.WriteToLog("Could not set '" + MySettingsProperty.Settings.DefaultMic + "' as default microphone device: " + ex.Message);
 				}
 			}
 			else
@@ -281,9 +274,8 @@ internal sealed class AudioSwitcher
 		}
 		catch (Exception ex3)
 		{
-			Exception ex4 = ex3;
-			Log.WriteToLog("SetFallbackMicDevice: " + ex4.Message);
-			FrmMain.fmain.AddToListboxAndScroll("Could not set fallback microphone device: " + ex4.Message);
+			Log.WriteToLog("SetFallbackMicDevice: " + ex3.Message);
+			FrmMain.fmain.AddToListboxAndScroll("Could not set fallback microphone device: " + ex3.Message);
 		}
 	}
 
@@ -313,8 +305,7 @@ internal sealed class AudioSwitcher
 				}
 				catch (Exception ex)
 				{
-					Exception ex2 = ex;
-					Log.WriteToLog("Could not set '" + MySettingsProperty.Settings.DefaultComm + "' as default mic communications device: " + ex2.Message);
+					Log.WriteToLog("Could not set '" + MySettingsProperty.Settings.DefaultComm + "' as default mic communications device: " + ex.Message);
 				}
 			}
 			else
@@ -329,9 +320,8 @@ internal sealed class AudioSwitcher
 		}
 		catch (Exception ex3)
 		{
-			Exception ex4 = ex3;
-			Log.WriteToLog("SetFallbackCommDevice: " + ex4.Message);
-			FrmMain.fmain.AddToListboxAndScroll("Could not set fallback mic communications device: " + ex4.Message);
+			Log.WriteToLog("SetFallbackCommDevice: " + ex3.Message);
+			FrmMain.fmain.AddToListboxAndScroll("Could not set fallback mic communications device: " + ex3.Message);
 		}
 	}
 
@@ -361,8 +351,7 @@ internal sealed class AudioSwitcher
 				}
 				catch (Exception ex)
 				{
-					Exception ex2 = ex;
-					Log.WriteToLog("Could not set '" + MySettingsProperty.Settings.DefaultCommAudio + "' as default audio communications device: " + ex2.Message);
+					Log.WriteToLog("Could not set '" + MySettingsProperty.Settings.DefaultCommAudio + "' as default audio communications device: " + ex.Message);
 				}
 			}
 			else
@@ -377,9 +366,8 @@ internal sealed class AudioSwitcher
 		}
 		catch (Exception ex3)
 		{
-			Exception ex4 = ex3;
-			Log.WriteToLog("SetFallbackCommDevice: " + ex4.Message);
-			FrmMain.fmain.AddToListboxAndScroll("Could not set fallback audio communications device: " + ex4.Message);
+			Log.WriteToLog("SetFallbackCommDevice: " + ex3.Message);
+			FrmMain.fmain.AddToListboxAndScroll("Could not set fallback audio communications device: " + ex3.Message);
 		}
 	}
 }

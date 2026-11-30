@@ -187,8 +187,7 @@ public class FileDownloader : IDisposable
 		}
 		catch (Exception ex)
 		{
-			Exception error = ex;
-			FileDownloadError?.Invoke(this, new FileDownloadErrorEventArgs(downloadFileNode, error));
+			FileDownloadError?.Invoke(this, new FileDownloadErrorEventArgs(downloadFileNode, ex));
 		}
 		return false;
 	}
@@ -249,8 +248,7 @@ public class FileDownloader : IDisposable
 		}
 		catch (Exception ex)
 		{
-			Exception error = ex;
-			FileDownloadError?.Invoke(this, new FileDownloadErrorEventArgs(downloadFileNode, error));
+			FileDownloadError?.Invoke(this, new FileDownloadErrorEventArgs(downloadFileNode, ex));
 		}
 		finally
 		{

@@ -518,9 +518,8 @@ public class frmHomeless : Form
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("Could save settings: " + ex2.Message);
-			Interaction.MsgBox("Could save settings: " + ex2.Message, MsgBoxStyle.Critical, "Error saving settings");
+			Log.WriteToLog("Could save settings: " + ex.Message);
+			Interaction.MsgBox("Could save settings: " + ex.Message, MsgBoxStyle.Critical, "Error saving settings");
 		}
 	}
 
@@ -562,9 +561,8 @@ public class frmHomeless : Form
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("Could not add music file: " + ex2.Message);
-			Interaction.MsgBox("Could not add music file: " + ex2.Message, MsgBoxStyle.Critical, "Error adding music");
+			Log.WriteToLog("Could not add music file: " + ex.Message);
+			Interaction.MsgBox("Could not add music file: " + ex.Message, MsgBoxStyle.Critical, "Error adding music");
 		}
 	}
 

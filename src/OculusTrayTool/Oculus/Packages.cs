@@ -35,9 +35,8 @@ internal sealed class Packages
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLinkLog("CheckPackage: " + ex2.Message);
-			MyProject.Forms.FrmMain.AddToListboxAndScroll(ex2.Message);
+			Log.WriteToLinkLog("CheckPackage: " + ex.Message);
+			MyProject.Forms.FrmMain.AddToListboxAndScroll(ex.Message);
 		}
 		return num;
 	}
@@ -68,9 +67,8 @@ internal sealed class Packages
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLinkLog("CheckPackage: " + ex2.Message);
-			MyProject.Forms.FrmMain.AddToListboxAndScroll(ex2.Message);
+			Log.WriteToLinkLog("CheckPackage: " + ex.Message);
+			MyProject.Forms.FrmMain.AddToListboxAndScroll(ex.Message);
 		}
 		return "0";
 	}

@@ -34,9 +34,8 @@ internal sealed class Log
 				}
 			}
 		}
-		catch (Exception ex)
+		catch (Exception)
 		{
-			Exception ex2 = ex;
 		}
 	}
 
@@ -62,9 +61,8 @@ internal sealed class Log
 				}
 			}
 		}
-		catch (Exception ex)
+		catch (Exception)
 		{
-			Exception ex2 = ex;
 		}
 	}
 
@@ -90,9 +88,8 @@ internal sealed class Log
 				}
 			}
 		}
-		catch (Exception ex)
+		catch (Exception)
 		{
-			Exception ex2 = ex;
 		}
 	}
 }

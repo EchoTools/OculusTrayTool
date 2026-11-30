@@ -111,8 +111,7 @@ internal sealed class HomeToTray
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("SendHomeToTrayOnMinimize: " + ex2.Message);
+			Log.WriteToLog("SendHomeToTrayOnMinimize: " + ex.Message);
 		}
 	}
 
@@ -140,8 +139,7 @@ internal sealed class HomeToTray
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("SendHomeToTrayOnStart: " + ex2.Message);
+			Log.WriteToLog("SendHomeToTrayOnStart: " + ex.Message);
 		}
 	}
 
@@ -159,8 +157,7 @@ internal sealed class HomeToTray
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("ShowHomeNormal: " + ex2.Message);
+			Log.WriteToLog("ShowHomeNormal: " + ex.Message);
 		}
 	}
 

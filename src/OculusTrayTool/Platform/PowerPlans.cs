@@ -49,11 +49,10 @@ internal sealed class PowerPlans
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			FrmMain.fmain.AddToListboxAndScroll("* Exception in GetActivePowerPlan(): " + ex2.Message);
+			FrmMain.fmain.AddToListboxAndScroll("* Exception in GetActivePowerPlan(): " + ex.Message);
 			MyProject.Forms.FrmMain.hasWarning = true;
-			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
-			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
+			StackTrace stackTrace = new StackTrace(ex, fNeedFileInfo: true);
+			Log.WriteToLog(ex.ToString() + stackTrace.ToString());
 		}
 	}
 
@@ -94,11 +93,10 @@ internal sealed class PowerPlans
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			FrmMain.fmain.AddToListboxAndScroll("* Exception in GetPowerPlans(): " + ex2.Message);
+			FrmMain.fmain.AddToListboxAndScroll("* Exception in GetPowerPlans(): " + ex.Message);
 			MyProject.Forms.FrmMain.hasWarning = true;
-			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
-			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
+			StackTrace stackTrace = new StackTrace(ex, fNeedFileInfo: true);
+			Log.WriteToLog(ex.ToString() + stackTrace.ToString());
 		}
 	}
 
@@ -164,11 +162,10 @@ internal sealed class PowerPlans
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			FrmMain.fmain.AddToListboxAndScroll("* Exception in GetSetUsbSuspend(): " + ex2.Message);
+			FrmMain.fmain.AddToListboxAndScroll("* Exception in GetSetUsbSuspend(): " + ex.Message);
 			MyProject.Forms.FrmMain.hasWarning = true;
-			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
-			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
+			StackTrace stackTrace = new StackTrace(ex, fNeedFileInfo: true);
+			Log.WriteToLog(ex.ToString() + stackTrace.ToString());
 			Control.CheckForIllegalCrossThreadCalls = true;
 		}
 	}
@@ -200,9 +197,8 @@ internal sealed class PowerPlans
 				}
 				GetActivePowerPlan();
 			}
-			catch (Exception ex)
+			catch (Exception)
 			{
-				Exception ex2 = ex;
 				try
 				{
 					Log.WriteToLog("Set Powerplan failed, trying alternate method...");
@@ -214,9 +210,8 @@ internal sealed class PowerPlans
 				}
 				catch (Exception ex3)
 				{
-					Exception ex4 = ex3;
-					StackTrace stackTrace = new StackTrace(ex4, fNeedFileInfo: true);
-					Log.WriteToLog("Set Powerplan failed: " + ex4.ToString() + stackTrace.ToString());
+					StackTrace stackTrace = new StackTrace(ex3, fNeedFileInfo: true);
+					Log.WriteToLog("Set Powerplan failed: " + ex3.ToString() + stackTrace.ToString());
 				}
 			}
 			MySettingsProperty.Settings.PowerPlanCurrent = name;
@@ -225,9 +220,8 @@ internal sealed class PowerPlans
 		}
 		catch (Exception ex5)
 		{
-			Exception ex6 = ex5;
-			StackTrace stackTrace2 = new StackTrace(ex6, fNeedFileInfo: true);
-			Log.WriteToLog("SetActivePowerPlan: " + ex6.ToString() + stackTrace2.ToString());
+			StackTrace stackTrace2 = new StackTrace(ex5, fNeedFileInfo: true);
+			Log.WriteToLog("SetActivePowerPlan: " + ex5.ToString() + stackTrace2.ToString());
 			FrmMain.fmain.PowerPlanTimer.Start();
 		}
 	}
@@ -304,11 +298,10 @@ internal sealed class PowerPlans
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			FrmMain.fmain.AddToListboxAndScroll("* Exception in CheckPowerState(): " + ex2.Message);
+			FrmMain.fmain.AddToListboxAndScroll("* Exception in CheckPowerState(): " + ex.Message);
 			MyProject.Forms.FrmMain.hasWarning = true;
-			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
-			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
+			StackTrace stackTrace = new StackTrace(ex, fNeedFileInfo: true);
+			Log.WriteToLog(ex.ToString() + stackTrace.ToString());
 		}
 	}
 }

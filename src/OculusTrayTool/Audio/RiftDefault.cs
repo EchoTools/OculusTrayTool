@@ -20,8 +20,7 @@ internal sealed class RiftDefault
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("SetRiftDefaultAudioDevice: " + ex2.Message);
+			Log.WriteToLog("SetRiftDefaultAudioDevice: " + ex.Message);
 		}
 	}
 
@@ -36,8 +35,7 @@ internal sealed class RiftDefault
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("SetRiftDefaultMicDevice: " + ex2.Message);
+			Log.WriteToLog("SetRiftDefaultMicDevice: " + ex.Message);
 		}
 	}
 }

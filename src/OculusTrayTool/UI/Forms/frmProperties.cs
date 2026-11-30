@@ -352,8 +352,7 @@ public class frmProperties : Form
 			}
 			catch (Exception ex3)
 			{
-				Exception ex4 = ex3;
-				Interaction.MsgBox(ex4.ToString(), MsgBoxStyle.Exclamation, "JSON validation failed");
+				Interaction.MsgBox(ex3.ToString(), MsgBoxStyle.Exclamation, "JSON validation failed");
 				result = false;
 			}
 		}

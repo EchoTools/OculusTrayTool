@@ -95,9 +95,8 @@ internal class DotNetBarTabcontrol : TabControl
 							});
 						}
 					}
-					catch (Exception ex)
+					catch (Exception)
 					{
-						Exception ex2 = ex;
 						graphics.DrawString(TabPages[i].Text, new Font(Font.FontFamily, Font.Size, FontStyle.Bold), Brushes.DimGray, rectangle, new StringFormat
 						{
 							LineAlignment = StringAlignment.Center,
@@ -142,9 +141,8 @@ internal class DotNetBarTabcontrol : TabControl
 						});
 					}
 				}
-				catch (Exception ex3)
+				catch (Exception)
 				{
-					Exception ex4 = ex3;
 					graphics.DrawString(TabPages[i].Text, Font, Brushes.DimGray, rectangle2, new StringFormat
 					{
 						LineAlignment = StringAlignment.Center,

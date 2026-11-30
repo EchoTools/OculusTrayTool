@@ -143,8 +143,7 @@ public class Steam
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryGetSteamPath: " + ex2.Message);
+			Log.WriteToLog("TryGetSteamPath: " + ex.Message);
 			result = false;
 			goto IL_0088;
 		}
@@ -177,8 +176,7 @@ public class Steam
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryGetInstallPath: " + ex2.Message);
+			Log.WriteToLog("TryGetInstallPath: " + ex.Message);
 			result = false;
 			goto IL_0096;
 		}
@@ -211,8 +209,7 @@ public class Steam
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryGetLibraryPathList: " + ex2.Message);
+			Log.WriteToLog("TryGetLibraryPathList: " + ex.Message);
 			result = false;
 			goto IL_00d4;
 		}
@@ -243,8 +240,7 @@ public class Steam
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryGetLibraryPathDictionary: " + ex2.Message);
+			Log.WriteToLog("TryGetLibraryPathDictionary: " + ex.Message);
 			result = false;
 			goto IL_00cb;
 		}
@@ -282,8 +278,7 @@ public class Steam
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryDisableSafeMode: " + ex2.Message);
+			Log.WriteToLog("TryDisableSafeMode: " + ex.Message);
 			result = false;
 			goto IL_00c3;
 		}
@@ -324,8 +319,7 @@ public class Steam
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryGetAppIdList: " + ex2.Message);
+			Log.WriteToLog("TryGetAppIdList: " + ex.Message);
 			result2 = false;
 			goto IL_0101;
 		}
@@ -359,8 +353,7 @@ public class Steam
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryCopyACFFiles: " + ex2.Message);
+			Log.WriteToLog("TryCopyACFFiles: " + ex.Message);
 			result = false;
 			goto IL_00d3;
 		}
@@ -392,8 +385,7 @@ public class Steam
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryCheckACFFiles: " + ex2.Message);
+			Log.WriteToLog("TryCheckACFFiles: " + ex.Message);
 			result = false;
 			goto IL_00a7;
 		}
@@ -416,8 +408,7 @@ public class Steam
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryGetSteamACFJson: " + ex2.Message);
+			Log.WriteToLog("TryGetSteamACFJson: " + ex.Message);
 			result = false;
 			goto IL_0075;
 		}
@@ -447,8 +438,7 @@ public class Steam
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryGetSteamACFJson: " + ex2.Message);
+			Log.WriteToLog("TryGetSteamACFJson: " + ex.Message);
 			result = false;
 			goto IL_006d;
 		}
@@ -482,8 +472,7 @@ public class Steam
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryGetOpenVRPathsEntry: " + ex2.Message);
+			Log.WriteToLog("TryGetOpenVRPathsEntry: " + ex.Message);
 			result = false;
 			goto IL_00bf;
 		}
@@ -523,8 +512,7 @@ public class Steam
 			}
 			catch (Exception ex)
 			{
-				Exception ex2 = ex;
-				Log.WriteToLog("TryGetVRManifest: " + ex2.Message);
+				Log.WriteToLog("TryGetVRManifest: " + ex.Message);
 				result = false;
 				goto IL_0138;
 			}
@@ -554,8 +542,7 @@ public class Steam
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryGetAppDetails: " + ex2.Message);
+			Log.WriteToLog("TryGetAppDetails: " + ex.Message);
 		}
 	}
 
@@ -590,8 +577,7 @@ public class Steam
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryGetAppInfo: " + ex2.Message);
+			Log.WriteToLog("TryGetAppInfo: " + ex.Message);
 			result = false;
 			goto IL_012c;
 		}
@@ -632,8 +618,7 @@ public class Steam
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryGetAppLaunchInfo: " + ex2.Message);
+			Log.WriteToLog("TryGetAppLaunchInfo: " + ex.Message);
 			result = false;
 			goto IL_0152;
 		}
@@ -729,8 +714,7 @@ public class Steam
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryGetAppInfo: " + ex2.Message);
+			Log.WriteToLog("TryGetAppInfo: " + ex.Message);
 			result = false;
 			goto IL_033f;
 		}
@@ -756,8 +740,7 @@ public class Steam
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TrySaveAppInfoJson: " + ex2.Message);
+			Log.WriteToLog("TrySaveAppInfoJson: " + ex.Message);
 			result = false;
 			goto IL_0057;
 		}
@@ -819,8 +802,7 @@ public class Steam
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryReadAppInfo: " + ex2.Message);
+			Log.WriteToLog("TryReadAppInfo: " + ex.Message);
 			result = false;
 			goto IL_0227;
 		}
@@ -1010,8 +992,7 @@ public class Steam
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryDownloadFile: " + ex2.Message);
+			Log.WriteToLog("TryDownloadFile: " + ex.Message);
 		}
 		return false;
 	}
@@ -1053,8 +1034,7 @@ public class Steam
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryDownloadFileAsync: " + ex2.Message);
+			Log.WriteToLog("TryDownloadFileAsync: " + ex.Message);
 		}
 		return false;
 	}
@@ -1089,8 +1069,7 @@ public class Steam
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryDownloadAppList: " + ex2.Message);
+			Log.WriteToLog("TryDownloadAppList: " + ex.Message);
 		}
 		return false;
 	}
@@ -1110,8 +1089,7 @@ public class Steam
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryDownloadAppDetails: " + ex2.Message);
+			Log.WriteToLog("TryDownloadAppDetails: " + ex.Message);
 		}
 		return false;
 	}
@@ -1131,8 +1109,7 @@ public class Steam
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryLaunchApp: " + ex2.Message);
+			Log.WriteToLog("TryLaunchApp: " + ex.Message);
 			result = false;
 			goto IL_00a2;
 		}
@@ -1171,8 +1148,7 @@ public class Steam
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryInstallDriver: " + ex2.Message);
+			Log.WriteToLog("TryInstallDriver: " + ex.Message);
 			result = false;
 			goto IL_00f0;
 		}
@@ -1196,8 +1172,7 @@ public class Steam
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryGetOpenVRPathsFileName: " + ex2.Message);
+			Log.WriteToLog("TryGetOpenVRPathsFileName: " + ex.Message);
 			result = false;
 			goto IL_0063;
 		}
@@ -1229,8 +1204,7 @@ public class Steam
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryUninstall: " + ex2.Message);
+			Log.WriteToLog("TryUninstall: " + ex.Message);
 			result = false;
 			goto IL_0094;
 		}
@@ -1263,8 +1237,7 @@ public class Steam
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("IsDriverInstalled: " + ex2.Message);
+			Log.WriteToLog("IsDriverInstalled: " + ex.Message);
 			result = false;
 			goto IL_0091;
 		}

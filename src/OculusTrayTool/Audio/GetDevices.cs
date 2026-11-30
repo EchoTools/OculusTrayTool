@@ -89,8 +89,7 @@ internal sealed class GetDevices
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("GetAllAudioDevices: " + ex2.Message);
+			Log.WriteToLog("GetAllAudioDevices: " + ex.Message);
 		}
 	}
 
@@ -165,8 +164,7 @@ internal sealed class GetDevices
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			if (Operators.CompareString(ex2.HResult.ToString(), "-2147023728", TextCompare: false) == 0)
+			if (Operators.CompareString(ex.HResult.ToString(), "-2147023728", TextCompare: false) == 0)
 			{
 				Log.WriteToLog("No microphone devices found!");
 				FrmMain.fmain.AddToListboxAndScroll("No microphone devices found!");
@@ -177,7 +175,7 @@ internal sealed class GetDevices
 			}
 			else
 			{
-				Log.WriteToLog("GetAllMicDevices: " + ex2.Message + " (" + ex2.HResult + ")");
+				Log.WriteToLog("GetAllMicDevices: " + ex.Message + " (" + ex.HResult + ")");
 			}
 		}
 	}
@@ -192,8 +190,7 @@ internal sealed class GetDevices
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("GetDefaultMicDevice: " + ex2.Message);
+			Log.WriteToLog("GetDefaultMicDevice: " + ex.Message);
 			result = "";
 		}
 		return result;
@@ -209,8 +206,7 @@ internal sealed class GetDevices
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("GetDefaultMicDeviceName: " + ex2.Message);
+			Log.WriteToLog("GetDefaultMicDeviceName: " + ex.Message);
 			result = "";
 		}
 		return result;
@@ -226,8 +222,7 @@ internal sealed class GetDevices
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("GetDefaultAudioDevice: " + ex2.Message);
+			Log.WriteToLog("GetDefaultAudioDevice: " + ex.Message);
 			result = "";
 		}
 		return result;
@@ -243,8 +238,7 @@ internal sealed class GetDevices
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("GetDefaultAudioDeviceName: " + ex2.Message);
+			Log.WriteToLog("GetDefaultAudioDeviceName: " + ex.Message);
 			result = "";
 		}
 		return result;
@@ -260,8 +254,7 @@ internal sealed class GetDevices
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("GetDefaultAudioCommDevice: " + ex2.Message);
+			Log.WriteToLog("GetDefaultAudioCommDevice: " + ex.Message);
 			result = "";
 		}
 		return result;
@@ -277,8 +270,7 @@ internal sealed class GetDevices
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("GetDefaultAudioCommDeviceName: " + ex2.Message);
+			Log.WriteToLog("GetDefaultAudioCommDeviceName: " + ex.Message);
 			result = "";
 		}
 		return result;
@@ -294,8 +286,7 @@ internal sealed class GetDevices
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("GetDefaultMiCommDevice: " + ex2.Message);
+			Log.WriteToLog("GetDefaultMiCommDevice: " + ex.Message);
 			result = "";
 		}
 		return result;
@@ -311,8 +302,7 @@ internal sealed class GetDevices
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("GetDefaultMiCommDeviceName: " + ex2.Message);
+			Log.WriteToLog("GetDefaultMiCommDeviceName: " + ex.Message);
 			result = "";
 		}
 		return result;

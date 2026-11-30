@@ -1297,10 +1297,9 @@ public class frmLibrary : Form
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("Failed to open database copy: " + ex2.Message);
-			Interaction.MsgBox("Failed to open database copy: " + ex2.Message, MsgBoxStyle.Critical, "Error opening database");
-			FrmMain.fmain.AddToListboxAndScroll("Failed to open database copy: " + ex2.Message);
+			Log.WriteToLog("Failed to open database copy: " + ex.Message);
+			Interaction.MsgBox("Failed to open database copy: " + ex.Message, MsgBoxStyle.Critical, "Error opening database");
+			FrmMain.fmain.AddToListboxAndScroll("Failed to open database copy: " + ex.Message);
 			MyProject.Forms.FrmMain.hasError = true;
 			return;
 		}
@@ -1357,9 +1356,8 @@ public class frmLibrary : Form
 			}
 			catch (Exception ex3)
 			{
-				Exception ex4 = ex3;
-				Log.WriteToLog("Failed to read database entry for appId '" + text4 + "': " + ex4.Message);
-				FrmMain.fmain.AddToListboxAndScroll("Failed to read database entry for appId '" + text4 + "': " + ex4.Message);
+				Log.WriteToLog("Failed to read database entry for appId '" + text4 + "': " + ex3.Message);
+				FrmMain.fmain.AddToListboxAndScroll("Failed to read database entry for appId '" + text4 + "': " + ex3.Message);
 				MyProject.Forms.FrmMain.hasError = true;
 				return;
 			}
@@ -2242,8 +2240,7 @@ public class frmLibrary : Form
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("AddThirdPartyGameToLibrary: " + ex2.Message);
+			Log.WriteToLog("AddThirdPartyGameToLibrary: " + ex.Message);
 		}
 	}
 
@@ -2670,8 +2667,7 @@ public class frmLibrary : Form
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("LaunchApp(): " + ex2.Message);
+			Log.WriteToLog("LaunchApp(): " + ex.Message);
 		}
 	}
 
@@ -2780,8 +2776,7 @@ public class frmLibrary : Form
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("ApplyProfile(): " + ex2.Message);
+			Log.WriteToLog("ApplyProfile(): " + ex.Message);
 		}
 	}
 
@@ -2822,8 +2817,7 @@ public class frmLibrary : Form
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("GetAppInfo(): " + ex2.Message);
+			Log.WriteToLog("GetAppInfo(): " + ex.Message);
 		}
 		return result;
 	}
@@ -2861,9 +2855,8 @@ public class frmLibrary : Form
 				PicturePlay.Visible = false;
 			}
 		}
-		catch (Exception ex)
+		catch (Exception)
 		{
-			Exception ex2 = ex;
 		}
 	}
 
@@ -3126,8 +3119,7 @@ public class frmLibrary : Form
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("Could not edit profile: " + ex2.Message);
+			Log.WriteToLog("Could not edit profile: " + ex.Message);
 		}
 	}
 
@@ -3155,9 +3147,8 @@ public class frmLibrary : Form
 		{
 			icons.Images.Add(name, img);
 		}
-		catch (Exception ex)
+		catch (Exception)
 		{
-			Exception ex2 = ex;
 		}
 	}
 
@@ -3218,9 +3209,8 @@ public class frmLibrary : Form
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("Exception occurred when copying files: " + ex2.Message);
-			Interaction.MsgBox("Exception occurred when copying files: " + ex2.Message);
+			Log.WriteToLog("Exception occurred when copying files: " + ex.Message);
+			Interaction.MsgBox("Exception occurred when copying files: " + ex.Message);
 			return;
 		}
 		CreateManifest(text.Replace("_assets", ""), "SteamVR", MyProject.Forms.FrmMain.steamvr + "SteamVR.bat", MyProject.Forms.FrmMain.steamvr + "SteamVR.bat", MyProject.Forms.FrmMain.OculusPath + "\\CoreData\\Manifests");
@@ -3316,10 +3306,9 @@ public class frmLibrary : Form
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("Failed to delete database copy: " + ex2.Message);
-			Interaction.MsgBox("Failed to delete database copy: " + ex2.Message);
-			FrmMain.fmain.AddToListboxAndScroll("Failed to delete database copy: " + ex2.Message);
+			Log.WriteToLog("Failed to delete database copy: " + ex.Message);
+			Interaction.MsgBox("Failed to delete database copy: " + ex.Message);
+			FrmMain.fmain.AddToListboxAndScroll("Failed to delete database copy: " + ex.Message);
 			MyProject.Forms.FrmMain.hasError = true;
 			return;
 		}
@@ -3339,10 +3328,9 @@ public class frmLibrary : Form
 			}
 			catch (Exception ex3)
 			{
-				Exception ex4 = ex3;
-				Log.WriteToLog("Failed to create database copy: " + ex4.Message);
-				Interaction.MsgBox("Failed to create database copy: " + ex4.Message, MsgBoxStyle.Critical, "Error copying database");
-				FrmMain.fmain.AddToListboxAndScroll("Failed to create database copy: " + ex4.Message);
+				Log.WriteToLog("Failed to create database copy: " + ex3.Message);
+				Interaction.MsgBox("Failed to create database copy: " + ex3.Message, MsgBoxStyle.Critical, "Error copying database");
+				FrmMain.fmain.AddToListboxAndScroll("Failed to create database copy: " + ex3.Message);
 				MyProject.Forms.FrmMain.hasError = true;
 				return;
 			}

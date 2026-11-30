@@ -73,8 +73,7 @@ internal sealed class GetGames
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("GetSteamGames: " + ex2.Message);
+			Log.WriteToLog("GetSteamGames: " + ex.Message);
 		}
 	}
 
@@ -210,9 +209,8 @@ internal sealed class GetGames
 					}
 					catch (Exception ex)
 					{
-						Exception ex2 = ex;
-						Log.WriteToLog("GetThirdPartyApps:  -> Failed to read database entry for appId '" + text3 + "': " + ex2.Message);
-						FrmMain.fmain.AddToListboxAndScroll("Failed to read database entry for appId '" + text3 + "': " + ex2.Message);
+						Log.WriteToLog("GetThirdPartyApps:  -> Failed to read database entry for appId '" + text3 + "': " + ex.Message);
+						FrmMain.fmain.AddToListboxAndScroll("Failed to read database entry for appId '" + text3 + "': " + ex.Message);
 						continue;
 					}
 					if (!MyProject.Forms.FrmMain.includedApps.Contains(text2) && stringBuilder.ToString().Contains("FLAT"))
@@ -282,8 +280,7 @@ internal sealed class GetGames
 			}
 			catch (Exception ex3)
 			{
-				Exception ex4 = ex3;
-				Log.WriteToLog("GetThirdPartyApps: Failed to open manifest file: " + ex4.Message);
+				Log.WriteToLog("GetThirdPartyApps: Failed to open manifest file: " + ex3.Message);
 			}
 		}
 	}
@@ -400,10 +397,9 @@ internal sealed class GetGames
 			}
 			catch (Exception ex)
 			{
-				Exception ex2 = ex;
-				Log.WriteToLog("GetApps: Failed to open database copy: " + ex2.Message);
-				Interaction.MsgBox("Failed to open database copy: " + ex2.Message, MsgBoxStyle.Critical, "Error opening database");
-				FrmMain.fmain.AddToListboxAndScroll("Failed to open database copy: " + ex2.Message);
+				Log.WriteToLog("GetApps: Failed to open database copy: " + ex.Message);
+				Interaction.MsgBox("Failed to open database copy: " + ex.Message, MsgBoxStyle.Critical, "Error opening database");
+				FrmMain.fmain.AddToListboxAndScroll("Failed to open database copy: " + ex.Message);
 				MyProject.Forms.FrmMain.hasError = true;
 				return;
 			}
@@ -470,9 +466,8 @@ internal sealed class GetGames
 					}
 					catch (Exception ex3)
 					{
-						Exception ex4 = ex3;
-						Log.WriteToLog("GetApps:  -> Failed to read database entry for appId '" + text5 + "': " + ex4.Message);
-						FrmMain.fmain.AddToListboxAndScroll("Failed to read database entry for appId '" + text5 + "': " + ex4.Message);
+						Log.WriteToLog("GetApps:  -> Failed to read database entry for appId '" + text5 + "': " + ex3.Message);
+						FrmMain.fmain.AddToListboxAndScroll("Failed to read database entry for appId '" + text5 + "': " + ex3.Message);
 						MyProject.Forms.FrmMain.hasError = true;
 						return;
 					}
@@ -570,8 +565,7 @@ internal sealed class GetGames
 				}
 				catch (Exception ex5)
 				{
-					Exception ex6 = ex5;
-					Log.WriteToLog("GetApps:  -> Failed to open manifest file: " + ex6.Message);
+					Log.WriteToLog("GetApps:  -> Failed to open manifest file: " + ex5.Message);
 				}
 			}
 			sQLiteCommand.Dispose();
@@ -583,8 +577,7 @@ internal sealed class GetGames
 		}
 		catch (Exception ex7)
 		{
-			Exception ex8 = ex7;
-			Log.WriteToLog("GetApps: " + ex8.Message);
+			Log.WriteToLog("GetApps: " + ex7.Message);
 		}
 	}
 

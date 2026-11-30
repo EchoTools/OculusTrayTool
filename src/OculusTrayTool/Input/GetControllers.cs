@@ -97,8 +97,7 @@ internal sealed class GetControllers
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("CaptureSelectedButton(): " + ex2.Message);
+			Log.WriteToLog("CaptureSelectedButton(): " + ex.Message);
 		}
 	}
 
@@ -204,9 +203,8 @@ internal sealed class GetControllers
 				Thread.Sleep(100);
 			}
 		}
-		catch (Exception ex)
+		catch (Exception)
 		{
-			Exception ex2 = ex;
 		}
 	}
 }

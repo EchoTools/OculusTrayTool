@@ -98,8 +98,7 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryGetOculusPath: " + ex2.Message);
+			Log.WriteToLog("TryGetOculusPath: " + ex.Message);
 			result = false;
 			goto IL_0094;
 		}
@@ -129,8 +128,7 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryGetExplorerUserSid: " + ex2.Message);
+			Log.WriteToLog("TryGetExplorerUserSid: " + ex.Message);
 			result = false;
 			goto IL_0094;
 		}
@@ -186,8 +184,7 @@ public class Oculus
 			}
 			catch (Exception ex)
 			{
-				Exception ex2 = ex;
-				Log.WriteToLog("TryGetOculusSoftwarePathList: " + ex2.Message);
+				Log.WriteToLog("TryGetOculusSoftwarePathList: " + ex.Message);
 				result = false;
 				goto IL_01bb;
 			}
@@ -247,8 +244,7 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryGetManifestFileNameAndAssetFolderList: " + ex2.Message);
+			Log.WriteToLog("TryGetManifestFileNameAndAssetFolderList: " + ex.Message);
 			result = false;
 			goto IL_0191;
 		}
@@ -290,8 +286,7 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryGetManifestFileNameAndAssetFolderList: " + ex2.Message);
+			Log.WriteToLog("TryGetManifestFileNameAndAssetFolderList: " + ex.Message);
 			result = false;
 			goto IL_0139;
 		}
@@ -344,8 +339,7 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryCreateManifest: " + ex2.Message);
+			Log.WriteToLog("TryCreateManifest: " + ex.Message);
 			result = false;
 			goto IL_0218;
 		}
@@ -428,8 +422,7 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryCreateAssetManifest: " + ex2.Message);
+			Log.WriteToLog("TryCreateAssetManifest: " + ex.Message);
 			result = false;
 			goto IL_03e4;
 		}
@@ -450,8 +443,7 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryExtractExeIcon: " + ex2.Message);
+			Log.WriteToLog("TryExtractExeIcon: " + ex.Message);
 			result = false;
 			goto IL_0069;
 		}
@@ -542,8 +534,7 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryGetApps: " + ex2.Message);
+			Log.WriteToLog("TryGetApps: " + ex.Message);
 			result = false;
 			goto IL_0146;
 		}
@@ -611,9 +602,8 @@ public class Oculus
 						}
 					}
 				}
-				catch (Exception ex)
+				catch (Exception)
 				{
-					Exception ex2 = ex;
 					result2 = false;
 					goto IL_0424;
 				}
@@ -654,9 +644,8 @@ public class Oculus
 				}
 			}
 		}
-		catch (Exception ex3)
+		catch (Exception)
 		{
-			Exception ex4 = ex3;
 			result2 = false;
 			goto IL_0424;
 		}
@@ -751,9 +740,8 @@ public class Oculus
 						}
 					}
 				}
-				catch (Exception ex)
+				catch (Exception)
 				{
-					Exception ex2 = ex;
 					result = false;
 					goto IL_04a5;
 				}
@@ -788,9 +776,8 @@ public class Oculus
 						using SQLiteDataReader sQLiteDataReader2 = sQLiteCommand.ExecuteReader();
 						flag2 = sQLiteDataReader2.HasRows;
 					}
-					catch (Exception ex3)
+					catch (Exception)
 					{
-						Exception ex4 = ex3;
 					}
 					finally
 					{
@@ -802,9 +789,8 @@ public class Oculus
 				appList.Add(item);
 			}
 		}
-		catch (Exception ex5)
+		catch (Exception)
 		{
-			Exception ex6 = ex5;
 			result = false;
 			goto IL_04a5;
 		}
@@ -844,8 +830,7 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryStartOculusService: " + ex2.Message);
+			Log.WriteToLog("TryStartOculusService: " + ex.Message);
 			result = false;
 			goto IL_00b2;
 		}
@@ -872,8 +857,7 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryStopOculusService: " + ex2.Message);
+			Log.WriteToLog("TryStopOculusService: " + ex.Message);
 			result = false;
 			goto IL_00b2;
 		}
@@ -893,8 +877,7 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryRestartOculusService: " + ex2.Message);
+			Log.WriteToLog("TryRestartOculusService: " + ex.Message);
 			result = false;
 			goto IL_003e;
 		}
@@ -919,8 +902,7 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryLaunchHome: " + ex2.Message);
+			Log.WriteToLog("TryLaunchHome: " + ex.Message);
 			result = false;
 			goto IL_0092;
 		}
@@ -940,8 +922,7 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("IsHomeRunning: " + ex2.Message);
+			Log.WriteToLog("IsHomeRunning: " + ex.Message);
 		}
 		return result;
 	}
@@ -969,8 +950,7 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TrySendHomeMinimized: " + ex2.Message);
+			Log.WriteToLog("TrySendHomeMinimized: " + ex.Message);
 		}
 		return false;
 	}
@@ -997,8 +977,7 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TrySendHomeToTray: " + ex2.Message);
+			Log.WriteToLog("TrySendHomeToTray: " + ex.Message);
 		}
 		return false;
 	}
@@ -1023,8 +1002,7 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryRestoreHome: " + ex2.Message);
+			Log.WriteToLog("TryRestoreHome: " + ex.Message);
 			result = false;
 			goto IL_0093;
 		}
@@ -1056,8 +1034,7 @@ public class Oculus
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryCopyAppDatabase: " + ex2.Message);
+			Log.WriteToLog("TryCopyAppDatabase: " + ex.Message);
 			result = false;
 			goto IL_007d;
 		}

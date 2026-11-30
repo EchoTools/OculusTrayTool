@@ -1238,8 +1238,7 @@ public class frmImportSteamApps : Form
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog(ex2.Message);
+			Log.WriteToLog(ex.Message);
 		}
 	}
 
@@ -1371,8 +1370,7 @@ public class frmImportSteamApps : Form
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("ImportSelectedApps: " + ex2.Message);
+			Log.WriteToLog("ImportSelectedApps: " + ex.Message);
 		}
 	}
 
@@ -1395,8 +1393,7 @@ public class frmImportSteamApps : Form
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("RemoveSelectedApps: " + ex2.Message);
+			Log.WriteToLog("RemoveSelectedApps: " + ex.Message);
 		}
 	}
 
@@ -1491,8 +1488,7 @@ public class frmImportSteamApps : Form
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("DownloadSelectedAssets: " + ex2.Message);
+			Log.WriteToLog("DownloadSelectedAssets: " + ex.Message);
 		}
 	}
 
@@ -1519,8 +1515,7 @@ public class frmImportSteamApps : Form
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryGetSelectedSteamList: " + ex2.Message);
+			Log.WriteToLog("TryGetSelectedSteamList: " + ex.Message);
 			result = false;
 		}
 		return result;
@@ -1539,8 +1534,7 @@ public class frmImportSteamApps : Form
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("Could not launch app: " + ex2.Message);
+			Log.WriteToLog("Could not launch app: " + ex.Message);
 		}
 	}
 
@@ -1600,8 +1594,7 @@ public class frmImportSteamApps : Form
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("TryRemoveApp: " + ex2.Message);
+			Log.WriteToLog("TryRemoveApp: " + ex.Message);
 		}
 		return result;
 	}

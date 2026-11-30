@@ -383,12 +383,11 @@ internal sealed class MigrateSettings
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			FrmMain.fmain.AddToListboxAndScroll("Error migrating configurarion parameters: " + ex2.Message);
+			FrmMain.fmain.AddToListboxAndScroll("Error migrating configurarion parameters: " + ex.Message);
 			MyProject.Forms.FrmMain.hasError = true;
-			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
-			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
-			Log.WriteToMigrateLog(ex2.ToString() + stackTrace.ToString());
+			StackTrace stackTrace = new StackTrace(ex, fNeedFileInfo: true);
+			Log.WriteToLog(ex.ToString() + stackTrace.ToString());
+			Log.WriteToMigrateLog(ex.ToString() + stackTrace.ToString());
 		}
 	}
 
@@ -428,12 +427,11 @@ internal sealed class MigrateSettings
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			FrmMain.fmain.AddToListboxAndScroll("Error: GetOldProfiles: " + ex2.Message);
+			FrmMain.fmain.AddToListboxAndScroll("Error: GetOldProfiles: " + ex.Message);
 			MyProject.Forms.FrmMain.hasError = true;
-			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
-			Log.WriteToLog("GetOldProfiles: " + ex2.ToString() + stackTrace.ToString());
-			Log.WriteToMigrateLog("GetOldProfiles: " + ex2.ToString() + stackTrace.ToString());
+			StackTrace stackTrace = new StackTrace(ex, fNeedFileInfo: true);
+			Log.WriteToLog("GetOldProfiles: " + ex.ToString() + stackTrace.ToString());
+			Log.WriteToMigrateLog("GetOldProfiles: " + ex.ToString() + stackTrace.ToString());
 		}
 		finally
 		{
@@ -520,9 +518,8 @@ internal sealed class MigrateSettings
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("MigrateThirdPartyApps: " + ex2.Message);
-			Log.WriteToMigrateLog("MigrateThirdPartyApps: " + ex2.Message);
+			Log.WriteToLog("MigrateThirdPartyApps: " + ex.Message);
+			Log.WriteToMigrateLog("MigrateThirdPartyApps: " + ex.Message);
 		}
 	}
 
@@ -548,10 +545,9 @@ internal sealed class MigrateSettings
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToMigrateLog("Failed to create database copy: " + ex2.Message);
-			Interaction.MsgBox("Failed to create database copy: " + ex2.Message, MsgBoxStyle.Critical, "Error copying database");
-			FrmMain.fmain.AddToListboxAndScroll("Failed to create database copy: " + ex2.Message);
+			Log.WriteToMigrateLog("Failed to create database copy: " + ex.Message);
+			Interaction.MsgBox("Failed to create database copy: " + ex.Message, MsgBoxStyle.Critical, "Error copying database");
+			FrmMain.fmain.AddToListboxAndScroll("Failed to create database copy: " + ex.Message);
 			MyProject.Forms.FrmMain.hasError = true;
 			return;
 		}
@@ -569,11 +565,10 @@ internal sealed class MigrateSettings
 		}
 		catch (Exception ex3)
 		{
-			Exception ex4 = ex3;
-			Log.WriteToLog("Failed to open database copy: " + ex4.Message);
-			Log.WriteToMigrateLog("Failed to open database copy: " + ex4.Message);
-			Interaction.MsgBox("Failed to open database copy: " + ex4.Message, MsgBoxStyle.Critical, "Error opening database");
-			FrmMain.fmain.AddToListboxAndScroll("Failed to open database copy: " + ex4.Message);
+			Log.WriteToLog("Failed to open database copy: " + ex3.Message);
+			Log.WriteToMigrateLog("Failed to open database copy: " + ex3.Message);
+			Interaction.MsgBox("Failed to open database copy: " + ex3.Message, MsgBoxStyle.Critical, "Error opening database");
+			FrmMain.fmain.AddToListboxAndScroll("Failed to open database copy: " + ex3.Message);
 			MyProject.Forms.FrmMain.hasError = true;
 			return;
 		}
@@ -629,11 +624,10 @@ internal sealed class MigrateSettings
 					}
 					catch (Exception ex5)
 					{
-						Exception ex6 = ex5;
-						Log.WriteToLog("Failed to read database entry for appId '" + text2 + "': " + ex6.Message);
-						Log.WriteToMigrateLog("Failed to read database entry for appId '" + text2 + "': " + ex6.Message);
-						Interaction.MsgBox("Failed to read database entry for appId '" + text2 + "': " + ex6.Message, MsgBoxStyle.Critical, "Error reading database");
-						FrmMain.fmain.AddToListboxAndScroll("Failed to read database entry for appId '" + text2 + "': " + ex6.Message);
+						Log.WriteToLog("Failed to read database entry for appId '" + text2 + "': " + ex5.Message);
+						Log.WriteToMigrateLog("Failed to read database entry for appId '" + text2 + "': " + ex5.Message);
+						Interaction.MsgBox("Failed to read database entry for appId '" + text2 + "': " + ex5.Message, MsgBoxStyle.Critical, "Error reading database");
+						FrmMain.fmain.AddToListboxAndScroll("Failed to read database entry for appId '" + text2 + "': " + ex5.Message);
 						MyProject.Forms.FrmMain.hasError = true;
 						return;
 					}
@@ -675,11 +669,10 @@ internal sealed class MigrateSettings
 		}
 		catch (Exception ex7)
 		{
-			Exception ex8 = ex7;
-			Log.WriteToLog("Failed to open manifest file: " + ex8.Message);
-			Log.WriteToMigrateLog("Failed to open manifest file: " + ex8.Message);
-			Interaction.MsgBox("Failed to open manifest file: " + ex8.Message, MsgBoxStyle.Critical, "Error reading mainfest");
-			FrmMain.fmain.AddToListboxAndScroll("Failed to open manifest file: " + ex8.Message);
+			Log.WriteToLog("Failed to open manifest file: " + ex7.Message);
+			Log.WriteToMigrateLog("Failed to open manifest file: " + ex7.Message);
+			Interaction.MsgBox("Failed to open manifest file: " + ex7.Message, MsgBoxStyle.Critical, "Error reading mainfest");
+			FrmMain.fmain.AddToListboxAndScroll("Failed to open manifest file: " + ex7.Message);
 			MyProject.Forms.FrmMain.hasError = true;
 			sQLiteCommand.Dispose();
 			sQLiteConnection.Close();

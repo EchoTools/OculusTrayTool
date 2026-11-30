@@ -60,10 +60,9 @@ internal sealed class RunCommand
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
 			try
 			{
-				Log.WriteToLog("Set SuperSampling: Failed: " + ex2.Message);
+				Log.WriteToLog("Set SuperSampling: Failed: " + ex.Message);
 				Log.WriteToLog("Set SuperSampling: Re-trying...");
 				if (MySettingsProperty.Settings.DbgToolMethod == 1)
 				{
@@ -81,11 +80,10 @@ internal sealed class RunCommand
 			}
 			catch (Exception ex3)
 			{
-				Exception ex4 = ex3;
-				Log.WriteToLog("Set SuperSampling: Failed: " + ex4.Message);
-				StackTrace stackTrace = new StackTrace(ex4, fNeedFileInfo: true);
-				Log.WriteToLog(ex4.ToString() + stackTrace.ToString());
-				FrmMain.fmain.AddToListboxAndScroll("* " + ex4.Message);
+				Log.WriteToLog("Set SuperSampling: Failed: " + ex3.Message);
+				StackTrace stackTrace = new StackTrace(ex3, fNeedFileInfo: true);
+				Log.WriteToLog(ex3.ToString() + stackTrace.ToString());
+				FrmMain.fmain.AddToListboxAndScroll("* " + ex3.Message);
 			}
 		}
 	}
@@ -121,10 +119,9 @@ internal sealed class RunCommand
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
 			try
 			{
-				Log.WriteToLog("Set Info Overlay: Failed: " + ex2.Message);
+				Log.WriteToLog("Set Info Overlay: Failed: " + ex.Message);
 				Log.WriteToLog("Set Info Overlay: Re-trying...");
 				if (MySettingsProperty.Settings.DbgToolMethod == 1)
 				{
@@ -142,11 +139,10 @@ internal sealed class RunCommand
 			}
 			catch (Exception ex3)
 			{
-				Exception ex4 = ex3;
-				Log.WriteToLog("Warning: Set Info Overlay: " + ex4.Message);
-				StackTrace stackTrace = new StackTrace(ex4, fNeedFileInfo: true);
-				Log.WriteToLog(ex4.ToString() + stackTrace.ToString());
-				FrmMain.fmain.AddToListboxAndScroll("* " + ex4.Message);
+				Log.WriteToLog("Warning: Set Info Overlay: " + ex3.Message);
+				StackTrace stackTrace = new StackTrace(ex3, fNeedFileInfo: true);
+				Log.WriteToLog(ex3.ToString() + stackTrace.ToString());
+				FrmMain.fmain.AddToListboxAndScroll("* " + ex3.Message);
 			}
 		}
 	}
@@ -182,10 +178,9 @@ internal sealed class RunCommand
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
 			try
 			{
-				Log.WriteToLog("Set ASW: Failed: " + ex2.Message);
+				Log.WriteToLog("Set ASW: Failed: " + ex.Message);
 				Log.WriteToLog("Set ASW: Re-trying...");
 				if (MySettingsProperty.Settings.DbgToolMethod == 1)
 				{
@@ -203,11 +198,10 @@ internal sealed class RunCommand
 			}
 			catch (Exception ex3)
 			{
-				Exception ex4 = ex3;
-				Log.WriteToLog("Set ASW: Failed: " + ex4.Message);
-				StackTrace stackTrace = new StackTrace(ex4, fNeedFileInfo: true);
-				Log.WriteToLog(ex4.ToString() + stackTrace.ToString());
-				FrmMain.fmain.AddToListboxAndScroll("* " + ex4.Message);
+				Log.WriteToLog("Set ASW: Failed: " + ex3.Message);
+				StackTrace stackTrace = new StackTrace(ex3, fNeedFileInfo: true);
+				Log.WriteToLog(ex3.ToString() + stackTrace.ToString());
+				FrmMain.fmain.AddToListboxAndScroll("* " + ex3.Message);
 			}
 		}
 	}
@@ -306,11 +300,10 @@ internal sealed class RunCommand
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("Set GPU Scaling: Failed: " + ex2.Message);
-			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
-			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
-			FrmMain.fmain.AddToListboxAndScroll("* " + ex2.Message);
+			Log.WriteToLog("Set GPU Scaling: Failed: " + ex.Message);
+			StackTrace stackTrace = new StackTrace(ex, fNeedFileInfo: true);
+			Log.WriteToLog(ex.ToString() + stackTrace.ToString());
+			FrmMain.fmain.AddToListboxAndScroll("* " + ex.Message);
 		}
 	}
 
@@ -354,11 +347,10 @@ internal sealed class RunCommand
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("Setting force-mip-gen-on-all-layers: " + ex2.Message);
-			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
-			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
-			FrmMain.fmain.AddToListboxAndScroll("* " + ex2.Message);
+			Log.WriteToLog("Setting force-mip-gen-on-all-layers: " + ex.Message);
+			StackTrace stackTrace = new StackTrace(ex, fNeedFileInfo: true);
+			Log.WriteToLog(ex.ToString() + stackTrace.ToString());
+			FrmMain.fmain.AddToListboxAndScroll("* " + ex.Message);
 		}
 	}
 
@@ -402,11 +394,10 @@ internal sealed class RunCommand
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("Setting offset-mip-bias-on-all-layers: " + ex2.Message);
-			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
-			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
-			FrmMain.fmain.AddToListboxAndScroll("* " + ex2.Message);
+			Log.WriteToLog("Setting offset-mip-bias-on-all-layers: " + ex.Message);
+			StackTrace stackTrace = new StackTrace(ex, fNeedFileInfo: true);
+			Log.WriteToLog(ex.ToString() + stackTrace.ToString());
+			FrmMain.fmain.AddToListboxAndScroll("* " + ex.Message);
 		}
 	}
 
@@ -445,11 +436,10 @@ internal sealed class RunCommand
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("Warning: Could not launch Oculus Home: " + ex2.Message);
-			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
-			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
-			FrmMain.fmain.AddToListboxAndScroll("* " + ex2.Message);
+			Log.WriteToLog("Warning: Could not launch Oculus Home: " + ex.Message);
+			StackTrace stackTrace = new StackTrace(ex, fNeedFileInfo: true);
+			Log.WriteToLog(ex.ToString() + stackTrace.ToString());
+			FrmMain.fmain.AddToListboxAndScroll("* " + ex.Message);
 		}
 	}
 
@@ -572,11 +562,10 @@ internal sealed class RunCommand
 		}
 		catch (Exception ex5)
 		{
-			Exception ex6 = ex5;
-			Log.WriteToLog("CloseDebugTool: " + ex6.Message);
-			StackTrace stackTrace = new StackTrace(ex6, fNeedFileInfo: true);
-			Log.WriteToLog(ex6.ToString() + stackTrace.ToString());
-			FrmMain.fmain.AddToListboxAndScroll("* " + ex6.Message);
+			Log.WriteToLog("CloseDebugTool: " + ex5.Message);
+			StackTrace stackTrace = new StackTrace(ex5, fNeedFileInfo: true);
+			Log.WriteToLog(ex5.ToString() + stackTrace.ToString());
+			FrmMain.fmain.AddToListboxAndScroll("* " + ex5.Message);
 		}
 	}
 
@@ -596,11 +585,10 @@ internal sealed class RunCommand
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("Run_PowerCFG: " + ex2.Message);
-			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
-			Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
-			FrmMain.fmain.AddToListboxAndScroll("* " + ex2.Message);
+			Log.WriteToLog("Run_PowerCFG: " + ex.Message);
+			StackTrace stackTrace = new StackTrace(ex, fNeedFileInfo: true);
+			Log.WriteToLog(ex.ToString() + stackTrace.ToString());
+			FrmMain.fmain.AddToListboxAndScroll("* " + ex.Message);
 		}
 	}
 }

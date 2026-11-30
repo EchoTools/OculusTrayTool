@@ -125,9 +125,8 @@ internal sealed class MinMaxApp
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("MinimizeApp: " + app + ": " + ex2.Message);
-			FrmMain.fmain.AddToListboxAndScroll("MinimizeApp: " + app + ": " + ex2.Message);
+			Log.WriteToLog("MinimizeApp: " + app + ": " + ex.Message);
+			FrmMain.fmain.AddToListboxAndScroll("MinimizeApp: " + app + ": " + ex.Message);
 		}
 	}
 
@@ -151,8 +150,7 @@ internal sealed class MinMaxApp
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("MaximizeApp: " + app + ": " + ex2.Message);
+			Log.WriteToLog("MaximizeApp: " + app + ": " + ex.Message);
 		}
 	}
 
@@ -177,8 +175,7 @@ internal sealed class MinMaxApp
 		}
 		catch (Exception ex)
 		{
-			Exception ex2 = ex;
-			Log.WriteToLog("ShowDefault: " + app + ": " + ex2.Message);
+			Log.WriteToLog("ShowDefault: " + app + ": " + ex.Message);
 		}
 	}
 }
