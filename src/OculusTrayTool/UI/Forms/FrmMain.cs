@@ -9482,24 +9482,7 @@ public class FrmMain : Form
 
 	private void Button6_Click(object sender, EventArgs e)
 	{
-		Cursor = Cursors.WaitCursor;
-		string text = "Not Installed";
-		string text2 = "Not Installed";
-		string text3 = "Not Installed";
-		if (Operators.ConditionalCompareObjectNotEqual(Packages.CheckPackage(AirLink.choco_check, ""), 0, TextCompare: false))
-		{
-			text = "Installed";
-		}
-		if (Operators.ConditionalCompareObjectNotEqual(Packages.CheckPackage(AirLink.asar_check, ""), 0, TextCompare: false))
-		{
-			text2 = "Installed";
-		}
-		if (Operators.ConditionalCompareObjectNotEqual(Packages.CheckPackage(AirLink.node_check, ""), 0, TextCompare: false))
-		{
-			text3 = "Installed";
-		}
-		Cursor = Cursors.Default;
-		if (Interaction.MsgBox("This will install several pre-requisits, if not already installed, as well as close Oculus Home if it's running. Continue?\r\n\r\nChocolatey \t" + text + "\r\nNode.js \t\t" + text3 + "\r\nasar \t\t" + text2, MsgBoxStyle.YesNo | MsgBoxStyle.Question) == MsgBoxResult.Yes)
+		if (Interaction.MsgBox("This will patch the Oculus app so AirLink stays enabled, and close Oculus Home if it's running. A backup of the app is kept. Continue?", MsgBoxStyle.YesNo | MsgBoxStyle.Question) == MsgBoxResult.Yes)
 		{
 			DotNetBarTabcontrol1.SelectedTab = DotNetBarTabcontrol1.TabPages[4];
 			ListBox1.Refresh();
@@ -10156,7 +10139,7 @@ public class FrmMain : Form
 		this._PictureBox3.Size = new System.Drawing.Size(19, 20);
 		this._PictureBox3.TabIndex = 33;
 		this._PictureBox3.TabStop = false;
-		this._ToolTip.SetToolTip(this._PictureBox3, "Uses Paolod29's code to patch AirLink and make it permanently enabled.\r\nYou need to run this again if the Oculus App is updated.\r\nCheck out https://github.com/pd29/oculus-airlink-enabler \r\nfor more.");
+		this._ToolTip.SetToolTip(this._PictureBox3, "Uses paolodellepiane's code to patch AirLink and make it permanently enabled.\r\nYou need to run this again if the Oculus App is updated.\r\nCheck out https://github.com/paolodellepiane/oculus-airlink-enabler \r\nfor more.");
 		this._Button11.Enabled = false;
 		this._Button11.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 		this._Button11.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
