@@ -47,5 +47,4 @@ The runnable app is written to `src\OculusTrayTool\bin\Release\net48\`, with eve
 
 - **ApollyonVR**: original author of Oculus Tray Tool.
 - **Germ**: current maintainer.
-- **[paolodellepiane/oculus-airlink-enabler](https://github.com/paolodellepiane/oculus-airlink-enabler)**: permanent Air Link.
 

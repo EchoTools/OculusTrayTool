@@ -701,15 +701,6 @@ public class FrmMain : Form
 	[AccessedThroughProperty("ComboBox7")]
 	private ComboBox _ComboBox7;
 
-	[AccessedThroughProperty("Label21")]
-	private Label _Label21;
-
-	[AccessedThroughProperty("Button6")]
-	private Button _Button6;
-
-	[AccessedThroughProperty("PictureBox3")]
-	private PictureBox _PictureBox3;
-
 	[AccessedThroughProperty("Label34")]
 	private Label _Label34;
 
@@ -3532,56 +3523,6 @@ public class FrmMain : Form
 		set
 		{
 			_ComboBox7 = value;
-		}
-	}
-
-	internal virtual Label Label21
-	{
-		get
-		{
-			return _Label21;
-		}
-		[MethodImpl(MethodImplOptions.Synchronized)]
-		set
-		{
-			_Label21 = value;
-		}
-	}
-
-	internal virtual Button Button6
-	{
-		get
-		{
-			return _Button6;
-		}
-		[MethodImpl(MethodImplOptions.Synchronized)]
-		set
-		{
-			EventHandler value2 = Button6_Click;
-			Button button = _Button6;
-			if (button != null)
-			{
-				button.Click -= value2;
-			}
-			_Button6 = value;
-			button = _Button6;
-			if (button != null)
-			{
-				button.Click += value2;
-			}
-		}
-	}
-
-	internal virtual PictureBox PictureBox3
-	{
-		get
-		{
-			return _PictureBox3;
-		}
-		[MethodImpl(MethodImplOptions.Synchronized)]
-		set
-		{
-			_PictureBox3 = value;
 		}
 	}
 
@@ -9480,16 +9421,6 @@ public class FrmMain : Form
 		GetOculusLinkValues();
 	}
 
-	private void Button6_Click(object sender, EventArgs e)
-	{
-		if (Interaction.MsgBox("This will patch the Oculus app so AirLink stays enabled, and close Oculus Home if it's running. A backup of the app is kept. Continue?", MsgBoxStyle.YesNo | MsgBoxStyle.Question) == MsgBoxResult.Yes)
-		{
-			DotNetBarTabcontrol1.SelectedTab = DotNetBarTabcontrol1.TabPages[4];
-			ListBox1.Refresh();
-			AirLink.EnableAirLink();
-		}
-	}
-
 	private void ComboBox8_SelectedIndexChanged(object sender, EventArgs e)
 	{
 		if (!GetConfig.IsReading)
@@ -9636,7 +9567,6 @@ public class FrmMain : Form
 		this.PictureBox6 = new System.Windows.Forms.PictureBox();
 		this.PictureBox5 = new System.Windows.Forms.PictureBox();
 		this.PictureBox4 = new System.Windows.Forms.PictureBox();
-		this.PictureBox3 = new System.Windows.Forms.PictureBox();
 		this.Button11 = new System.Windows.Forms.Button();
 		this.OculusHomeWatcher = new System.Windows.Forms.Timer(this.components);
 		this.Label8 = new System.Windows.Forms.Label();
@@ -9742,8 +9672,6 @@ public class FrmMain : Form
 		this.Label36 = new System.Windows.Forms.Label();
 		this.Label38 = new System.Windows.Forms.Label();
 		this.ComboBox10 = new System.Windows.Forms.ComboBox();
-		this.Label21 = new System.Windows.Forms.Label();
-		this.Button6 = new System.Windows.Forms.Button();
 		this.Label20 = new System.Windows.Forms.Label();
 		this.ComboBox7 = new System.Windows.Forms.ComboBox();
 		this.Label39 = new System.Windows.Forms.Label();
@@ -9764,7 +9692,6 @@ public class FrmMain : Form
 		((System.ComponentModel.ISupportInitialize)this._PictureBox6).BeginInit();
 		((System.ComponentModel.ISupportInitialize)this._PictureBox5).BeginInit();
 		((System.ComponentModel.ISupportInitialize)this._PictureBox4).BeginInit();
-		((System.ComponentModel.ISupportInitialize)this._PictureBox3).BeginInit();
 		this._DotNetBarTabcontrol1.SuspendLayout();
 		this._TabPage1.SuspendLayout();
 		this._GroupBox14.SuspendLayout();
@@ -10130,16 +10057,6 @@ public class FrmMain : Form
 		this._PictureBox4.TabIndex = 34;
 		this._PictureBox4.TabStop = false;
 		this._ToolTip.SetToolTip(this._PictureBox4, "Automatically adjust bitrate");
-		this._PictureBox3.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
-		this._PictureBox3.BackColor = System.Drawing.Color.Transparent;
-		this._PictureBox3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
-		this._PictureBox3.Image = (System.Drawing.Image)resources.GetObject("PictureBox3.Image");
-		this._PictureBox3.Location = new System.Drawing.Point(314, 336);
-		this._PictureBox3.Name = "PictureBox3";
-		this._PictureBox3.Size = new System.Drawing.Size(19, 20);
-		this._PictureBox3.TabIndex = 33;
-		this._PictureBox3.TabStop = false;
-		this._ToolTip.SetToolTip(this._PictureBox3, "Uses paolodellepiane's code to patch AirLink and make it permanently enabled.\r\nYou need to run this again if the Oculus App is updated.\r\nCheck out https://github.com/paolodellepiane/oculus-airlink-enabler \r\nfor more.");
 		this._Button11.Enabled = false;
 		this._Button11.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 		this._Button11.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
@@ -11014,7 +10931,6 @@ public class FrmMain : Form
 		this._GroupBox5.Controls.Add(this._PictureBox6);
 		this._GroupBox5.Controls.Add(this._PictureBox5);
 		this._GroupBox5.Controls.Add(this._PictureBox4);
-		this._GroupBox5.Controls.Add(this._PictureBox3);
 		this._GroupBox5.Controls.Add(this._Button3);
 		this._GroupBox5.Controls.Add(this._Button12);
 		this._GroupBox5.Controls.Add(this._DbLayoutPanel3);
@@ -11056,15 +10972,12 @@ public class FrmMain : Form
 		this._DbLayoutPanel3.Controls.Add(this._Label36, 0, 3);
 		this._DbLayoutPanel3.Controls.Add(this._Label38, 0, 4);
 		this._DbLayoutPanel3.Controls.Add(this._ComboBox10, 1, 4);
-		this._DbLayoutPanel3.Controls.Add(this._Label21, 0, 7);
-		this._DbLayoutPanel3.Controls.Add(this._Button6, 1, 7);
 		this._DbLayoutPanel3.Controls.Add(this._Label20, 0, 6);
 		this._DbLayoutPanel3.Controls.Add(this._ComboBox7, 1, 6);
 		this._DbLayoutPanel3.Controls.Add(this._Label39, 0, 5);
 		this._DbLayoutPanel3.Location = new System.Drawing.Point(12, 92);
 		this._DbLayoutPanel3.Name = "DbLayoutPanel3";
-		this._DbLayoutPanel3.RowCount = 8;
-		this._DbLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12.5f));
+		this._DbLayoutPanel3.RowCount = 7;
 		this._DbLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12.5f));
 		this._DbLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12.5f));
 		this._DbLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12.5f));
@@ -11073,7 +10986,7 @@ public class FrmMain : Form
 		this._DbLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12.5f));
 		this._DbLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12.5f));
 		this._DbLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20f));
-		this._DbLayoutPanel3.Size = new System.Drawing.Size(296, 268);
+		this._DbLayoutPanel3.Size = new System.Drawing.Size(296, 232);
 		this._DbLayoutPanel3.TabIndex = 12;
 		this._ComboBox11.BackColor = System.Drawing.Color.AliceBlue;
 		this._ComboBox11.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -11192,22 +11105,6 @@ public class FrmMain : Form
 		this._ComboBox10.Name = "ComboBox10";
 		this._ComboBox10.Size = new System.Drawing.Size(117, 24);
 		this._ComboBox10.TabIndex = 16;
-		this._Label21.AutoSize = true;
-		this._Label21.Dock = System.Windows.Forms.DockStyle.Fill;
-		this._Label21.Location = new System.Drawing.Point(4, 232);
-		this._Label21.Name = "Label21";
-		this._Label21.Size = new System.Drawing.Size(164, 35);
-		this._Label21.TabIndex = 13;
-		this._Label21.Text = "Permanent AirLink";
-		this._Label21.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-		this._Button6.Dock = System.Windows.Forms.DockStyle.Fill;
-		this._Button6.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-		this._Button6.Location = new System.Drawing.Point(175, 235);
-		this._Button6.Name = "Button6";
-		this._Button6.Size = new System.Drawing.Size(117, 29);
-		this._Button6.TabIndex = 14;
-		this._Button6.Text = "Enable";
-		this._Button6.UseVisualStyleBackColor = true;
 		this._Label20.AutoSize = true;
 		this._Label20.Dock = System.Windows.Forms.DockStyle.Fill;
 		this._Label20.Location = new System.Drawing.Point(4, 199);
@@ -11328,7 +11225,6 @@ public class FrmMain : Form
 		((System.ComponentModel.ISupportInitialize)this._PictureBox6).EndInit();
 		((System.ComponentModel.ISupportInitialize)this._PictureBox5).EndInit();
 		((System.ComponentModel.ISupportInitialize)this._PictureBox4).EndInit();
-		((System.ComponentModel.ISupportInitialize)this._PictureBox3).EndInit();
 		this._DotNetBarTabcontrol1.ResumeLayout(false);
 		this._TabPage1.ResumeLayout(false);
 		this._GroupBox14.ResumeLayout(false);

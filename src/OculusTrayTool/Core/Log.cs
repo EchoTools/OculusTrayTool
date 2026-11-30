@@ -64,31 +64,4 @@ internal sealed class Log
 		{
 		}
 	}
-
-	public static void WriteToLinkLog(string s)
-	{
-		try
-		{
-			object obj = lockObject;
-			ObjectFlowControl.CheckForSyncLockOnValueType(obj);
-			bool lockTaken = false;
-			try
-			{
-				Monitor.Enter(obj, ref lockTaken);
-				using StreamWriter streamWriter = File.AppendText(Application.StartupPath + "\\AirLinkPatch.log");
-				streamWriter.WriteLine($"{DateTime.Now}: {string.Format(s)}");
-				streamWriter.Flush();
-			}
-			finally
-			{
-				if (lockTaken)
-				{
-					Monitor.Exit(obj);
-				}
-			}
-		}
-		catch (Exception)
-		{
-		}
-	}
 }
