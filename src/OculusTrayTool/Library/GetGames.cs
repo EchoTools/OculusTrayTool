@@ -467,6 +467,7 @@ internal sealed class GetGames
 								byte[] bytes = GetBytes(sQLiteDataReader);
 								stringBuilder.Append(Encoding.Default.GetString(bytes));
 							}
+							// I don't know what this is, probably a leftover artifact from VB, but it seems to work so I'm not gonna touch it for now.
 							goto IL_04a9;
 						}
 					}
