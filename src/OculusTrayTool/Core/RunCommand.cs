@@ -549,14 +549,8 @@ internal sealed class RunCommand
 				Log.WriteToLog("Exiting CloseDebugTool");
 			}
 		}
-		catch (Win32Exception ex3)
+		catch (Win32Exception)
 		{
-			if (ex3.HResult.ToString() == "0x80004005")
-			{
-			}
-			else
-			{
-			}
 		}
 		catch (Exception ex5)
 		{
