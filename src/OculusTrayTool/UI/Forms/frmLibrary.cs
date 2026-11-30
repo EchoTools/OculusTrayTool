@@ -8,7 +8,6 @@ using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Linq;
-using System.Net;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
@@ -169,9 +168,6 @@ public class frmLibrary : Form
 	public int LocalDBVersion;
 
 	public int IconsLocalDBVersion;
-
-	[AccessedThroughProperty("Client")]
-	private WebClient _Client;
 
 	public SQLiteConnection Steamcnn;
 
@@ -909,19 +905,6 @@ public class frmLibrary : Form
 		}
 	}
 
-	protected virtual WebClient Client
-	{
-		get
-		{
-			return _Client;
-		}
-		[MethodImpl(MethodImplOptions.Synchronized)]
-		set
-		{
-			_Client = value;
-		}
-	}
-
 	public frmLibrary()
 	{
 		FormClosing += Library_FormClosing;
@@ -939,7 +922,6 @@ public class frmLibrary : Form
 		rs = new Resizer();
 		libraryLoaded = false;
 		ManualStartProfiles = new Dictionary<string, string>();
-		Client = new WebClient();
 		Steamcnn = new SQLiteConnection();
 		Iconscnn = new SQLiteConnection();
 		cnn = new SQLiteConnection();
