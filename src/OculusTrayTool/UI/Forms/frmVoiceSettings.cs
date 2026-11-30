@@ -8,7 +8,6 @@ using System.Windows.Forms;
 using Microsoft.VisualBasic;
 using Microsoft.VisualBasic.CompilerServices;
 using OculusTrayTool.My;
-using OculusTrayTool.My.Resources;
 
 namespace OculusTrayTool;
 

@@ -1,13 +1,11 @@
 ﻿using System;
 using System.ComponentModel;
 using System.Diagnostics;
-using System.Drawing;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using Microsoft.VisualBasic.CompilerServices;
-using OculusTrayTool.My;
 using OculusTrayTool.My.Resources;
 
 namespace OculusTrayTool;
