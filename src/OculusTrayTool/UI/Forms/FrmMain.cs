@@ -6497,7 +6497,6 @@ public class FrmMain : Form
 				{
 					obj = new _Closure_0024__136_002D0(obj);
 					pTimer.Stop();
-					string text = "";
 					runningApp = profileTimer.Key;
 					CurrentSS = profileTimer.Value;
 					pid = processesByName[0].Id;

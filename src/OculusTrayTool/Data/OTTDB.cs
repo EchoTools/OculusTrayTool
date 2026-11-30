@@ -26,7 +26,6 @@ internal sealed class OTTDB
 		try
 		{
 			bool flag = false;
-			bool flag2 = false;
 			if (File.Exists(Application.StartupPath + "\\ott.db"))
 			{
 				flag = true;
@@ -78,7 +77,6 @@ internal sealed class OTTDB
 							sQLiteCommand2.CommandText = "CREATE TABLE IF Not EXISTS `ignoredApps` (`ID` Integer PRIMARY KEY AUTOINCREMENT,`FileName` TEXT);";
 							sQLiteCommand2.ExecuteNonQuery();
 							Log.WriteToLog("Created missing table 'ignoredApps'");
-							flag2 = true;
 						}
 						catch (Exception ex)
 						{
@@ -101,7 +99,6 @@ internal sealed class OTTDB
 							sQLiteCommand2.CommandText = "CREATE TABLE IF Not EXISTS `knownApps` (`ID` Integer PRIMARY KEY AUTOINCREMENT,`FileName` TEXT,`DisplayName` TEXT,`LaunchFile` TEXT,`CompletePath` TEXT,`AssetFile` TEXT);";
 							sQLiteCommand2.ExecuteNonQuery();
 							Log.WriteToLog("Created missing table 'knownApps'");
-							flag2 = true;
 						}
 						catch (Exception ex3)
 						{
@@ -124,7 +121,6 @@ internal sealed class OTTDB
 							sQLiteCommand2.CommandText = "CREATE TABLE IF Not EXISTS `profiles` (`ID` Integer PRIMARY KEY AUTOINCREMENT,`DisplayName` TEXT,`PPDP`\tTEXT DEFAULT '0',`ASW` TEXT Default 'Inherit',`Priority` TEXT Default 'Normal',`LaunchFile` TEXT,`Path` TEXT,`Method` TEXT,`ASWDelay`\tTEXT DEFAULT '5',`CPUDelay` DEFAULT '5',`Mirror` TEXT DEFAULT '0',`GPUScaling` TEXT DEFAULT '1',`Comment` TEXT DEFAULT '',`FOV` TEXT DEFAULT '0.0 0.0',`ForceMipMap` TEXT DEFAULT 'False',`OffsetMipMap` TEXT DEFAULT '0',`Enabled` TEXT DEFAULT 'Yes');";
 							sQLiteCommand2.ExecuteNonQuery();
 							Log.WriteToLog("Created missing table 'profiles'");
-							flag2 = true;
 						}
 						catch (Exception ex5)
 						{
@@ -303,7 +299,6 @@ internal sealed class OTTDB
 							sQLiteCommand2.CommandText = "CREATE TABLE IF Not EXISTS `hiddenApps` (`ID` Integer PRIMARY KEY AUTOINCREMENT,`DisplayName` TEXT,`LaunchFile` TEXT,`Location` TEXT);";
 							sQLiteCommand2.ExecuteNonQuery();
 							Log.WriteToLog("Created missing table 'hiddenApps'");
-							flag2 = true;
 						}
 						catch (Exception ex25)
 						{
@@ -326,7 +321,6 @@ internal sealed class OTTDB
 							sQLiteCommand2.CommandText = "CREATE TABLE IF Not EXISTS `customVoice` (`ID` Integer PRIMARY KEY AUTOINCREMENT,`Type` TEXT,`Action` TEXT,`Command` TEXT,`Enabled` TEXT);";
 							sQLiteCommand2.ExecuteNonQuery();
 							Log.WriteToLog("Created missing table 'customVoice'");
-							flag2 = true;
 						}
 						catch (Exception ex27)
 						{
@@ -349,7 +343,6 @@ internal sealed class OTTDB
 							sQLiteCommand2.CommandText = "CREATE TABLE IF Not EXISTS `includedApps` (`ID` Integer PRIMARY KEY AUTOINCREMENT,`FileName` TEXT);";
 							sQLiteCommand2.ExecuteNonQuery();
 							Log.WriteToLog("Created missing table 'includedApps'");
-							flag2 = true;
 						}
 						catch (Exception ex29)
 						{
@@ -371,7 +364,6 @@ internal sealed class OTTDB
 						sQLiteCommand2.CommandText = "CREATE TABLE IF Not EXISTS `LinkPresets` (`ID` Integer PRIMARY KEY AUTOINCREMENT,`Name` TEXT,`Curve` TEXT,`Encoding` TEXT,`Bitrate` TEXT,`Sharpening` TEXT,`DBR` TEXT);";
 						sQLiteCommand2.ExecuteNonQuery();
 						Log.WriteToLog("Created missing table 'LinkPresets'");
-						flag2 = true;
 					}
 					catch (Exception ex31)
 					{

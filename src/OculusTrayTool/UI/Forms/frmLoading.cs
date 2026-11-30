@@ -208,7 +208,6 @@ public class frmLoading : Form
 		int msg2 = msg.Msg;
 		if (msg2 == 33)
 		{
-			bool flag = true;
 			msg.Result = (IntPtr)3;
 		}
 		else

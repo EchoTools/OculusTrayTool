@@ -407,7 +407,6 @@ public class frmAddCustomVoice : Form
 
 	private void TextBoxSeconds_KeyPress(object sender, KeyPressEventArgs e)
 	{
-		int num = 0;
 		if (((Strings.Asc(e.KeyChar) != 8) & (Strings.Asc(e.KeyChar) != 127) & (Strings.Asc(e.KeyChar) != 44)) && ((Strings.Asc(e.KeyChar) < 48) | (Strings.Asc(e.KeyChar) > 57)))
 		{
 			e.Handled = true;

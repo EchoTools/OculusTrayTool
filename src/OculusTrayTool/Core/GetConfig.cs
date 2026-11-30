@@ -330,7 +330,6 @@ internal sealed class GetConfig
 				UseHotKeys = false;
 				MyProject.Forms.FrmMain.HotKeysCheckBox.Checked = false;
 				MyProject.Forms.FrmMain.BtnConfigureHotKeys.Enabled = false;
-				object obj = null;
 			}
 			if (Globals.dbg)
 			{

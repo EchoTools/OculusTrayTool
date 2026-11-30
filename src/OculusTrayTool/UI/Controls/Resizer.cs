@@ -73,7 +73,6 @@ public class Resizer
 				if (!Information.IsNothing(control.Parent))
 				{
 					ControlInfo value = default;
-					bool flag = false;
 					try
 					{
 						if (ctrlDict.TryGetValue(control.Name, out value))

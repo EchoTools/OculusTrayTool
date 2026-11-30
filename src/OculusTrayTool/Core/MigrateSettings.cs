@@ -409,7 +409,6 @@ internal sealed class MigrateSettings
 				MyProject.Forms.FrmMain.profileASWList.Clear();
 				MyProject.Forms.FrmMain.profileDisplayNames.Clear();
 				MyProject.Forms.FrmMain.profilePriorityList.Clear();
-				bool flag = false;
 				GetConfig.numprofiles = 0;
 				Log.WriteToMigrateLog("Getting old profiles");
 				Log.WriteToLog("Getting old profiles");
