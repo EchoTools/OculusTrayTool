@@ -1432,7 +1432,7 @@ public class frmVoiceSettings : Form
 		if (ComboDevice.SelectedItem.ToString() != "Keyboard")
 		{
 			GetControllers.SelectController();
-			if (Operators.CompareString(MySettingsProperty.Settings.JoystickDeviceName, ComboDevice.SelectedItem.ToString(), TextCompare: false) == 0)
+			if ((MySettingsProperty.Settings.JoystickDeviceName ?? "") == ComboDevice.SelectedItem.ToString())
 			{
 				LabelKey.Text = MySettingsProperty.Settings.JoystickVoiceActivationButton.Replace("Buttons", "");
 			}

@@ -4374,7 +4374,7 @@ public class FrmMain : Form
 				Log.WriteToLog("Oculus Homeless is installed, generating hash of 'Home2-Win64-Shipping.exe'");
 				string right = Conversions.ToString(GenerateSHA256Hash(Application.StartupPath + "\\Homeless\\Home2-Win64-Shipping.exe"));
 				string left2 = Conversions.ToString(GenerateSHA256Hash(OculusPath + "Support\\oculus-worlds\\Home2\\Binaries\\Win64\\Home2-Win64-Shipping.exe"));
-				if (Operators.CompareString(left2, right, TextCompare: false) != 0)
+				if ((left2 ?? "") != (right ?? ""))
 				{
 					Log.WriteToLog("'Home2-Win64-Shipping.exe' has been updated. Automatically re-applying Oculus Homeless");
 					InstallHomeless();
@@ -8360,7 +8360,7 @@ public class FrmMain : Form
 			if (File.Exists(OculusPath + "Support\\oculus-worlds\\Home2\\Binaries\\Win64\\Home2-Win64-Shipping.exe_ORG"))
 			{
 				string left = Conversions.ToString(GenerateSHA256Hash(OculusPath + "Support\\oculus-worlds\\Home2\\Binaries\\Win64\\Home2-Win64-Shipping.exe_ORG"));
-				if (Operators.CompareString(left, MySettingsProperty.Settings.HomeHash, TextCompare: false) != 0)
+				if ((left ?? "") != (MySettingsProperty.Settings.HomeHash ?? ""))
 				{
 					ComboHomless.Text = "Enabled";
 					Log.WriteToLog("Hash values do not match!");
@@ -8378,7 +8378,7 @@ public class FrmMain : Form
 			{
 				Log.WriteToLog(OculusPath + "Support\\oculus-worlds\\Home2\\Binaries\\Win64\\Home2-Win64-Shipping.exe_ORG was not found, using seconday backup");
 				string left2 = Conversions.ToString(GenerateSHA256Hash(Application.StartupPath + "\\Homeless\\Backup\\Home2-Win64-Shipping.exe"));
-				if (Operators.CompareString(left2, MySettingsProperty.Settings.HomeHash, TextCompare: false) != 0)
+				if ((left2 ?? "") != (MySettingsProperty.Settings.HomeHash ?? ""))
 				{
 					ComboHomless.Text = "Enabled";
 					Log.WriteToLog("Hash values do not match!");
@@ -9081,7 +9081,7 @@ public class FrmMain : Form
 				}
 			}
 		}
-		if (Operators.CompareString(Key.ToString().ToUpper(), MySettingsProperty.Settings.KeyboardVoiceActivationKey, TextCompare: false) != 0)
+		if (Key.ToString().ToUpper() != (MySettingsProperty.Settings.KeyboardVoiceActivationKey ?? ""))
 		{
 			return;
 		}
@@ -9142,7 +9142,7 @@ public class FrmMain : Form
 
 	private void kbHook_KeyUp(Keys Key)
 	{
-		if (!HomeIsRunning || Operators.CompareString(Key.ToString().ToUpper(), MySettingsProperty.Settings.KeyboardVoiceActivationKey, TextCompare: false) != 0 || !MySettingsProperty.Settings.VoiceActivationKeyPush)
+		if (!HomeIsRunning || Key.ToString().ToUpper() != (MySettingsProperty.Settings.KeyboardVoiceActivationKey ?? "") || !MySettingsProperty.Settings.VoiceActivationKeyPush)
 		{
 			return;
 		}
@@ -9167,7 +9167,7 @@ public class FrmMain : Form
 		{
 			if (Conversions.ToBoolean(item.GetPropertyValue("IsActive")))
 			{
-				if (Operators.CompareString(item["ElementName"].ToString(), MySettingsProperty.Settings.PowerPlanCurrent, TextCompare: false) != 0)
+				if (item["ElementName"].ToString() != (MySettingsProperty.Settings.PowerPlanCurrent ?? ""))
 				{
 					Log.WriteToLog("Detected power plan change by outside source, adjusting");
 					AddToListboxAndScroll("Detected power plan change by outside source, adjusting");

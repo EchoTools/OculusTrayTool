@@ -131,7 +131,7 @@ internal sealed class GetControllers
 				for (int i = 0; i < array.Length; i = (i + 1))
 				{
 					JoystickUpdate joystickUpdate = array[i];
-					if (Operators.CompareString(joystickUpdate.Offset.ToString(), MySettingsProperty.Settings.JoystickVoiceActivationButton, TextCompare: false) != 0)
+					if (joystickUpdate.Offset.ToString() != (MySettingsProperty.Settings.JoystickVoiceActivationButton ?? ""))
 					{
 						continue;
 					}

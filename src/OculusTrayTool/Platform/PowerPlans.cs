@@ -257,7 +257,7 @@ internal sealed class PowerPlans
 					flag = true;
 					foreach (KeyValuePair<string, string> item4 in dictionary)
 					{
-						if (Operators.CompareString(item4.Key, text, TextCompare: false) != 0)
+						if (item4.Key != (text ?? ""))
 						{
 							continue;
 						}

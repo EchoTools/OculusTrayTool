@@ -489,7 +489,7 @@ internal sealed class OTTDB
 						}
 						foreach (KeyValuePair<string, string> game in MyProject.Forms.frmProfiles.GameList)
 						{
-							if (Operators.CompareString(game.Value, text6, TextCompare: false) == 0)
+							if ((game.Value ?? "") == (text6 ?? ""))
 							{
 								MyProject.Forms.frmProfiles.GameList.Remove(game.Key);
 								break;

@@ -37,7 +37,7 @@ internal class Resolution
 		for (; EnumDisplaySettings(null, i, ref lpDevMode); i = (i + 1))
 		{
 			string text = lpDevMode.dmPelsWidth.ToString().Trim() + " x " + lpDevMode.dmPelsHeight.ToString().Trim();
-			if (Operators.CompareString(text, right, TextCompare: false) != 0)
+			if ((text ?? "") != (right ?? ""))
 			{
 				if ((long)lpDevMode.dmPelsWidth >= 800L)
 				{

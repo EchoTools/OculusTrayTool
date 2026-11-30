@@ -1761,7 +1761,7 @@ public class frmProfiles : Form
 	{
 		foreach (ListViewItem Item in ItemList)
 		{
-			if (Operators.CompareString(Item.SubItems[ColumnIndex].Text, SearchString, TextCompare: false) == 0)
+			if ((Item.SubItems[ColumnIndex].Text ?? "") == (SearchString ?? ""))
 			{
 				return true;
 			}

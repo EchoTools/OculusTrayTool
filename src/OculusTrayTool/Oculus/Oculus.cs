@@ -173,7 +173,7 @@ public class Oculus
 					ManagementObjectSearcher managementObjectSearcher = new ManagementObjectSearcher("Select * from Win32_Volume");
 					foreach (ManagementObject item in managementObjectSearcher.Get())
 					{
-						if (Operators.CompareString(Conversions.ToString(item["DeviceID"]), right, TextCompare: false) == 0)
+						if ((Conversions.ToString(item["DeviceID"]) ?? "") == (right ?? ""))
 						{
 							string text4 = Conversions.ToString(item["DriveLetter"]);
 							softwarePathList.Add(text4 + text3);

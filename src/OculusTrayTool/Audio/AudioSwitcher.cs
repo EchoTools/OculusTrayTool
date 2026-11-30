@@ -21,7 +21,7 @@ internal sealed class AudioSwitcher
 		{
 			MMDeviceEnumerator mMDeviceEnumerator = new MMDeviceEnumerator();
 			MMDevice defaultAudioEndpoint = mMDeviceEnumerator.GetDefaultAudioEndpoint(EDataFlow.eRender, ERole.eConsole);
-			if (Operators.CompareString(defaultAudioEndpoint.FriendlyName.ToLower(), MySettingsProperty.Settings.SetAudioOnStart.ToLower(), TextCompare: false) == 0)
+			if (defaultAudioEndpoint.FriendlyName.ToLower() == MySettingsProperty.Settings.SetAudioOnStart.ToLower())
 			{
 				Log.WriteToLog(MySettingsProperty.Settings.SetAudioOnStart + " is already the default audio device");
 				FrmMain.fmain.AddToListboxAndScroll(MySettingsProperty.Settings.SetAudioOnStart + " is already the default audio device");
@@ -111,7 +111,7 @@ internal sealed class AudioSwitcher
 			}
 			MMDeviceEnumerator mMDeviceEnumerator = new MMDeviceEnumerator();
 			MMDevice defaultAudioEndpoint = mMDeviceEnumerator.GetDefaultAudioEndpoint(EDataFlow.eCapture, ERole.eConsole);
-			if (Operators.CompareString(defaultAudioEndpoint.FriendlyName.ToLower(), MySettingsProperty.Settings.SetMicOnStart.ToLower(), TextCompare: false) == 0)
+			if (defaultAudioEndpoint.FriendlyName.ToLower() == MySettingsProperty.Settings.SetMicOnStart.ToLower())
 			{
 				FrmMain.fmain.AddToListboxAndScroll(MySettingsProperty.Settings.SetMicOnStart + " is already the default mic device");
 				if (GetConfig.useVoiceCommands)
