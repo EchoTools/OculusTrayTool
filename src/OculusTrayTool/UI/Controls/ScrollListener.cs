@@ -17,6 +17,7 @@ public class ScrollListener : NativeWindow
 
 	public ScrollListener(Control ctrl)
 	{
+		this.ctrl = ctrl;
 		AssignHandle(ctrl.Handle);
 	}
 
