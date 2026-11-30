@@ -17,7 +17,6 @@
   <ItemGroup />
   <ItemGroup>
     <Reference Include="Microsoft.VisualBasic" />
-    <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Core" />
   </ItemGroup>
 </Project>
