@@ -5,7 +5,7 @@ using System.IO;
 using System.IO.Compression;
 using System.Linq;
 using System.Net;
-using System.Text;
+using System.Net.Http;
 using System.Windows.Forms;
 using Microsoft.VisualBasic;
 using Microsoft.VisualBasic.CompilerServices;
@@ -94,11 +94,8 @@ internal sealed class CheckUpdate
 		string zipPath = install ? Path.Combine(appDir, "OculusTrayTool-update.zip") : Path.Combine(dir, assetName ?? "OculusTrayTool.zip");
 		try
 		{
-			using (WebClient webClient = CreateClient())
-			{
-				Log.WriteToLog("Downloading " + url + " to " + zipPath);
-				webClient.DownloadFile(url, zipPath);
-			}
+			Log.WriteToLog("Downloading " + url + " to " + zipPath);
+			Http.DownloadFile(url, zipPath);
 			Log.WriteToLog("Download Complete");
 			MyProject.Forms.FrmMain.LabelDownloadStatus.Text = "Download Complete!";
 			MyProject.Forms.FrmMain.LabelDownloadStatus.Refresh();
@@ -160,26 +157,17 @@ internal sealed class CheckUpdate
 
 	private static JObject GetLatestRelease()
 	{
-		using WebClient webClient = CreateClient();
-		webClient.Headers[HttpRequestHeader.Accept] = "application/vnd.github+json";
-		try
-		{
-			return JObject.Parse(webClient.DownloadString("https://api.github.com/repos/" + Repository + "/releases/latest"));
-		}
-		catch (WebException ex) when ((ex.Response as HttpWebResponse)?.StatusCode == HttpStatusCode.NotFound)
+		(HttpStatusCode status, string body) = Http.GetString("https://api.github.com/repos/" + Repository + "/releases/latest", "application/vnd.github+json");
+		if (status == HttpStatusCode.NotFound)
 		{
 			Log.WriteToLog("No releases published for " + Repository);
 			return null;
 		}
-	}
-
-	private static WebClient CreateClient()
-	{
-		ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
-		WebClient webClient = new WebClient();
-		webClient.Encoding = Encoding.UTF8;
-		webClient.Headers[HttpRequestHeader.UserAgent] = "OculusTrayTool/" + Globals.AppVersion;
-		return webClient;
+		if ((int)status >= 400)
+		{
+			throw new HttpRequestException("GitHub returned " + (int)status + " " + status);
+		}
+		return JObject.Parse(body);
 	}
 
 	private static string NormalizeVersion(string tag)
