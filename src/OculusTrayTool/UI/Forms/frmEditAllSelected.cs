@@ -1242,39 +1242,39 @@ public class frmEditAllSelected : Form
 				string text4 = array[12];
 				string text5 = array[13];
 				string text6 = array[14];
-				if (Operators.CompareString(ComboSS.Text, "", TextCompare: false) != 0)
+				if (!string.IsNullOrEmpty(ComboSS.Text))
 				{
 					ppdp = ComboSS.Text;
 				}
-				if (Operators.CompareString(ComboASW.Text, "", TextCompare: false) != 0)
+				if (!string.IsNullOrEmpty(ComboASW.Text))
 				{
 					asw = ComboASW.Text;
 				}
-				if (Operators.CompareString(NumericUpDown1.Text, "", TextCompare: false) != 0)
+				if (!string.IsNullOrEmpty(NumericUpDown1.Text))
 				{
 					aswdelay = NumericUpDown1.Value.ToString();
 				}
-				if (Operators.CompareString(ComboCPU.Text, "", TextCompare: false) != 0)
+				if (!string.IsNullOrEmpty(ComboCPU.Text))
 				{
 					priority = ComboCPU.Text;
 				}
-				if (Operators.CompareString(NumericUpDown2.Text, "", TextCompare: false) != 0)
+				if (!string.IsNullOrEmpty(NumericUpDown2.Text))
 				{
 					cpudelay = NumericUpDown2.Value.ToString();
 				}
-				if (Operators.CompareString(ComboMethod.Text, "", TextCompare: false) != 0)
+				if (!string.IsNullOrEmpty(ComboMethod.Text))
 				{
 					method = ComboMethod.Text;
 				}
-				if (Operators.CompareString(ComboMirror.Text, "", TextCompare: false) != 0)
+				if (!string.IsNullOrEmpty(ComboMirror.Text))
 				{
 					text = ComboMirror.SelectedIndex.ToString();
 				}
-				if (Operators.CompareString(ComboAGPS.Text, "", TextCompare: false) != 0)
+				if (!string.IsNullOrEmpty(ComboAGPS.Text))
 				{
 					text2 = ComboAGPS.SelectedIndex.ToString();
 				}
-				if (Operators.CompareString(TextBoxComment.Text, "", TextCompare: false) != 0)
+				if (!string.IsNullOrEmpty(TextBoxComment.Text))
 				{
 					comment = TextBoxComment.Text;
 				}

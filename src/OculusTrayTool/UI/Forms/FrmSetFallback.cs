@@ -1006,7 +1006,7 @@ public class FrmSetFallback : Form
 				}
 			}
 			MySettingsProperty.Settings.Save();
-			if ((Operators.CompareString(MySettingsProperty.Settings.DefaultAudio, null, TextCompare: false) != 0) & (Operators.CompareString(MySettingsProperty.Settings.DefaultMic, null, TextCompare: false) != 0))
+			if ((!string.IsNullOrEmpty(MySettingsProperty.Settings.DefaultAudio)) & (!string.IsNullOrEmpty(MySettingsProperty.Settings.DefaultMic)))
 			{
 				MyProject.Forms.FrmMain.ToolStripMenuItem3.Enabled = true;
 			}

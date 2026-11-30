@@ -4066,17 +4066,17 @@ public class FrmMain : Form
 				hasError = true;
 			}
 			string toolTip = ToolTip.GetToolTip(CheckSpoofCPU);
-			if (Operators.CompareString(toolTip, null, TextCompare: false) != 0 && toolTip.Length > 75)
+			if (!string.IsNullOrEmpty(toolTip) && toolTip.Length > 75)
 			{
 				ToolTip.SetToolTip(CheckSpoofCPU, SplitToolTip(toolTip));
 			}
 			toolTip = ToolTip.GetToolTip(Label18);
-			if (Operators.CompareString(toolTip, null, TextCompare: false) != 0 && toolTip.Length > 75)
+			if (!string.IsNullOrEmpty(toolTip) && toolTip.Length > 75)
 			{
 				ToolTip.SetToolTip(Label18, SplitToolTip(toolTip));
 			}
 			toolTip = ToolTip.GetToolTip(CheckStartWatcher);
-			if (Operators.CompareString(toolTip, null, TextCompare: false) != 0 && toolTip.Length > 75)
+			if (!string.IsNullOrEmpty(toolTip) && toolTip.Length > 75)
 			{
 				ToolTip.SetToolTip(CheckStartWatcher, SplitToolTip(toolTip));
 			}
@@ -4116,7 +4116,7 @@ public class FrmMain : Form
 			OTTDB.OpenOttDB();
 			PowerPlans.GetPowerPlans();
 			GetConfig.ReadConfig();
-			if ((Operators.CompareString(MySettingsProperty.Settings.LibraryPath, "", TextCompare: false) == 0) | string.IsNullOrWhiteSpace(MySettingsProperty.Settings.LibraryPath.ToString()))
+			if ((string.IsNullOrEmpty(MySettingsProperty.Settings.LibraryPath)) | string.IsNullOrWhiteSpace(MySettingsProperty.Settings.LibraryPath.ToString()))
 			{
 				MySettingsProperty.Settings.LibraryPath = "";
 				MySettingsProperty.Settings.Save();
@@ -4235,7 +4235,7 @@ public class FrmMain : Form
 			Globals.oculus = new Oculus(text2, Globals.steam);
 			GetSteamPath();
 			GetSteamVR();
-			if (Operators.CompareString(SteamPath, "", TextCompare: false) != 0)
+			if (!string.IsNullOrEmpty(SteamPath))
 			{
 				vrManifestFileName = Path.Combine(SteamPath, "config\\steamapps.vrmanifest");
 				if (!File.Exists(vrManifestFileName))
@@ -4262,7 +4262,7 @@ public class FrmMain : Form
 				{
 					GetGames.GetFiles(OculusPath.TrimEnd('\\') + "\\Software\\Manifests");
 				}
-				if ((Operators.CompareString(MySettingsProperty.Settings.LibraryPath, "", TextCompare: false) != 0) & !string.IsNullOrWhiteSpace(MySettingsProperty.Settings.LibraryPath.ToString()))
+				if ((!string.IsNullOrEmpty(MySettingsProperty.Settings.LibraryPath)) & !string.IsNullOrWhiteSpace(MySettingsProperty.Settings.LibraryPath.ToString()))
 				{
 					string[] array2 = Strings.Split(MySettingsProperty.Settings.LibraryPath, ",");
 					foreach (string text3 in array2)
@@ -4393,7 +4393,7 @@ public class FrmMain : Form
 					if (defaultAudioEndpoint.FriendlyName.ToLower().Contains("rift"))
 					{
 						ToolStripMenuItem3.Text = "Set Fallback as default Audio/Mic";
-						if ((Operators.CompareString(MySettingsProperty.Settings.DefaultAudio, null, TextCompare: false) != 0) & (Operators.CompareString(MySettingsProperty.Settings.DefaultMic, null, TextCompare: false) != 0))
+						if ((!string.IsNullOrEmpty(MySettingsProperty.Settings.DefaultAudio)) & (!string.IsNullOrEmpty(MySettingsProperty.Settings.DefaultMic)))
 						{
 							ToolStripMenuItem3.Enabled = true;
 						}
@@ -4888,7 +4888,7 @@ public class FrmMain : Form
 		}
 		try
 		{
-			if (Operators.CompareString(SteamPath, "", TextCompare: false) != 0)
+			if (!string.IsNullOrEmpty(SteamPath))
 			{
 				string text = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData) + "\\openvr\\openvrpaths.vrpath";
 				if (Globals.dbg)
@@ -5017,77 +5017,77 @@ public class FrmMain : Form
 		{
 			Log.WriteToLog("Entering LoadVoiceSettings");
 		}
-		if (Operators.CompareString(MySettingsProperty.Settings.StartVoice, "", TextCompare: false) == 0)
+		if (string.IsNullOrEmpty(MySettingsProperty.Settings.StartVoice))
 		{
 			MySettingsProperty.Settings.StartVoice = "computer, start listening;speech on";
 			MySettingsProperty.Settings.StartVoiceEnabled = true;
 		}
-		if (Operators.CompareString(MySettingsProperty.Settings.StopVoice, "", TextCompare: false) == 0)
+		if (string.IsNullOrEmpty(MySettingsProperty.Settings.StopVoice))
 		{
 			MySettingsProperty.Settings.StopVoice = "computer, stop listening;speech off";
 			MySettingsProperty.Settings.StopVoiceEnabled = true;
 		}
-		if (Operators.CompareString(MySettingsProperty.Settings.EnableASW, "", TextCompare: false) == 0)
+		if (string.IsNullOrEmpty(MySettingsProperty.Settings.EnableASW))
 		{
 			MySettingsProperty.Settings.EnableASW = "enable spacewarp";
 			MySettingsProperty.Settings.EnableASWEnabled = true;
 		}
-		if (Operators.CompareString(MySettingsProperty.Settings.DisableASW, "", TextCompare: false) == 0)
+		if (string.IsNullOrEmpty(MySettingsProperty.Settings.DisableASW))
 		{
 			MySettingsProperty.Settings.DisableASW = "disable spacewarp";
 			MySettingsProperty.Settings.DisableASWEnabled = true;
 		}
-		if (Operators.CompareString(MySettingsProperty.Settings.ShowPD, "", TextCompare: false) == 0)
+		if (string.IsNullOrEmpty(MySettingsProperty.Settings.ShowPD))
 		{
 			MySettingsProperty.Settings.ShowPD = "show pixel density; show super sampling";
 			MySettingsProperty.Settings.ShowPDEnabled = true;
 		}
-		if (Operators.CompareString(MySettingsProperty.Settings.ShowPerf, "", TextCompare: false) == 0)
+		if (string.IsNullOrEmpty(MySettingsProperty.Settings.ShowPerf))
 		{
 			MySettingsProperty.Settings.ShowPerf = "show performance";
 			MySettingsProperty.Settings.ShowPerfEnabled = true;
 		}
-		if (Operators.CompareString(MySettingsProperty.Settings.Close, "", TextCompare: false) == 0)
+		if (string.IsNullOrEmpty(MySettingsProperty.Settings.Close))
 		{
 			MySettingsProperty.Settings.Close = "close overlay";
 			MySettingsProperty.Settings.CloseEnabled = true;
 		}
-		if (Operators.CompareString(MySettingsProperty.Settings.SetPD, "", TextCompare: false) == 0)
+		if (string.IsNullOrEmpty(MySettingsProperty.Settings.SetPD))
 		{
 			MySettingsProperty.Settings.SetPD = "set pixel density;set super sampling";
 			MySettingsProperty.Settings.SetPDEnabled = true;
 		}
-		if (Operators.CompareString(MySettingsProperty.Settings.ShowASW, "", TextCompare: false) == 0)
+		if (string.IsNullOrEmpty(MySettingsProperty.Settings.ShowASW))
 		{
 			MySettingsProperty.Settings.ShowASW = "show spacewarp";
 			MySettingsProperty.Settings.ShowASWEnabled = true;
 		}
-		if (Operators.CompareString(MySettingsProperty.Settings.LockASWOn, "", TextCompare: false) == 0)
+		if (string.IsNullOrEmpty(MySettingsProperty.Settings.LockASWOn))
 		{
 			MySettingsProperty.Settings.LockASWOn = "lock framerate";
 			MySettingsProperty.Settings.LockASWOnEnabled = true;
 		}
-		if (Operators.CompareString(MySettingsProperty.Settings.ShowLatency, "", TextCompare: false) == 0)
+		if (string.IsNullOrEmpty(MySettingsProperty.Settings.ShowLatency))
 		{
 			MySettingsProperty.Settings.ShowLatency = "show latency timing";
 			MySettingsProperty.Settings.ShowLatencyEnabled = true;
 		}
-		if (Operators.CompareString(MySettingsProperty.Settings.ShowApplicationRender, "", TextCompare: false) == 0)
+		if (string.IsNullOrEmpty(MySettingsProperty.Settings.ShowApplicationRender))
 		{
 			MySettingsProperty.Settings.ShowApplicationRender = "show application timing";
 			MySettingsProperty.Settings.ShowApplicationRenderEnabled = true;
 		}
-		if (Operators.CompareString(MySettingsProperty.Settings.ShowCompositorRender, "", TextCompare: false) == 0)
+		if (string.IsNullOrEmpty(MySettingsProperty.Settings.ShowCompositorRender))
 		{
 			MySettingsProperty.Settings.ShowCompositorRender = "show compositor timing";
 			MySettingsProperty.Settings.ShowCompositorRenderEnabled = true;
 		}
-		if (Operators.CompareString(MySettingsProperty.Settings.ShowVersion, "", TextCompare: false) == 0)
+		if (string.IsNullOrEmpty(MySettingsProperty.Settings.ShowVersion))
 		{
 			MySettingsProperty.Settings.ShowVersion = "show version";
 			MySettingsProperty.Settings.ShowVersionEnabled = true;
 		}
-		if (Operators.CompareString(MySettingsProperty.Settings.LaunchSteam, "", TextCompare: false) == 0)
+		if (string.IsNullOrEmpty(MySettingsProperty.Settings.LaunchSteam))
 		{
 			MySettingsProperty.Settings.LaunchSteam = "start steam;launch steam";
 			MySettingsProperty.Settings.LaunchSteamEnabled = true;
@@ -5284,7 +5284,7 @@ public class FrmMain : Form
 				ToolStripStartOVR.Enabled = false;
 				ToolStripStopOVR.Enabled = true;
 				ToolStripRestartOVR.Enabled = true;
-				if ((Operators.CompareString(GetConfig.ppdpstartup, "", TextCompare: false) != 0) & (Operators.CompareString(GetConfig.ppdpstartup, "0", TextCompare: false) != 0))
+				if ((!string.IsNullOrEmpty(GetConfig.ppdpstartup)) & (Operators.CompareString(GetConfig.ppdpstartup, "0", TextCompare: false) != 0))
 				{
 					Thread thread = new Thread(() =>
 					{
@@ -6058,7 +6058,7 @@ public class FrmMain : Form
 			MySettingsProperty.Settings.SetRiftAsDefault = true;
 			GetConfig.SetRiftDefault = true;
 			MySettingsProperty.Settings.Save();
-			if ((Operators.CompareString(MySettingsProperty.Settings.DefaultAudio, "", TextCompare: false) == 0) | (Operators.CompareString(MySettingsProperty.Settings.DefaultMic, "", TextCompare: false) == 0))
+			if ((string.IsNullOrEmpty(MySettingsProperty.Settings.DefaultAudio)) | (string.IsNullOrEmpty(MySettingsProperty.Settings.DefaultMic)))
 			{
 				Cursor = Cursors.WaitCursor;
 				MyProject.Forms.FrmSetFallback.ShowDialog();
@@ -6785,7 +6785,7 @@ public class FrmMain : Form
 		try
 		{
 			cpuTimer.Enabled = false;
-			if (Operators.CompareString(runningApp, "", TextCompare: false) == 0)
+			if (string.IsNullOrEmpty(runningApp))
 			{
 				cpuTimer.Enabled = false;
 				cpuTimer.Elapsed -= ApplyCpuPrioTick;
@@ -6848,7 +6848,7 @@ public class FrmMain : Form
 	{
 		try
 		{
-			if (Operators.CompareString(runningApp, "", TextCompare: false) == 0)
+			if (string.IsNullOrEmpty(runningApp))
 			{
 				aswTimer.Enabled = false;
 				aswTimer.Elapsed -= ApplyAswTick;
@@ -7042,11 +7042,11 @@ public class FrmMain : Form
 		Cursor = Cursors.WaitCursor;
 		if (Operators.CompareString(ToolStripMenuItem3.Text, "Set Rift as default Audio/Mic", TextCompare: false) == 0)
 		{
-			if (Operators.CompareString(MySettingsProperty.Settings.RiftAudioGuid, null, TextCompare: false) != 0)
+			if (!string.IsNullOrEmpty(MySettingsProperty.Settings.RiftAudioGuid))
 			{
 				RiftDefault.SetRiftDefaultAudioDevice();
 			}
-			if (Operators.CompareString(MySettingsProperty.Settings.RiftMicGuid, null, TextCompare: false) != 0)
+			if (!string.IsNullOrEmpty(MySettingsProperty.Settings.RiftMicGuid))
 			{
 				RiftDefault.SetRiftDefaultMicDevice();
 			}
@@ -7060,7 +7060,7 @@ public class FrmMain : Form
 		}
 		if (Operators.CompareString(ToolStripMenuItem3.Text, "Set Fallback as default Audio/Mic", TextCompare: false) == 0)
 		{
-			if (Operators.CompareString(MySettingsProperty.Settings.SystemDefaultAudioGuid, null, TextCompare: false) != 0)
+			if (!string.IsNullOrEmpty(MySettingsProperty.Settings.SystemDefaultAudioGuid))
 			{
 				AudioSwitcher.SetFallbackAudioDevice();
 			}
@@ -7069,7 +7069,7 @@ public class FrmMain : Form
 				Log.WriteToLog("Could not set fallback audio device, no device selected");
 				fmain.AddToListboxAndScroll("Could not set fallback audio device, no device selected");
 			}
-			if (Operators.CompareString(MySettingsProperty.Settings.SystemDefaultMicGuid, null, TextCompare: false) != 0)
+			if (!string.IsNullOrEmpty(MySettingsProperty.Settings.SystemDefaultMicGuid))
 			{
 				AudioSwitcher.SetFallbackMicDevice();
 			}
@@ -7078,7 +7078,7 @@ public class FrmMain : Form
 				Log.WriteToLog("Could not set fallback microphone device, no device selected");
 				fmain.AddToListboxAndScroll("Could not set fallback microphone device, no device selected");
 			}
-			if (Operators.CompareString(MySettingsProperty.Settings.SystemDefaultCommGuid, null, TextCompare: false) != 0)
+			if (!string.IsNullOrEmpty(MySettingsProperty.Settings.SystemDefaultCommGuid))
 			{
 				AudioSwitcher.SetFallbackCommMicDevice();
 			}
@@ -7087,7 +7087,7 @@ public class FrmMain : Form
 				Log.WriteToLog("Could not set fallback mic communications device, no device selected");
 				fmain.AddToListboxAndScroll("Could not set fallback mic communications device, no device selected");
 			}
-			if (Operators.CompareString(MySettingsProperty.Settings.SystemDefaultCommAudioGuid, null, TextCompare: false) != 0)
+			if (!string.IsNullOrEmpty(MySettingsProperty.Settings.SystemDefaultCommAudioGuid))
 			{
 				AudioSwitcher.SetFallbackCommAudioDevice();
 			}
@@ -7102,17 +7102,17 @@ public class FrmMain : Form
 				ToolStripMenuItem3.Text = "Set Rift as default Audio/Mic";
 			}
 		}
-		if ((Operators.CompareString(MySettingsProperty.Settings.SystemDefaultAudioGuid, null, TextCompare: false) == 0) & (Operators.CompareString(MySettingsProperty.Settings.SystemDefaultMicGuid, null, TextCompare: false) == 0))
+		if ((string.IsNullOrEmpty(MySettingsProperty.Settings.SystemDefaultAudioGuid)) & (string.IsNullOrEmpty(MySettingsProperty.Settings.SystemDefaultMicGuid)))
 		{
 			Interaction.MsgBox("Could not set fallback audio and microphone devices, no devices selected", MsgBoxStyle.Exclamation, "Warning");
 		}
 		else
 		{
-			if (Operators.CompareString(MySettingsProperty.Settings.SystemDefaultAudioGuid, null, TextCompare: false) == 0)
+			if (string.IsNullOrEmpty(MySettingsProperty.Settings.SystemDefaultAudioGuid))
 			{
 				Interaction.MsgBox("Could not set fallback audio device, no device selected", MsgBoxStyle.Exclamation, "Warning");
 			}
-			if (Operators.CompareString(MySettingsProperty.Settings.SystemDefaultMicGuid, null, TextCompare: false) == 0)
+			if (string.IsNullOrEmpty(MySettingsProperty.Settings.SystemDefaultMicGuid))
 			{
 				Interaction.MsgBox("Could not set fallback microphone device, no device selected", MsgBoxStyle.Exclamation, "Warning");
 			}
@@ -7185,7 +7185,7 @@ public class FrmMain : Form
 			}
 			else
 			{
-				if (Operators.CompareString(MySettingsProperty.Settings.OldCPUID, "", TextCompare: false) == 0)
+				if (string.IsNullOrEmpty(MySettingsProperty.Settings.OldCPUID))
 				{
 					MySettingsProperty.Settings.OldCPUID = cpuid;
 					MySettingsProperty.Settings.Save();
@@ -7222,7 +7222,7 @@ public class FrmMain : Form
 		}
 		try
 		{
-			if (Operators.CompareString(MySettingsProperty.Settings.OldCPUID, "", TextCompare: false) != 0)
+			if (!string.IsNullOrEmpty(MySettingsProperty.Settings.OldCPUID))
 			{
 				RegistryKey registryKey = MyProject.Computer.Registry.LocalMachine.OpenSubKey("HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0", writable: true);
 				registryKey.SetValue("ProcessorNameString", model);
@@ -7254,7 +7254,7 @@ public class FrmMain : Form
 		}
 		try
 		{
-			if (Operators.CompareString(MySettingsProperty.Settings.OldCPUID, "", TextCompare: false) != 0)
+			if (!string.IsNullOrEmpty(MySettingsProperty.Settings.OldCPUID))
 			{
 				RegistryKey registryKey = MyProject.Computer.Registry.LocalMachine.OpenSubKey("HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0", writable: true);
 				registryKey.SetValue("ProcessorNameString", MySettingsProperty.Settings.OldCPUID);
@@ -7529,7 +7529,7 @@ public class FrmMain : Form
 			{
 				return;
 			}
-			if ((MySettingsProperty.Settings.JoystickActivationKeyContinous | MySettingsProperty.Settings.JoystickActivationKeyPush) && Operators.CompareString(MySettingsProperty.Settings.JoystickVoiceActivationButton, "", TextCompare: false) != 0)
+			if ((MySettingsProperty.Settings.JoystickActivationKeyContinous | MySettingsProperty.Settings.JoystickActivationKeyPush) && !string.IsNullOrEmpty(MySettingsProperty.Settings.JoystickVoiceActivationButton))
 			{
 				Thread thread = new Thread(() =>
 				{
@@ -7874,7 +7874,7 @@ public class FrmMain : Form
 		{
 			GetGames.GetThirdPartyApps(OculusPath.TrimEnd('\\') + "\\CoreData\\Manifests");
 		}
-		if (Operators.CompareString(MySettingsProperty.Settings.LibraryPath, "", TextCompare: false) == 0)
+		if (string.IsNullOrEmpty(MySettingsProperty.Settings.LibraryPath))
 		{
 			return;
 		}
@@ -8722,7 +8722,7 @@ public class FrmMain : Form
 		}
 		string value = "";
 		FuncToKeyDictionary.TryGetValue(Key.ToString().ToUpper(), out value);
-		if (Operators.CompareString(value, "", TextCompare: false) != 0)
+		if (!string.IsNullOrEmpty(value))
 		{
 			if (Operators.CompareString(value, "ASW Auto", TextCompare: false) == 0)
 			{
@@ -8795,7 +8795,7 @@ public class FrmMain : Form
 			{
 				try
 				{
-					if (((Operators.CompareString(runningAppExe, "cmd.exe", TextCompare: false) != 0) & (Operators.CompareString(runningapp_displayname, "", TextCompare: false) != 0) & (pid != 0)) && AllAppsList.ContainsValue(runningapp_displayname))
+					if (((Operators.CompareString(runningAppExe, "cmd.exe", TextCompare: false) != 0) & (!string.IsNullOrEmpty(runningapp_displayname)) & (pid != 0)) && AllAppsList.ContainsValue(runningapp_displayname))
 					{
 						KillRunningApp.GetParentProcess(pid);
 						pid = 0;
@@ -9245,12 +9245,12 @@ public class FrmMain : Form
 			}
 			registryKey.SetValue("EncodeWidth", ComboBox3.Text, RegistryValueKind.DWord);
 			Log.WriteToLog("Quest Link option set: EncodeWidth = " + ComboBox3.Text);
-			if (Operators.CompareString(ComboBox6.Text, "", TextCompare: false) != 0)
+			if (!string.IsNullOrEmpty(ComboBox6.Text))
 			{
 				registryKey.SetValue("BitrateMbps", ComboBox6.Text, RegistryValueKind.DWord);
 				Log.WriteToLog("Quest Link option set: BitrateMbps = " + ComboBox6.Text);
 			}
-			if (Operators.CompareString(ComboBox7.Text, "", TextCompare: false) != 0)
+			if (!string.IsNullOrEmpty(ComboBox7.Text))
 			{
 				if (Operators.CompareString(ComboBox7.Text, "Disabled", TextCompare: false) == 0)
 				{
@@ -9395,7 +9395,7 @@ public class FrmMain : Form
 			}
 			string text = "";
 			text = OTTDB.GetLinkPresetValueByValues(ComboBox2.Text, ComboBox3.Text, ComboBox6.Text, ComboBox7.Text, ComboBox10.SelectedIndex.ToString());
-			if (Operators.CompareString(text, "", TextCompare: false) != 0)
+			if (!string.IsNullOrEmpty(text))
 			{
 				ComboBox4.Text = text;
 				Log.WriteToLog("Oculus Link Preset: " + text);
@@ -9465,7 +9465,7 @@ public class FrmMain : Form
 
 	private void ComboOVRPrio_SelectedIndexChanged(object sender, EventArgs e)
 	{
-		if (!GetConfig.IsReading && Operators.CompareString(ComboOVRPrio.SelectedItem.ToString(), "", TextCompare: false) != 0)
+		if (!GetConfig.IsReading && !string.IsNullOrEmpty(ComboOVRPrio.SelectedItem.ToString()))
 		{
 			ChangeCPUPrioOVR(ComboOVRPrio.SelectedItem.ToString());
 			MySettingsProperty.Settings.OVRSrvPrio = ComboOVRPrio.SelectedItem.ToString();

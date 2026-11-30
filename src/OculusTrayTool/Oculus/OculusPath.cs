@@ -159,7 +159,7 @@ internal sealed class OculusPath
 			{
 				Log.WriteToLog("* Not running as Administrator, cannot get Oculus path");
 			}
-			if (Operators.CompareString(MyProject.Forms.FrmMain.OculusPath, null, TextCompare: false) == 0)
+			if (string.IsNullOrEmpty(MyProject.Forms.FrmMain.OculusPath))
 			{
 				Log.WriteToLog("Could not get Oculus path from registry");
 			}

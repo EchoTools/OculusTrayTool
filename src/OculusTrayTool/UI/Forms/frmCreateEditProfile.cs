@@ -1483,7 +1483,7 @@ public class frmCreateEditProfile : Form
 
 	private void Button1_Click(object sender, EventArgs e)
 	{
-		if (Operators.CompareString(TextDisplayName.Text, null, TextCompare: false) == 0)
+		if (string.IsNullOrEmpty(TextDisplayName.Text))
 		{
 			return;
 		}
@@ -1562,7 +1562,7 @@ public class frmCreateEditProfile : Form
 	{
 		OpenFileDialog openFileDialog = new OpenFileDialog();
 		openFileDialog.Title = "Browse...";
-		if (Operators.CompareString(TextBoxPath.Text, "", TextCompare: false) != 0)
+		if (!string.IsNullOrEmpty(TextBoxPath.Text))
 		{
 			if (Directory.Exists(Path.GetDirectoryName(TextBoxPath.Text)))
 			{

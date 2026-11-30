@@ -587,13 +587,13 @@ internal sealed class OTTDB
 		try
 		{
 			SQLiteCommand sQLiteCommand = new SQLiteCommand(ott_cnn);
-			if (Operators.CompareString(asw, null, TextCompare: false) != 0)
+			if (!string.IsNullOrEmpty(asw))
 			{
 				sQLiteCommand.CommandText = "UPDATE profiles SET ASW=" + asw + " WHERE Path = \"" + path + "\"";
 				sQLiteCommand.ExecuteNonQuery();
 				Log.WriteToLog("Updated '" + name + "'. New ASW setting is '" + asw + "'");
 			}
-			if (Operators.CompareString(ppdp, null, TextCompare: false) != 0)
+			if (!string.IsNullOrEmpty(ppdp))
 			{
 				sQLiteCommand.CommandText = "UPDATE profiles SET PPDP=" + ppdp + " WHERE Path = \"" + path + "\"";
 				sQLiteCommand.ExecuteNonQuery();

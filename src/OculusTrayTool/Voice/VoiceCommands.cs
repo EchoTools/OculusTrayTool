@@ -336,7 +336,7 @@ internal sealed class VoiceCommands
 				});
 				thread2.Start();
 			}
-			if (Operators.CompareString(MyProject.Forms.FrmMain.runningApp, null, TextCompare: false) != 0)
+			if (!string.IsNullOrEmpty(MyProject.Forms.FrmMain.runningApp))
 			{
 				string value = "";
 				string value2 = "";
@@ -372,7 +372,7 @@ internal sealed class VoiceCommands
 				});
 				thread4.Start();
 			}
-			if (Operators.CompareString(MyProject.Forms.FrmMain.runningApp, "", TextCompare: false) != 0)
+			if (!string.IsNullOrEmpty(MyProject.Forms.FrmMain.runningApp))
 			{
 				string value3 = "";
 				if (MyProject.Forms.FrmMain.profilePriorityList.TryGetValue(MyProject.Forms.FrmMain.runningApp, out value3))
@@ -401,7 +401,7 @@ internal sealed class VoiceCommands
 				});
 				thread6.Start();
 			}
-			if (Operators.CompareString(MyProject.Forms.FrmMain.runningApp, "", TextCompare: false) != 0)
+			if (!string.IsNullOrEmpty(MyProject.Forms.FrmMain.runningApp))
 			{
 				string value4 = "";
 				if (MyProject.Forms.FrmMain.profilePriorityList.TryGetValue(MyProject.Forms.FrmMain.runningApp, out value4))
@@ -430,7 +430,7 @@ internal sealed class VoiceCommands
 				});
 				thread8.Start();
 			}
-			if (Operators.CompareString(MyProject.Forms.FrmMain.runningApp, "", TextCompare: false) != 0)
+			if (!string.IsNullOrEmpty(MyProject.Forms.FrmMain.runningApp))
 			{
 				string value5 = "";
 				if (MyProject.Forms.FrmMain.profilePriorityList.TryGetValue(MyProject.Forms.FrmMain.runningApp, out value5))

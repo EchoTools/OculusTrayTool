@@ -199,7 +199,7 @@ internal sealed class AirLink
 			process.Start();
 			process.WaitForExit();
 			string text = process.StandardError.ReadToEnd();
-			if (Operators.CompareString(text, "", TextCompare: false) != 0)
+			if (!string.IsNullOrEmpty(text))
 			{
 				MyProject.Forms.FrmMain.AddToListboxAndScroll(text);
 			}

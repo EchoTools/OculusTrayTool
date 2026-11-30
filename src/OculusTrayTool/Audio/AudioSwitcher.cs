@@ -72,7 +72,7 @@ internal sealed class AudioSwitcher
 		}
 		try
 		{
-			if (Operators.CompareString(MySettingsProperty.Settings.SetAudioCommOnStart, "", TextCompare: false) != 0)
+			if (!string.IsNullOrEmpty(MySettingsProperty.Settings.SetAudioCommOnStart))
 			{
 				if (Operators.CompareString(MySettingsProperty.Settings.SetAudioCommOnStart, "Use current default", TextCompare: false) == 0)
 				{
@@ -105,7 +105,7 @@ internal sealed class AudioSwitcher
 		}
 		try
 		{
-			if (Operators.CompareString(MySettingsProperty.Settings.SetMicOnStart, "", TextCompare: false) == 0)
+			if (string.IsNullOrEmpty(MySettingsProperty.Settings.SetMicOnStart))
 			{
 				return;
 			}
@@ -160,7 +160,7 @@ internal sealed class AudioSwitcher
 		}
 		try
 		{
-			if (Operators.CompareString(MySettingsProperty.Settings.SetMicCommOnStart, "", TextCompare: false) != 0)
+			if (!string.IsNullOrEmpty(MySettingsProperty.Settings.SetMicCommOnStart))
 			{
 				if (Operators.CompareString(MySettingsProperty.Settings.SetMicCommOnStart, "Use current default", TextCompare: false) == 0)
 				{
@@ -193,7 +193,7 @@ internal sealed class AudioSwitcher
 		}
 		try
 		{
-			if ((Operators.CompareString(MySettingsProperty.Settings.DefaultAudio, "", TextCompare: false) != 0) & !string.IsNullOrWhiteSpace(MySettingsProperty.Settings.DefaultAudio.ToString()) & (Operators.CompareString(MySettingsProperty.Settings.SystemDefaultAudioGuid, "", TextCompare: false) != 0) & !string.IsNullOrWhiteSpace(MySettingsProperty.Settings.SystemDefaultAudioGuid.ToString()))
+			if ((!string.IsNullOrEmpty(MySettingsProperty.Settings.DefaultAudio)) & !string.IsNullOrWhiteSpace(MySettingsProperty.Settings.DefaultAudio.ToString()) & (!string.IsNullOrEmpty(MySettingsProperty.Settings.SystemDefaultAudioGuid)) & !string.IsNullOrWhiteSpace(MySettingsProperty.Settings.SystemDefaultAudioGuid.ToString()))
 			{
 				if (Globals.dbg)
 				{
@@ -240,7 +240,7 @@ internal sealed class AudioSwitcher
 		}
 		try
 		{
-			if ((Operators.CompareString(MySettingsProperty.Settings.DefaultMic, "", TextCompare: false) != 0) & !string.IsNullOrWhiteSpace(MySettingsProperty.Settings.DefaultMic.ToString()) & (Operators.CompareString(MySettingsProperty.Settings.SystemDefaultMicGuid, "", TextCompare: false) != 0) & !string.IsNullOrWhiteSpace(MySettingsProperty.Settings.SystemDefaultMicGuid.ToString()))
+			if ((!string.IsNullOrEmpty(MySettingsProperty.Settings.DefaultMic)) & !string.IsNullOrWhiteSpace(MySettingsProperty.Settings.DefaultMic.ToString()) & (!string.IsNullOrEmpty(MySettingsProperty.Settings.SystemDefaultMicGuid)) & !string.IsNullOrWhiteSpace(MySettingsProperty.Settings.SystemDefaultMicGuid.ToString()))
 			{
 				if (Globals.dbg)
 				{
@@ -287,7 +287,7 @@ internal sealed class AudioSwitcher
 		}
 		try
 		{
-			if ((Operators.CompareString(MySettingsProperty.Settings.DefaultComm, "", TextCompare: false) != 0) & !string.IsNullOrWhiteSpace(MySettingsProperty.Settings.DefaultComm.ToString()) & (Operators.CompareString(MySettingsProperty.Settings.SystemDefaultCommGuid, "", TextCompare: false) != 0) & !string.IsNullOrWhiteSpace(MySettingsProperty.Settings.SystemDefaultCommGuid.ToString()))
+			if ((!string.IsNullOrEmpty(MySettingsProperty.Settings.DefaultComm)) & !string.IsNullOrWhiteSpace(MySettingsProperty.Settings.DefaultComm.ToString()) & (!string.IsNullOrEmpty(MySettingsProperty.Settings.SystemDefaultCommGuid)) & !string.IsNullOrWhiteSpace(MySettingsProperty.Settings.SystemDefaultCommGuid.ToString()))
 			{
 				if (Globals.dbg)
 				{
@@ -333,7 +333,7 @@ internal sealed class AudioSwitcher
 		}
 		try
 		{
-			if ((Operators.CompareString(MySettingsProperty.Settings.DefaultCommAudio, "", TextCompare: false) != 0) & !string.IsNullOrWhiteSpace(MySettingsProperty.Settings.DefaultCommAudio.ToString()) & (Operators.CompareString(MySettingsProperty.Settings.SystemDefaultCommAudioGuid, "", TextCompare: false) != 0) & !string.IsNullOrWhiteSpace(MySettingsProperty.Settings.SystemDefaultCommAudioGuid.ToString()))
+			if ((!string.IsNullOrEmpty(MySettingsProperty.Settings.DefaultCommAudio)) & !string.IsNullOrWhiteSpace(MySettingsProperty.Settings.DefaultCommAudio.ToString()) & (!string.IsNullOrEmpty(MySettingsProperty.Settings.SystemDefaultCommAudioGuid)) & !string.IsNullOrWhiteSpace(MySettingsProperty.Settings.SystemDefaultCommAudioGuid.ToString()))
 			{
 				if (Globals.dbg)
 				{

@@ -22,7 +22,7 @@ internal sealed class RunCommand
 
 	public static void Run_debug_tool(string ss)
 	{
-		if (Operators.CompareString(FrmMain.fmain.runningApp, "", TextCompare: false) != 0)
+		if (!string.IsNullOrEmpty(FrmMain.fmain.runningApp))
 		{
 			Log.WriteToLog(FrmMain.fmain.runningapp_displayname + ": Setting SuperSampling to " + ss);
 			FrmMain.fmain.AddToListboxAndScroll(FrmMain.fmain.runningapp_displayname + ": Setting SuperSampling to " + ss);
@@ -209,7 +209,7 @@ internal sealed class RunCommand
 	[MethodImpl(MethodImplOptions.Synchronized)]
 	public static void Run_debug_tool_fov(string info)
 	{
-		if (Operators.CompareString(FrmMain.fmain.runningApp, "", TextCompare: false) != 0)
+		if (!string.IsNullOrEmpty(FrmMain.fmain.runningApp))
 		{
 			Log.WriteToLog(FrmMain.fmain.runningapp_displayname + ": Setting FOV to " + info.Replace(" ", ";"));
 			FrmMain.fmain.AddToListboxAndScroll(FrmMain.fmain.runningapp_displayname + ": Setting FOV to " + info.Replace(" ", ";"));
@@ -262,7 +262,7 @@ internal sealed class RunCommand
 
 	public static void Run_debug_tool_agps(string info)
 	{
-		if (Operators.CompareString(FrmMain.fmain.runningApp, "", TextCompare: false) != 0)
+		if (!string.IsNullOrEmpty(FrmMain.fmain.runningApp))
 		{
 			Log.WriteToLog(FrmMain.fmain.runningapp_displayname + ": Setting Adaptive GPU Scaling to " + info);
 			FrmMain.fmain.AddToListboxAndScroll(FrmMain.fmain.runningapp_displayname + ": Setting Adaptive GPU Scaling to " + info);
@@ -309,7 +309,7 @@ internal sealed class RunCommand
 
 	public static void Run_debug_tool_force_mipmap(string info)
 	{
-		if (Operators.CompareString(FrmMain.fmain.runningApp, "", TextCompare: false) != 0)
+		if (!string.IsNullOrEmpty(FrmMain.fmain.runningApp))
 		{
 			Log.WriteToLog(FrmMain.fmain.runningapp_displayname + ": Setting Force MipMap Generation On All Layers to " + info.ToLower());
 			FrmMain.fmain.AddToListboxAndScroll(FrmMain.fmain.runningapp_displayname + ": Setting Force MipMap Generation On All Layers to " + info.ToLower());
@@ -356,7 +356,7 @@ internal sealed class RunCommand
 
 	public static void Run_debug_tool_offset_mipmap(string info)
 	{
-		if (Operators.CompareString(FrmMain.fmain.runningApp, "", TextCompare: false) != 0)
+		if (!string.IsNullOrEmpty(FrmMain.fmain.runningApp))
 		{
 			Log.WriteToLog(FrmMain.fmain.runningapp_displayname + ": Setting Offset MipMap Bias On All Layers to " + info);
 			FrmMain.fmain.AddToListboxAndScroll(FrmMain.fmain.runningapp_displayname + ": Setting Offset MipMap Bias On All Layers to " + info);

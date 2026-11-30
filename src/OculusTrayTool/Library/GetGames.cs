@@ -84,7 +84,7 @@ internal sealed class GetGames
 		string assetPath = Path.Combine(oculusPath, "CoreData\\Software\\StoreAssets");
 		string text = "";
 		string otherAssetPath = "";
-		if ((Operators.CompareString(MySettingsProperty.Settings.LibraryPath, "", TextCompare: false) != 0) & !string.IsNullOrWhiteSpace(MySettingsProperty.Settings.LibraryPath.ToString()))
+		if ((!string.IsNullOrEmpty(MySettingsProperty.Settings.LibraryPath)) & !string.IsNullOrWhiteSpace(MySettingsProperty.Settings.LibraryPath.ToString()))
 		{
 			string[] array = Strings.Split(MySettingsProperty.Settings.LibraryPath, ",");
 			text = array[0];
@@ -161,7 +161,7 @@ internal sealed class GetGames
 				}
 				else
 				{
-					if (!((Operators.CompareString(text5, "", TextCompare: false) != 0) & (Operators.CompareString(text4, "", TextCompare: false) != 0)))
+					if (!((!string.IsNullOrEmpty(text5)) & (!string.IsNullOrEmpty(text4))))
 					{
 						continue;
 					}
@@ -230,11 +230,11 @@ internal sealed class GetGames
 						}
 						continue;
 					}
-					if (Operators.CompareString(stringBuilder.ToString(), "", TextCompare: false) != 0)
+					if (!string.IsNullOrEmpty(stringBuilder.ToString()))
 					{
 						AddThirdPartyGameToList(assetPath, otherAssetPath, text2, steamGameList, displayNameAssetFile, text5, fileName, text4, text3);
 					}
-					if (Operators.CompareString(stringBuilder.ToString(), "", TextCompare: false) != 0)
+					if (!string.IsNullOrEmpty(stringBuilder.ToString()))
 					{
 						continue;
 					}
@@ -366,7 +366,7 @@ internal sealed class GetGames
 			string text = "";
 			string text2 = "";
 			string text3 = Path.Combine(oculusPath, "CoreData\\Software\\StoreAssets");
-			if ((Operators.CompareString(MySettingsProperty.Settings.LibraryPath, "", TextCompare: false) != 0) & !string.IsNullOrWhiteSpace(MySettingsProperty.Settings.LibraryPath.ToString()))
+			if ((!string.IsNullOrEmpty(MySettingsProperty.Settings.LibraryPath)) & !string.IsNullOrWhiteSpace(MySettingsProperty.Settings.LibraryPath.ToString()))
 			{
 				text = array[0];
 				text2 = Path.Combine(text, "Software\\StoreAssets");
@@ -426,7 +426,7 @@ internal sealed class GetGames
 					JObject jObject = JObject.Parse(json);
 					string text5 = "";
 					text5 = jObject.SelectToken("appId").ToString();
-					if (Operators.CompareString(text5, "", TextCompare: false) == 0)
+					if (string.IsNullOrEmpty(text5))
 					{
 						continue;
 					}
@@ -502,7 +502,7 @@ internal sealed class GetGames
 					{
 						Log.WriteToLog("    Appname is '" + text11 + "'");
 					}
-					if (!((Operators.CompareString(text11, "", TextCompare: false) != 0) & (Operators.CompareString(text8, "", TextCompare: false) != 0)))
+					if (!((!string.IsNullOrEmpty(text11)) & (!string.IsNullOrEmpty(text8))))
 					{
 						continue;
 					}

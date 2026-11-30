@@ -102,7 +102,7 @@ internal sealed class PowerPlans
 
 	public static void GetSetUsbSuspend(string filter, bool change)
 	{
-		if (Operators.CompareString(activePlanName, null, TextCompare: false) == 0)
+		if (string.IsNullOrEmpty(activePlanName))
 		{
 			if (!MyProject.Forms.FrmMain.ComboUSBsusp.Items.Contains("Not Available"))
 			{

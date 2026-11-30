@@ -574,7 +574,7 @@ public class Oculus
 				JObject jObject = JObject.Parse(json);
 				string text10 = jObject.SelectToken("appId").ToString();
 				ulong result = 0uL;
-				if (Operators.CompareString(text10, "", TextCompare: false) == 0)
+				if (string.IsNullOrEmpty(text10))
 				{
 					continue;
 				}
@@ -585,8 +585,8 @@ public class Oculus
 				text5 = jObject.SelectToken("launchParameters").ToString();
 				text3 = Path.Combine(Path.Combine(Path.GetDirectoryName(manifestPath), "Software"), text8.Replace("/", "\\").Replace("\\\\", "\\"));
 				text4 = text11.Replace("/", "\\").Replace("\\\\", "\\");
-				text6 = ((Operators.CompareString(text3, "", TextCompare: false) != 0) ? Path.GetDirectoryName(text3) : "");
-				text7 = ((Operators.CompareString(text3, "", TextCompare: false) != 0) ? Path.GetFileName(text3) : "");
+				text6 = ((!string.IsNullOrEmpty(text3)) ? Path.GetDirectoryName(text3) : "");
+				text7 = ((!string.IsNullOrEmpty(text3)) ? Path.GetFileName(text3) : "");
 				StringBuilder stringBuilder = new StringBuilder();
 				try
 				{
@@ -709,8 +709,8 @@ public class Oculus
 						string path3 = item2.Value.ToString().Replace("\\\\", "\\").Replace("/", "\\");
 						text4 = Path.GetDirectoryName(path3);
 						text3 = Path.GetFileName(path3);
-						libraryFolder = ((Operators.CompareString(text4, "", TextCompare: false) != 0) ? Path.GetDirectoryName(text4) : "");
-						installDir = ((Operators.CompareString(text4, "", TextCompare: false) != 0) ? Path.GetFileName(text4) : "");
+						libraryFolder = ((!string.IsNullOrEmpty(text4)) ? Path.GetDirectoryName(text4) : "");
+						installDir = ((!string.IsNullOrEmpty(text4)) ? Path.GetFileName(text4) : "");
 						if (text2.ToLower().EndsWith(".exe") || Operators.CompareString(text2.ToLower(), "unknown app", TextCompare: false) == 0)
 						{
 							text2 = Path.GetFileNameWithoutExtension(text3);
@@ -767,7 +767,7 @@ public class Oculus
 				{
 					text = null;
 				}
-				if (Operators.CompareString(text7, "", TextCompare: false) != 0)
+				if (!string.IsNullOrEmpty(text7))
 				{
 					try
 					{

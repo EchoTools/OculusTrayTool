@@ -1415,12 +1415,12 @@ public class frmVoiceSettings : Form
 	{
 		ButtonListen.Image = ImageList1.Images[0];
 		ButtonListen.Refresh();
-		if ((Operators.CompareString(ComboDevice.SelectedItem.ToString(), "Keyboard", TextCompare: false) != 0) & (Operators.CompareString(ComboDevice.SelectedItem.ToString(), "", TextCompare: false) != 0))
+		if ((Operators.CompareString(ComboDevice.SelectedItem.ToString(), "Keyboard", TextCompare: false) != 0) & (!string.IsNullOrEmpty(ComboDevice.SelectedItem.ToString())))
 		{
 			UpdateButtonLabel("Push button");
 			GetControllers.CaptureSelectedButton();
 		}
-		if ((Operators.CompareString(ComboDevice.SelectedItem.ToString(), "Keyboard", TextCompare: false) == 0) & (Operators.CompareString(ComboDevice.SelectedItem.ToString(), "", TextCompare: false) != 0))
+		if ((Operators.CompareString(ComboDevice.SelectedItem.ToString(), "Keyboard", TextCompare: false) == 0) & (!string.IsNullOrEmpty(ComboDevice.SelectedItem.ToString())))
 		{
 			LabelKey.Text = "Press key";
 		}
@@ -1687,7 +1687,7 @@ public class frmVoiceSettings : Form
 
 	private void ComboBox1_TextChanged(object sender, EventArgs e)
 	{
-		if (Operators.CompareString(ComboBox1.Text, null, TextCompare: false) == 0)
+		if (string.IsNullOrEmpty(ComboBox1.Text))
 		{
 			Button2.Enabled = false;
 		}

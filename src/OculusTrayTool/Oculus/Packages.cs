@@ -23,7 +23,7 @@ internal sealed class Packages
 				pipeline.Commands.AddScript(cmd);
 				Collection<PSObject> collection = pipeline.Invoke();
 				num = collection.Count;
-				if ((num != 0) & (Operators.CompareString(app, "", TextCompare: false) != 0))
+				if ((num != 0) & (!string.IsNullOrEmpty(app)))
 				{
 					foreach (PSObject item in collection)
 					{

@@ -33,7 +33,7 @@ internal sealed class MigrateSettings
 			if (!Information.IsNothing(xmlNode["StartMinimized"]))
 			{
 				XmlNode xmlNode2 = xmlDocument.SelectSingleNode("/Config/StartMinimized");
-				if (Operators.CompareString(xmlNode2.InnerText, "", TextCompare: false) == 0)
+				if (string.IsNullOrEmpty(xmlNode2.InnerText))
 				{
 					MySettingsProperty.Settings.StartMinimized = false;
 				}
@@ -49,7 +49,7 @@ internal sealed class MigrateSettings
 			if (!Information.IsNothing(xmlNode["StartHomeDelay"]))
 			{
 				XmlNode xmlNode2 = xmlDocument.SelectSingleNode("/Config/StartHomeDelay");
-				if (Operators.CompareString(xmlNode2.InnerText, "", TextCompare: false) == 0)
+				if (string.IsNullOrEmpty(xmlNode2.InnerText))
 				{
 					MySettingsProperty.Settings.StartHomeDelay = 3;
 				}
@@ -61,7 +61,7 @@ internal sealed class MigrateSettings
 			if (!Information.IsNothing(xmlNode["UseVoiceCommands"]))
 			{
 				XmlNode xmlNode2 = xmlDocument.SelectSingleNode("/Config/UseVoiceCommands");
-				if (Operators.CompareString(xmlNode2.InnerText, "", TextCompare: false) == 0)
+				if (string.IsNullOrEmpty(xmlNode2.InnerText))
 				{
 					MySettingsProperty.Settings.UseVoiceCommands = false;
 				}
@@ -77,7 +77,7 @@ internal sealed class MigrateSettings
 			if (!Information.IsNothing(xmlNode["DisableFrescoPower"]))
 			{
 				XmlNode xmlNode2 = xmlDocument.SelectSingleNode("/Config/DisableFrescoPower");
-				if (Operators.CompareString(xmlNode2.InnerText, "", TextCompare: false) == 0)
+				if (string.IsNullOrEmpty(xmlNode2.InnerText))
 				{
 					MySettingsProperty.Settings.DisableFrescoPower = false;
 				}
@@ -96,7 +96,7 @@ internal sealed class MigrateSettings
 			if (!Information.IsNothing(xmlNode["LibraryPath"]))
 			{
 				XmlNode xmlNode2 = xmlDocument.SelectSingleNode("/Config/LibraryPath");
-				if (Operators.CompareString(xmlNode2.InnerText, "", TextCompare: false) != 0 && Directory.Exists(xmlNode2.InnerText.TrimEnd('\\') + "\\Manifests"))
+				if (!string.IsNullOrEmpty(xmlNode2.InnerText) && Directory.Exists(xmlNode2.InnerText.TrimEnd('\\') + "\\Manifests"))
 				{
 					MySettingsProperty.Settings.LibraryPath = xmlNode2.InnerText;
 				}
@@ -104,7 +104,7 @@ internal sealed class MigrateSettings
 			if (!Information.IsNothing(xmlNode["PPDPStartup"]))
 			{
 				XmlNode xmlNode2 = xmlDocument.SelectSingleNode("/Config/PPDPStartup");
-				if (Operators.CompareString(xmlNode2.InnerText, "", TextCompare: false) == 0)
+				if (string.IsNullOrEmpty(xmlNode2.InnerText))
 				{
 					MySettingsProperty.Settings.PPDPStartup = "0";
 				}
@@ -116,7 +116,7 @@ internal sealed class MigrateSettings
 			if (!Information.IsNothing(xmlNode["PowerPlan"]))
 			{
 				XmlNode xmlNode2 = xmlDocument.SelectSingleNode("/Config/PowerPlan");
-				if (Operators.CompareString(xmlNode2.InnerText, "", TextCompare: false) != 0)
+				if (!string.IsNullOrEmpty(xmlNode2.InnerText))
 				{
 					MySettingsProperty.Settings.PowerPlanStart = xmlNode2.InnerText;
 				}
@@ -124,7 +124,7 @@ internal sealed class MigrateSettings
 			if (!Information.IsNothing(xmlNode["SpoofCPU"]))
 			{
 				XmlNode xmlNode2 = xmlDocument.SelectSingleNode("/Config/SpoofCPU");
-				if (Operators.CompareString(xmlNode2.InnerText, "", TextCompare: false) != 0)
+				if (!string.IsNullOrEmpty(xmlNode2.InnerText))
 				{
 					if (Operators.CompareString(xmlNode2.InnerText, "False", TextCompare: false) == 0)
 					{
@@ -139,7 +139,7 @@ internal sealed class MigrateSettings
 			if (!Information.IsNothing(xmlNode["StopOVR"]))
 			{
 				XmlNode xmlNode2 = xmlDocument.SelectSingleNode("/Config/StopOVR");
-				if (Operators.CompareString(xmlNode2.InnerText, "", TextCompare: false) == 0)
+				if (string.IsNullOrEmpty(xmlNode2.InnerText))
 				{
 					MySettingsProperty.Settings.StopOVR = false;
 				}
@@ -155,7 +155,7 @@ internal sealed class MigrateSettings
 			if (!Information.IsNothing(xmlNode["StartHomeOnServiceStart"]))
 			{
 				XmlNode xmlNode2 = xmlDocument.SelectSingleNode("/Config/StartHomeOnServiceStart");
-				if (Operators.CompareString(xmlNode2.InnerText, "", TextCompare: false) == 0)
+				if (string.IsNullOrEmpty(xmlNode2.InnerText))
 				{
 					MySettingsProperty.Settings.StartHomeOnServiceStart = false;
 				}
@@ -171,14 +171,14 @@ internal sealed class MigrateSettings
 			if (!Information.IsNothing(xmlNode["OculusPath"]))
 			{
 				XmlNode xmlNode2 = xmlDocument.SelectSingleNode("/Config/OculusPath");
-				if (Operators.CompareString(xmlNode2.InnerText, "", TextCompare: false) != 0)
+				if (!string.IsNullOrEmpty(xmlNode2.InnerText))
 				{
-					if (Operators.CompareString(MyProject.Forms.FrmMain.OculusPath, "", TextCompare: false) == 0)
+					if (string.IsNullOrEmpty(MyProject.Forms.FrmMain.OculusPath))
 					{
 						MySettingsProperty.Settings.OculusPath = xmlNode2.InnerText;
 					}
 				}
-				else if (Operators.CompareString(MyProject.Forms.FrmMain.OculusPath, "", TextCompare: false) != 0)
+				else if (!string.IsNullOrEmpty(MyProject.Forms.FrmMain.OculusPath))
 				{
 					MySettingsProperty.Settings.OculusPath = MyProject.Forms.FrmMain.OculusPath;
 				}
@@ -186,7 +186,7 @@ internal sealed class MigrateSettings
 			if (!Information.IsNothing(xmlNode["StartOVR"]))
 			{
 				XmlNode xmlNode2 = xmlDocument.SelectSingleNode("/Config/StartOVR");
-				if (Operators.CompareString(xmlNode2.InnerText, "", TextCompare: false) == 0)
+				if (string.IsNullOrEmpty(xmlNode2.InnerText))
 				{
 					MySettingsProperty.Settings.StartOVR = false;
 				}
@@ -214,7 +214,7 @@ internal sealed class MigrateSettings
 			if (!Information.IsNothing(xmlNode["StartHomeOnToolStart"]))
 			{
 				XmlNode xmlNode2 = xmlDocument.SelectSingleNode("/Config/StartHomeOnToolStart");
-				if (Operators.CompareString(xmlNode2.InnerText, "", TextCompare: false) == 0)
+				if (string.IsNullOrEmpty(xmlNode2.InnerText))
 				{
 					MySettingsProperty.Settings.StartHomeOnToolStart = false;
 				}
@@ -230,7 +230,7 @@ internal sealed class MigrateSettings
 			if (!Information.IsNothing(xmlNode["CloseHomeOnExit"]))
 			{
 				XmlNode xmlNode2 = xmlDocument.SelectSingleNode("/Config/CloseHomeOnExit");
-				if (Operators.CompareString(xmlNode2.InnerText, "", TextCompare: false) == 0)
+				if (string.IsNullOrEmpty(xmlNode2.InnerText))
 				{
 					MySettingsProperty.Settings.CloseHomeOnExit = false;
 				}
@@ -246,7 +246,7 @@ internal sealed class MigrateSettings
 			if (!Information.IsNothing(xmlNode["HideAltTab"]))
 			{
 				XmlNode xmlNode2 = xmlDocument.SelectSingleNode("/Config/HideAltTab");
-				if (Operators.CompareString(xmlNode2.InnerText, "", TextCompare: false) == 0)
+				if (string.IsNullOrEmpty(xmlNode2.InnerText))
 				{
 					MySettingsProperty.Settings.HideAltTab = false;
 				}
@@ -262,7 +262,7 @@ internal sealed class MigrateSettings
 			if (!Information.IsNothing(xmlNode["DefaultAudio"]))
 			{
 				XmlNode xmlNode2 = xmlDocument.SelectSingleNode("/Config/DefaultAudio");
-				if (Operators.CompareString(xmlNode2.InnerText, "", TextCompare: false) == 0)
+				if (string.IsNullOrEmpty(xmlNode2.InnerText))
 				{
 					MySettingsProperty.Settings.DefaultAudio = "";
 				}
@@ -274,7 +274,7 @@ internal sealed class MigrateSettings
 			if (!Information.IsNothing(xmlNode["DefaultMic"]))
 			{
 				XmlNode xmlNode2 = xmlDocument.SelectSingleNode("/Config/DefaultMic");
-				if (Operators.CompareString(xmlNode2.InnerText, "", TextCompare: false) == 0)
+				if (string.IsNullOrEmpty(xmlNode2.InnerText))
 				{
 					MySettingsProperty.Settings.DefaultMic = "";
 				}
@@ -286,7 +286,7 @@ internal sealed class MigrateSettings
 			if (!Information.IsNothing(xmlNode["SetRiftAsDefault"]))
 			{
 				XmlNode xmlNode2 = xmlDocument.SelectSingleNode("/Config/SetRiftAsDefault");
-				if (Operators.CompareString(xmlNode2.InnerText, "", TextCompare: false) == 0)
+				if (string.IsNullOrEmpty(xmlNode2.InnerText))
 				{
 					MySettingsProperty.Settings.SetRiftAsDefault = false;
 				}
@@ -302,7 +302,7 @@ internal sealed class MigrateSettings
 			if (!Information.IsNothing(xmlNode["SetRiftAudioDefault"]))
 			{
 				XmlNode xmlNode2 = xmlDocument.SelectSingleNode("/Config/SetRiftAudioDefault");
-				if (Operators.CompareString(xmlNode2.InnerText, "", TextCompare: false) == 0)
+				if (string.IsNullOrEmpty(xmlNode2.InnerText))
 				{
 					MySettingsProperty.Settings.SetRiftAudioDefault = 0;
 				}
@@ -318,7 +318,7 @@ internal sealed class MigrateSettings
 			if (!Information.IsNothing(xmlNode["SetRiftMicDefault"]))
 			{
 				XmlNode xmlNode2 = xmlDocument.SelectSingleNode("/Config/SetRiftMicDefault");
-				if (Operators.CompareString(xmlNode2.InnerText, "", TextCompare: false) == 0)
+				if (string.IsNullOrEmpty(xmlNode2.InnerText))
 				{
 					MySettingsProperty.Settings.SetRiftMicDefault = 0;
 				}
@@ -334,7 +334,7 @@ internal sealed class MigrateSettings
 			if (!Information.IsNothing(xmlNode["UseHotKeys"]))
 			{
 				XmlNode xmlNode2 = xmlDocument.SelectSingleNode("/Config/UseHotKeys");
-				if (Operators.CompareString(xmlNode2.InnerText, "", TextCompare: false) == 0)
+				if (string.IsNullOrEmpty(xmlNode2.InnerText))
 				{
 					MySettingsProperty.Settings.UseHotKeys = false;
 				}
@@ -350,7 +350,7 @@ internal sealed class MigrateSettings
 			if (!Information.IsNothing(xmlNode["ASW"]))
 			{
 				XmlNode xmlNode2 = xmlDocument.SelectSingleNode("/Config/ASW");
-				if (Operators.CompareString(xmlNode2.InnerText, "", TextCompare: false) == 0)
+				if (string.IsNullOrEmpty(xmlNode2.InnerText))
 				{
 					MySettingsProperty.Settings.ASW = 0;
 				}
@@ -362,7 +362,7 @@ internal sealed class MigrateSettings
 			if (!Information.IsNothing(xmlNode["CloseOnX"]))
 			{
 				XmlNode xmlNode2 = xmlDocument.SelectSingleNode("/Config/CloseOnX");
-				if (Operators.CompareString(xmlNode2.InnerText, "", TextCompare: false) == 0)
+				if (string.IsNullOrEmpty(xmlNode2.InnerText))
 				{
 					MySettingsProperty.Settings.CloseOnX = false;
 				}
@@ -453,7 +453,7 @@ internal sealed class MigrateSettings
 				JObject jObject = JObject.Parse(json);
 				string text = "";
 				text = jObject.SelectToken("appId").ToString();
-				if (Operators.CompareString(text, "", TextCompare: false) != 0)
+				if (!string.IsNullOrEmpty(text))
 				{
 					continue;
 				}
@@ -506,7 +506,7 @@ internal sealed class MigrateSettings
 				}
 				string value = "";
 				oldProfiles.TryGetValue(Path.GetFileName(fileName), out value);
-				if (Operators.CompareString(value, "", TextCompare: false) != 0)
+				if (!string.IsNullOrEmpty(value))
 				{
 					string[] array = Strings.Split(value, ",");
 					string ppdp = array[0];
@@ -594,7 +594,7 @@ internal sealed class MigrateSettings
 				{
 					Log.WriteToMigrateLog("    appId is '" + text2 + "'");
 				}
-				if (Operators.CompareString(text2, "", TextCompare: false) != 0)
+				if (!string.IsNullOrEmpty(text2))
 				{
 					string text3 = jObject.SelectToken("canonicalName").ToString();
 					if (Globals.dbg)
@@ -651,7 +651,7 @@ internal sealed class MigrateSettings
 						}
 						string value2 = "";
 						oldProfiles.TryGetValue(Path.GetFileName(text4), out value2);
-						if (Operators.CompareString(value2, "", TextCompare: false) != 0)
+						if (!string.IsNullOrEmpty(value2))
 						{
 							string[] array = Strings.Split(value2, ",");
 							string ppdp = array[0];

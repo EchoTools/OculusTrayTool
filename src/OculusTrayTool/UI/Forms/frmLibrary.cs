@@ -1335,7 +1335,7 @@ public class frmLibrary : Form
 					}
 				}
 			}
-			if (Operators.CompareString(text4, "", TextCompare: false) == 0)
+			if (string.IsNullOrEmpty(text4))
 			{
 				continue;
 			}
@@ -1730,7 +1730,7 @@ public class frmLibrary : Form
 					goto IL_0041;
 					IL_0041:
 					num2 = 6;
-					if (Operators.CompareString(MyProject.Forms.FrmMain.SteamPath, "", TextCompare: false) != 0)
+					if (!string.IsNullOrEmpty(MyProject.Forms.FrmMain.SteamPath))
 					{
 						goto IL_0069;
 					}
@@ -2068,7 +2068,7 @@ public class frmLibrary : Form
 					goto IL_06f0;
 					IL_0528:
 					num2 = 75;
-					if (Operators.CompareString(stringBuilder.ToString(), "", TextCompare: false) != 0)
+					if (!string.IsNullOrEmpty(stringBuilder.ToString()))
 					{
 						goto IL_0546;
 					}
@@ -2090,7 +2090,7 @@ public class frmLibrary : Form
 					goto IL_0584;
 					IL_0584:
 					num2 = 80;
-					if (Operators.CompareString(stringBuilder.ToString(), "", TextCompare: false) == 0)
+					if (string.IsNullOrEmpty(stringBuilder.ToString()))
 					{
 						goto IL_05a5;
 					}
@@ -2355,7 +2355,7 @@ public class frmLibrary : Form
 		{
 			GetThirdPartyApps(MyProject.Forms.FrmMain.OculusPath.TrimEnd('\\') + "\\CoreData\\Manifests");
 		}
-		if (Operators.CompareString(MySettingsProperty.Settings.LibraryPath, "", TextCompare: false) != 0)
+		if (!string.IsNullOrEmpty(MySettingsProperty.Settings.LibraryPath))
 		{
 			string[] array = Strings.Split(MySettingsProperty.Settings.LibraryPath, ",");
 			foreach (string text in array)
@@ -2384,7 +2384,7 @@ public class frmLibrary : Form
 		{
 			GetGames.GetThirdPartyApps(MyProject.Forms.FrmMain.OculusPath.TrimEnd('\\') + "\\CoreData\\Manifests");
 		}
-		if (Operators.CompareString(MySettingsProperty.Settings.LibraryPath, "", TextCompare: false) != 0)
+		if (!string.IsNullOrEmpty(MySettingsProperty.Settings.LibraryPath))
 		{
 			string[] array2 = Strings.Split(MySettingsProperty.Settings.LibraryPath, ",");
 			foreach (string text2 in array2)
@@ -2530,7 +2530,7 @@ public class frmLibrary : Form
 			jsonWriter.WritePropertyName("launchFile");
 			jsonWriter.WriteNull();
 			jsonWriter.WritePropertyName("launchParameters");
-			if (Operators.CompareString(parameters, "", TextCompare: false) == 0)
+			if (string.IsNullOrEmpty(parameters))
 			{
 				jsonWriter.WriteNull();
 			}
@@ -2624,7 +2624,7 @@ public class frmLibrary : Form
 				text = list[0];
 				text2 = list[1];
 			}
-			if ((Operators.CompareString(text, "", TextCompare: false) != 0) & File.Exists(text))
+			if ((!string.IsNullOrEmpty(text)) & File.Exists(text))
 			{
 				MyProject.Forms.FrmMain.ManualStart = true;
 				if (!MyProject.Forms.FrmMain.HomeIsRunning)
@@ -2642,7 +2642,7 @@ public class frmLibrary : Form
 					Log.WriteToLog("No profile found for '" + text + "'");
 				}
 				Log.WriteToLog("Launching " + ListView1.SelectedItems[0].Text);
-				if (Operators.CompareString(text2, "", TextCompare: false) != 0)
+				if (!string.IsNullOrEmpty(text2))
 				{
 					Log.WriteToLog(" -> " + text.TrimStart().TrimEnd() + " " + text2.TrimStart().TrimEnd());
 				}
@@ -2792,7 +2792,7 @@ public class frmLibrary : Form
 			JObject jObject = (JObject)JToken.Parse(json);
 			string text2 = (string)jObject.SelectToken("canonicalName");
 			string text3 = ((string)jObject.SelectToken("launchFile")).Replace("/", "\\").Replace("\\\\", "\\");
-			text = ((Operators.CompareString(customParms, "", TextCompare: false) != 0) ? customParms : ((string)jObject.SelectToken("launchParameters")));
+			text = ((!string.IsNullOrEmpty(customParms)) ? customParms : ((string)jObject.SelectToken("launchParameters")));
 			if (ListView1.SelectedItems[0].Tag.ToString().Contains("3rdParty"))
 			{
 				item = text3.Replace("/", "\\").Replace("\\\\", "\\");
@@ -2902,7 +2902,7 @@ public class frmLibrary : Form
 			}
 			MyProject.Forms.frmLaunchOptions.TextBox1.Text = text2;
 			MyProject.Forms.frmLaunchOptions.ShowDialog();
-			if (!MyProject.Forms.frmLaunchOptions.optionsCanceled && ((Operators.CompareString(text, "", TextCompare: false) != 0) & File.Exists(text)))
+			if (!MyProject.Forms.frmLaunchOptions.optionsCanceled && ((!string.IsNullOrEmpty(text)) & File.Exists(text)))
 			{
 				MyProject.Forms.FrmMain.ManualStart = true;
 				Log.WriteToLog("Launching " + ListView1.SelectedItems[0].Text);
@@ -3175,7 +3175,7 @@ public class frmLibrary : Form
 
 	private void AddSteamVRToolStripMenuItem_Click(object sender, EventArgs e)
 	{
-		if (Operators.CompareString(MyProject.Forms.FrmMain.steamvr, "", TextCompare: false) == 0)
+		if (string.IsNullOrEmpty(MyProject.Forms.FrmMain.steamvr))
 		{
 			Interaction.MsgBox("Could not locate Steam VR path", MsgBoxStyle.Critical, "Error");
 			return;

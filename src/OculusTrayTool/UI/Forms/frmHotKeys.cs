@@ -631,7 +631,7 @@ public class frmHotKeys : Form
 
 	private void Button2_Click(object sender, EventArgs e)
 	{
-		if (Operators.CompareString(ComboFunction.Text, "", TextCompare: false) == 0)
+		if (string.IsNullOrEmpty(ComboFunction.Text))
 		{
 			return;
 		}

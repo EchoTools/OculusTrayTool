@@ -1810,7 +1810,7 @@ public class frmProfiles : Form
 		{
 			GetGames.GetThirdPartyApps(MyProject.Forms.FrmMain.OculusPath.TrimEnd('\\') + "\\CoreData\\Manifests");
 		}
-		if (Operators.CompareString(MySettingsProperty.Settings.LibraryPath, "", TextCompare: false) == 0)
+		if (string.IsNullOrEmpty(MySettingsProperty.Settings.LibraryPath))
 		{
 			return;
 		}
@@ -2044,7 +2044,7 @@ public class frmProfiles : Form
 						text = list[0];
 						text2 = list[1];
 					}
-					if ((Operators.CompareString(text, "", TextCompare: false) != 0) & File.Exists(text))
+					if ((!string.IsNullOrEmpty(text)) & File.Exists(text))
 					{
 						MyProject.Forms.FrmMain.ManualStart = true;
 						if (!MyProject.Forms.FrmMain.HomeIsRunning)
@@ -2062,7 +2062,7 @@ public class frmProfiles : Form
 							Log.WriteToLog("No profile found for '" + text + "'");
 							FrmMain.fmain.AddToListboxAndScroll("No profile found for '" + text + "'");
 						}
-						if (Operators.CompareString(text2, "", TextCompare: false) != 0)
+						if (!string.IsNullOrEmpty(text2))
 						{
 							Log.WriteToLog("Launching " + ListView1.SelectedItems[0].Text + " (" + text.TrimStart().TrimEnd() + text2.TrimStart().TrimEnd() + ")");
 						}
@@ -2197,7 +2197,7 @@ public class frmProfiles : Form
 		JObject jObject = (JObject)JToken.Parse(json);
 		string text3 = (string)jObject.SelectToken("canonicalName");
 		string text4 = ((string)jObject.SelectToken("launchFile")).Replace("\\\\", "\\").Replace("/", "\\");
-		text2 = ((Operators.CompareString(customParms, "", TextCompare: false) != 0) ? customParms : ((string)jObject.SelectToken("launchParameters")));
+		text2 = ((!string.IsNullOrEmpty(customParms)) ? customParms : ((string)jObject.SelectToken("launchParameters")));
 		text = text4.Replace("\\\\", "\\").Replace("/", "\\");
 		string[] array = Strings.Split(MySettingsProperty.Settings.LibraryPath, ",");
 		string[] array2 = array;
@@ -2237,11 +2237,11 @@ public class frmProfiles : Form
 				{
 					return;
 				}
-				if (Operators.CompareString(MyProject.Forms.frmLaunchOptions.TextBox1.Text, "", TextCompare: false) != 0)
+				if (!string.IsNullOrEmpty(MyProject.Forms.frmLaunchOptions.TextBox1.Text))
 				{
 					text2 = text2 + " " + MyProject.Forms.frmLaunchOptions.TextBox1.Text;
 				}
-				if ((Operators.CompareString(text, "", TextCompare: false) != 0) & File.Exists(text))
+				if ((!string.IsNullOrEmpty(text)) & File.Exists(text))
 				{
 					MyProject.Forms.FrmMain.ManualStart = true;
 					if (!MyProject.Forms.FrmMain.HomeIsRunning)
@@ -2261,7 +2261,7 @@ public class frmProfiles : Form
 						FrmMain.fmain.AddToListboxAndScroll("No profile found for '" + text + "'");
 					}
 					FrmMain.fmain.AddToListboxAndScroll("Launching " + ListView1.SelectedItems[0].Text + " with params '" + text2.TrimStart().TrimEnd() + "'");
-					if (Operators.CompareString(text2, "", TextCompare: false) != 0)
+					if (!string.IsNullOrEmpty(text2))
 					{
 						Log.WriteToLog("Launching " + ListView1.SelectedItems[0].Text + " (" + text.TrimStart().TrimEnd() + text2.TrimStart().TrimEnd() + ")");
 					}

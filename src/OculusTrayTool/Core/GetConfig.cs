@@ -75,7 +75,7 @@ internal sealed class GetConfig
 				}
 				MyProject.Forms.FrmMain.ComboPowerPlanStart.Text = MySettingsProperty.Settings.PowerPlanStart;
 			}
-			else if ((Operators.CompareString(MySettingsProperty.Settings.PowerPlanStart, "Not Used", TextCompare: false) == 0) | (Operators.CompareString(MySettingsProperty.Settings.PowerPlanStart, "", TextCompare: false) == 0))
+			else if ((Operators.CompareString(MySettingsProperty.Settings.PowerPlanStart, "Not Used", TextCompare: false) == 0) | (string.IsNullOrEmpty(MySettingsProperty.Settings.PowerPlanStart)))
 			{
 				MyProject.Forms.FrmMain.ComboPowerPlanStart.Text = "Not Used";
 				PowerPlans.GetActivePowerPlan();
@@ -88,7 +88,7 @@ internal sealed class GetConfig
 			{
 				MyProject.Forms.FrmMain.ComboPowerPlanExit.Text = MySettingsProperty.Settings.PowerPlanExit;
 			}
-			else if ((Operators.CompareString(MySettingsProperty.Settings.PowerPlanExit, "Not Used", TextCompare: false) == 0) | (Operators.CompareString(MySettingsProperty.Settings.PowerPlanExit, "", TextCompare: false) == 0))
+			else if ((Operators.CompareString(MySettingsProperty.Settings.PowerPlanExit, "Not Used", TextCompare: false) == 0) | (string.IsNullOrEmpty(MySettingsProperty.Settings.PowerPlanExit)))
 			{
 				MyProject.Forms.FrmMain.ComboPowerPlanExit.Text = "Not Used";
 			}
@@ -172,7 +172,7 @@ internal sealed class GetConfig
 				Log.WriteToLog("Reading setting LibraryPath");
 			}
 			bool flag = false;
-			if ((Operators.CompareString(MySettingsProperty.Settings.LibraryPath, "", TextCompare: false) != 0) & !string.IsNullOrWhiteSpace(MySettingsProperty.Settings.LibraryPath.ToString()))
+			if ((!string.IsNullOrEmpty(MySettingsProperty.Settings.LibraryPath)) & !string.IsNullOrWhiteSpace(MySettingsProperty.Settings.LibraryPath.ToString()))
 			{
 				string[] array = Strings.Split(MySettingsProperty.Settings.LibraryPath, ",");
 				string[] array2 = array;
@@ -203,7 +203,7 @@ internal sealed class GetConfig
 					{
 						if (!MySettingsProperty.Settings.LibraryPath.Contains(item))
 						{
-							if (Operators.CompareString(MySettingsProperty.Settings.LibraryPath, "", TextCompare: false) != 0)
+							if (!string.IsNullOrEmpty(MySettingsProperty.Settings.LibraryPath))
 							{
 								MySettings settings;
 								(settings = MySettingsProperty.Settings).LibraryPath = settings.LibraryPath + "," + item;
@@ -251,7 +251,7 @@ internal sealed class GetConfig
 			{
 				Log.WriteToLog("Reading setting OculusPath");
 			}
-			if (Operators.CompareString(FrmMain.fmain.OculusPath, "", TextCompare: false) == 0)
+			if (string.IsNullOrEmpty(FrmMain.fmain.OculusPath))
 			{
 				FrmMain.fmain.OculusPath = MySettingsProperty.Settings.OculusPath;
 			}
@@ -288,15 +288,15 @@ internal sealed class GetConfig
 			{
 				Log.WriteToLog("Reading setting FOV");
 			}
-			if (Operators.CompareString(MySettingsProperty.Settings.FOVh, null, TextCompare: false) != 0)
+			if (!string.IsNullOrEmpty(MySettingsProperty.Settings.FOVh))
 			{
 				MyProject.Forms.FrmMain.NumericFOVh.Value = Conversions.ToDecimal(MySettingsProperty.Settings.FOVh);
 			}
-			if (Operators.CompareString(MySettingsProperty.Settings.FOVv, null, TextCompare: false) != 0)
+			if (!string.IsNullOrEmpty(MySettingsProperty.Settings.FOVv))
 			{
 				MyProject.Forms.FrmMain.NumericFOVv.Value = Conversions.ToDecimal(MySettingsProperty.Settings.FOVv);
 			}
-			if (Operators.CompareString(MySettingsProperty.Settings.HotKeyCombos, "", TextCompare: false) != 0)
+			if (!string.IsNullOrEmpty(MySettingsProperty.Settings.HotKeyCombos))
 			{
 				if (Globals.dbg)
 				{
@@ -308,7 +308,7 @@ internal sealed class GetConfig
 			{
 				Log.WriteToLog("Reading setting UseHotKeys");
 			}
-			if (MySettingsProperty.Settings.UseHotKeys & (Operators.CompareString(MySettingsProperty.Settings.HotKeyCombos, "", TextCompare: false) != 0))
+			if (MySettingsProperty.Settings.UseHotKeys & (!string.IsNullOrEmpty(MySettingsProperty.Settings.HotKeyCombos)))
 			{
 				UseHotKeys = true;
 				MyProject.Forms.FrmMain.HotKeysCheckBox.Checked = true;
@@ -482,7 +482,7 @@ internal sealed class GetConfig
 			}
 			MyProject.Forms.FrmMain.ComboBox8.Text = MySettingsProperty.Settings.ForceMipmap;
 			MyProject.Forms.FrmMain.ComboBox9.Text = MySettingsProperty.Settings.OffsetMipmap;
-			if (Operators.CompareString(MySettingsProperty.Settings.DesktopResolution, "", TextCompare: false) == 0)
+			if (string.IsNullOrEmpty(MySettingsProperty.Settings.DesktopResolution))
 			{
 				MySettingsProperty.Settings.DesktopResolution = Conversions.ToString(MyProject.Forms.FrmMain.GetCurrentResolution());
 			}
