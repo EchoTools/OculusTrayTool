@@ -99,6 +99,11 @@ internal static class Http
 		return Task.Run(() => GetStatusAsync(url)).GetAwaiter().GetResult();
 	}
 
+	public static long? GetContentLength(string url)
+	{
+		return Task.Run(() => GetContentLengthAsync(url)).GetAwaiter().GetResult();
+	}
+
 	public static byte[] GetBytes(string url, Action<DownloadProgress> progress = null)
 	{
 		return Task.Run(() => GetBytesAsync(url, progress)).GetAwaiter().GetResult();

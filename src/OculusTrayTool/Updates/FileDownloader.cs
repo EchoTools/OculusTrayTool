@@ -2,7 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
-using System.Net;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace OculusTrayTool;
 
@@ -12,9 +13,7 @@ public class FileDownloader : IDisposable
 
 	private const int DEFAULT_SPEED_SAMPLES = 10;
 
-	private const string DEFAULT_USER_AGENT = "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 5.1; .NET CLR 1.1.4322; .NET CLR 2.0.50727)";
-
-	private WebClient m_webClient;
+	private CancellationTokenSource m_cancellation;
 
 	private List<DownloadFileNode> m_downloadFileList;
 
@@ -56,24 +55,6 @@ public class FileDownloader : IDisposable
 
 	public FileDownloader(List<DownloadFileNode> downloadFileList)
 	{
-		m_webClient = null;
-		m_downloadFileList = null;
-		m_fileIndex = 0;
-		m_totalBytesReceived = 0L;
-		m_totalBytesToReceive = 0L;
-		m_lastBytesReceived = 0L;
-		m_speedStopwatch = null;
-		m_speedSampleIndex = 0;
-		m_speedSampleArray = null;
-		m_downloadSpeed = 0.0;
-		m_disposed = false;
-		try
-		{
-			ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
-		}
-		catch (Exception)
-		{
-		}
 		m_speedStopwatch = new Stopwatch();
 		m_speedSampleArray = new double[11];
 		m_downloadFileList = new List<DownloadFileNode>();
@@ -91,33 +72,81 @@ public class FileDownloader : IDisposable
 
 	public bool Start()
 	{
-		return TryDownload();
+		if (AreAllFileDownloadCompleted())
+		{
+			return false;
+		}
+		m_cancellation = new CancellationTokenSource();
+		CancellationToken token = m_cancellation.Token;
+		Task.Run(() => DownloadAllAsync(token));
+		return true;
 	}
 
 	public bool Cancel()
 	{
 		lock (m_downloadFileList)
 		{
-			if (m_webClient == null)
+			if (m_cancellation == null)
 			{
 				return false;
 			}
-			m_webClient.CancelAsync();
+			m_cancellation.Cancel();
 			m_downloadFileList.Clear();
 		}
 		return true;
 	}
 
-	private bool TryDownload()
+	private async Task DownloadAllAsync(CancellationToken cancellationToken)
 	{
-		if (AreAllFileDownloadCompleted())
+		while (true)
 		{
-			return false;
+			DownloadFileNode downloadFileNode;
+			lock (m_downloadFileList)
+			{
+				if (AreAllFileDownloadCompleted())
+				{
+					break;
+				}
+				downloadFileNode = m_downloadFileList[m_fileIndex];
+			}
+			await DownloadFileAsync(downloadFileNode, cancellationToken).ConfigureAwait(false);
+			m_totalBytesReceived += downloadFileNode.TotalBytes;
+			m_fileIndex++;
 		}
-		lock (m_downloadFileList)
+		AllFilesDownloadCompleted?.Invoke(this, EventArgs.Empty);
+	}
+
+	private async Task DownloadFileAsync(DownloadFileNode downloadFileNode, CancellationToken cancellationToken)
+	{
+		try
 		{
-			DownloadFileNode downloadFileNode = m_downloadFileList[m_fileIndex];
-			return TryDownloadData(downloadFileNode);
+			m_lastBytesReceived = 0L;
+			m_speedStopwatch.Restart();
+			Task<byte[]> download = Http.GetBytesAsync(downloadFileNode.SourceUrl, (DownloadProgress progress) => OnDownloadProgressChanged(downloadFileNode, progress), cancellationToken);
+			FileDownloadStarted?.Invoke(this, new FileDownloadEventArgs(downloadFileNode));
+			byte[] data = await download.ConfigureAwait(false);
+			if (!Directory.Exists(downloadFileNode.DestinationFolder))
+			{
+				Directory.CreateDirectory(downloadFileNode.DestinationFolder);
+			}
+			string text = Path.Combine(downloadFileNode.DestinationFolder, downloadFileNode.FileName);
+			File.WriteAllBytes(text, data);
+			if (new FileInfo(text).Length == 0)
+			{
+				File.Delete(text);
+			}
+			else
+			{
+				FileDownloadCompleted?.Invoke(this, new FileDownloadEventArgs(downloadFileNode));
+			}
+		}
+		catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+		{
+			FileDownloadCancelled?.Invoke(this, new FileDownloadEventArgs(downloadFileNode));
+		}
+		catch (Exception ex)
+		{
+			FileDownloadError?.Invoke(this, new FileDownloadErrorEventArgs(downloadFileNode, ex));
 		}
 	}
 
@@ -129,12 +158,12 @@ public class FileDownloader : IDisposable
 		}
 	}
 
-	private void UpdateDownloadSpeed(DownloadProgressChangedEventArgs e)
+	private void UpdateDownloadSpeed(long bytesReceived)
 	{
 		m_speedStopwatch.Stop();
 		double num = Math.Max(m_speedStopwatch.Elapsed.TotalMilliseconds, 1.0);
-		long num2 = (e.BytesReceived - m_lastBytesReceived);
-		m_lastBytesReceived = e.BytesReceived;
+		long num2 = bytesReceived - m_lastBytesReceived;
+		m_lastBytesReceived = bytesReceived;
 		double num3 = (double)num2 / (num / 1000.0);
 		m_speedSampleArray[m_speedSampleIndex % 10] = num3;
 		m_speedSampleIndex++;
@@ -153,11 +182,7 @@ public class FileDownloader : IDisposable
 		contentLength = 0L;
 		try
 		{
-			HttpWebRequest httpWebRequest = (HttpWebRequest)WebRequest.Create(downloadFileNode.SourceUrl);
-			httpWebRequest.Referer = GetParentUriString(downloadFileNode.SourceUrl);
-			httpWebRequest.UserAgent = "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 5.1; .NET CLR 1.1.4322; .NET CLR 2.0.50727)";
-			using HttpWebResponse httpWebResponse = (HttpWebResponse)httpWebRequest.GetResponse();
-			contentLength = httpWebResponse.ContentLength;
+			contentLength = Http.GetContentLength(downloadFileNode.SourceUrl) ?? -1;
 			return true;
 		}
 		catch (Exception)
@@ -166,113 +191,23 @@ public class FileDownloader : IDisposable
 		return false;
 	}
 
-	private bool TryDownloadData(DownloadFileNode downloadFileNode)
+	private void OnDownloadProgressChanged(DownloadFileNode downloadFileNode, DownloadProgress progress)
 	{
-		try
-		{
-			if (m_webClient != null)
-			{
-				m_webClient.Dispose();
-				m_webClient = null;
-			}
-			Uri address = new Uri(downloadFileNode.SourceUrl);
-			m_webClient = new WebClient();
-			m_webClient.Headers.Add(HttpRequestHeader.UserAgent, "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 5.1; .NET CLR 1.1.4322; .NET CLR 2.0.50727)");
-			m_webClient.DownloadDataCompleted += OnDownloadDataCompleted;
-			m_webClient.DownloadProgressChanged += OnDownloadProgressChanged;
-			m_webClient.DownloadDataAsync(address, downloadFileNode);
-			FileDownloadStarted?.Invoke(this, new FileDownloadEventArgs(downloadFileNode));
-			return true;
-		}
-		catch (Exception ex)
-		{
-			FileDownloadError?.Invoke(this, new FileDownloadErrorEventArgs(downloadFileNode, ex));
-		}
-		return false;
-	}
-
-	private void OnDownloadProgressChanged(object sender, DownloadProgressChangedEventArgs e)
-	{
-		DownloadFileNode downloadFileNode = (DownloadFileNode)e.UserState;
 		if (downloadFileNode.TotalBytes == 0)
 		{
-			downloadFileNode.TotalBytes = e.TotalBytesToReceive;
-			m_totalBytesToReceive += e.TotalBytesToReceive;
+			downloadFileNode.TotalBytes = progress.TotalBytes;
+			m_totalBytesToReceive += progress.TotalBytes;
 		}
-		UpdateDownloadSpeed(e);
-		FileDownloadProgressChangedEventArgs e2 = new FileDownloadProgressChangedEventArgs(downloadFileNode);
-		e2.CurrentBytesReceived = e.BytesReceived;
-		e2.CurrentTotalBytesToReceive = e.TotalBytesToReceive;
-		e2.CurrentProgressPercentage = e.ProgressPercentage;
-		e2.TotalBytesReceived = m_totalBytesReceived + e.BytesReceived;
-		e2.TotalBytesToReceive = m_totalBytesToReceive;
-		e2.TotalProgressPercentage = MathTools.Clamp((int)Math.Round((double)e2.TotalBytesReceived / (double)m_totalBytesToReceive * 100.0), 0, 100);
-		e2.DownloadSpeed = m_downloadSpeed;
-		FileDownloadProgressChanged?.Invoke(this, e2);
-	}
-
-	private void OnDownloadDataCompleted(object sender, DownloadDataCompletedEventArgs e)
-	{
-		WebClient webClient = (WebClient)sender;
-		DownloadFileNode downloadFileNode = (DownloadFileNode)e.UserState;
-		try
-		{
-			if (e.Error != null)
-			{
-				FileDownloadError?.Invoke(this, new FileDownloadErrorEventArgs(downloadFileNode, e.Error));
-			}
-			else if (e.Cancelled)
-			{
-				FileDownloadCancelled?.Invoke(this, new FileDownloadEventArgs(downloadFileNode));
-			}
-			else if (e.Result != null)
-			{
-				if (!Directory.Exists(downloadFileNode.DestinationFolder))
-				{
-					Directory.CreateDirectory(downloadFileNode.DestinationFolder);
-				}
-				string text = Path.Combine(downloadFileNode.DestinationFolder, downloadFileNode.FileName);
-				File.WriteAllBytes(text, e.Result);
-				FileInfo fileInfo = new FileInfo(text);
-				long length = fileInfo.Length;
-				if (length == 0)
-				{
-					File.Delete(text);
-				}
-				else
-				{
-					FileDownloadCompleted?.Invoke(this, new FileDownloadEventArgs(downloadFileNode));
-				}
-			}
-		}
-		catch (Exception ex)
-		{
-			FileDownloadError?.Invoke(this, new FileDownloadErrorEventArgs(downloadFileNode, ex));
-		}
-		finally
-		{
-			if (webClient != null)
-			{
-				webClient.Dispose();
-				webClient = null;
-			}
-			m_totalBytesReceived += downloadFileNode.TotalBytes;
-			m_fileIndex++;
-			if (AreAllFileDownloadCompleted())
-			{
-				AllFilesDownloadCompleted?.Invoke(this, EventArgs.Empty);
-			}
-			else
-			{
-				TryDownload();
-			}
-		}
-	}
-
-	private string GetParentUriString(string url)
-	{
-		Uri uri = new Uri(url);
-		return uri.AbsoluteUri.Remove((uri.AbsoluteUri.Length - uri.Segments[uri.Segments.Length - 1].Length - uri.Query.Length));
+		UpdateDownloadSpeed(progress.BytesReceived);
+		FileDownloadProgressChangedEventArgs e = new FileDownloadProgressChangedEventArgs(downloadFileNode);
+		e.CurrentBytesReceived = progress.BytesReceived;
+		e.CurrentTotalBytesToReceive = progress.TotalBytes;
+		e.CurrentProgressPercentage = progress.Percentage;
+		e.TotalBytesReceived = m_totalBytesReceived + progress.BytesReceived;
+		e.TotalBytesToReceive = m_totalBytesToReceive;
+		e.TotalProgressPercentage = MathTools.Clamp((int)Math.Round((double)e.TotalBytesReceived / (double)m_totalBytesToReceive * 100.0), 0, 100);
+		e.DownloadSpeed = m_downloadSpeed;
+		FileDownloadProgressChanged?.Invoke(this, e);
 	}
 
 	public static string FormatSizeBinary(long size)
@@ -328,5 +263,6 @@ public class FileDownloader : IDisposable
 		{
 			Cancel();
 		}
+		m_disposed = true;
 	}
 }
