@@ -20,17 +20,29 @@ public class GetDotNetVersion
 
 	private static string CheckFor45PlusVersion(int releaseKey)
 	{
+		if (releaseKey >= 533320)
+		{
+			return "4.8.1 or later";
+		}
+		if (releaseKey >= 528040)
+		{
+			return "4.8";
+		}
+		if (releaseKey >= 461808)
+		{
+			return "4.7.2";
+		}
 		if (releaseKey >= 461308)
 		{
-			return "4.7.1 or later";
+			return "4.7.1";
 		}
-		if (releaseKey >= 46079)
+		if (releaseKey >= 460798)
 		{
 			return "4.7";
 		}
 		if (releaseKey >= 394802)
 		{
-			return "4.6.2 or later";
+			return "4.6.2";
 		}
 		if (releaseKey >= 394254)
 		{
