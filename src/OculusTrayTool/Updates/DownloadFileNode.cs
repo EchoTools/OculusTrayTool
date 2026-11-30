@@ -95,7 +95,6 @@ public class DownloadFileNode : ICloneable
 
 	object ICloneable.Clone()
 	{
-		//ILSpy generated this explicit interface implementation from .override directive in Clone
 		return this.Clone();
 	}
 }

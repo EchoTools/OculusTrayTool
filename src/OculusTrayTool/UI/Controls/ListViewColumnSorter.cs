@@ -60,7 +60,6 @@ public class ListViewColumnSorter : IComparer
 
 	int IComparer.Compare(object x, object y)
 	{
-		//ILSpy generated this explicit interface implementation from .override directive in Compare
 		return this.Compare(x, y);
 	}
 }

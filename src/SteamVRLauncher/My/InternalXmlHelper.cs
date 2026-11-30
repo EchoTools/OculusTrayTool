@@ -49,7 +49,6 @@ internal sealed class InternalXmlHelper
 		}
 	}
 
-	// C# has no syntax for parameterized property 'Value'.
 	public static string get_Value(IEnumerable<XElement> source)
 	{
 		using (IEnumerator<XElement> enumerator = source.GetEnumerator())
@@ -73,7 +72,6 @@ internal sealed class InternalXmlHelper
 		}
 	}
 
-	// C# has no syntax for parameterized property 'AttributeValue'.
 	public static string get_AttributeValue(IEnumerable<XElement> source, XName name)
 	{
 		using (IEnumerator<XElement> enumerator = source.GetEnumerator())
@@ -97,7 +95,6 @@ internal sealed class InternalXmlHelper
 		}
 	}
 
-	// C# has no syntax for parameterized property 'AttributeValue'.
 	public static string get_AttributeValue(XElement source, XName name)
 	{
 		return (string)source.Attribute(name);

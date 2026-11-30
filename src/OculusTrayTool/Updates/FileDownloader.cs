@@ -342,7 +342,6 @@ public class FileDownloader : IDisposable
 
 	void IDisposable.Dispose()
 	{
-		//ILSpy generated this explicit interface implementation from .override directive in Dispose
 		this.Dispose();
 	}
 
