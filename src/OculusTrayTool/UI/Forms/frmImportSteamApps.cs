@@ -1461,8 +1461,10 @@ public class frmImportSteamApps : Form
 				try
 				{
 					Monitor.Enter(obj, ref lockTaken);
-					fileDownloader.Start();
-					Monitor.Wait(objectValue);
+					if (fileDownloader.Start())
+					{
+						Monitor.Wait(objectValue);
+					}
 				}
 				finally
 				{
