@@ -19,23 +19,13 @@ internal sealed class GetConfig
 {
 	public static bool disable_fresco_power = false;
 
-	public static string ppdp;
-
 	public static string ppdpstartup;
 
 	public static bool hideAltTab = false;
 
-	public static string RiftAudioDevice;
-
-	public static string RiftMicDevice;
-
 	public static bool SetRiftDefault = false;
 
 	public static bool useVoiceCommands = false;
-
-	public static string DefaultAudioName;
-
-	public static string DefaultMicName;
 
 	public static bool SetPowerPlan = false;
 
