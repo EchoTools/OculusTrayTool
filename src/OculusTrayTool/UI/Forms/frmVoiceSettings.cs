@@ -11,7 +11,6 @@ using OculusTrayTool.My;
 
 namespace OculusTrayTool;
 
-[DesignerGenerated]
 public class frmVoiceSettings : Form
 {
 	private delegate void UpdateLabelDelegate(string text);

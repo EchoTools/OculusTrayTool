@@ -10,7 +10,6 @@ using OculusTrayTool.My;
 
 namespace OculusTrayTool;
 
-[DesignerGenerated]
 public class frmEditAllSelected : Form
 {
 	private IContainer components;

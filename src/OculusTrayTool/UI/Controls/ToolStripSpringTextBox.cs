@@ -6,7 +6,6 @@ using Microsoft.VisualBasic.CompilerServices;
 
 namespace OculusTrayTool;
 
-[DesignerGenerated]
 public class ToolStripSpringTextBox : CueToolStripTextBox
 {
 	private IContainer components;

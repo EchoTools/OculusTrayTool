@@ -9,7 +9,6 @@ using OculusTrayTool.My;
 
 namespace OculusTrayTool;
 
-[DesignerGenerated]
 public class frmCreateEditProfile : Form
 {
 	public class GameItem

@@ -9,7 +9,6 @@ using OculusTrayTool.My;
 
 namespace OculusTrayTool;
 
-[DesignerGenerated]
 public class frmHomeTrayToast : Form
 {
 	private IContainer components;

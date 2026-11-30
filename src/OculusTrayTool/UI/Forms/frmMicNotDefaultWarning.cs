@@ -8,7 +8,6 @@ using OculusTrayTool.My;
 
 namespace OculusTrayTool;
 
-[DesignerGenerated]
 public class frmMicNotDefaultWarning : Form
 {
 	private IContainer components;

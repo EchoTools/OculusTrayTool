@@ -25,7 +25,6 @@ using OculusTrayTool.My.Resources;
 
 namespace OculusTrayTool;
 
-[DesignerGenerated]
 public class frmLibrary : Form
 {
 	public delegate void ImagelistAddItem_delegate(string name, Image img);

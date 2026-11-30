@@ -5,7 +5,6 @@ using Microsoft.VisualBasic.CompilerServices;
 
 namespace OculusTrayTool;
 
-[DesignerGenerated]
 public class frmProcessing : Form
 {
 	public delegate void UpdateProgressBarDelegate(int percent, string message);

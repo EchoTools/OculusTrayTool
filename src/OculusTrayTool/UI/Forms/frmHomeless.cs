@@ -12,7 +12,6 @@ using OculusTrayTool.My;
 
 namespace OculusTrayTool;
 
-[DesignerGenerated]
 public class frmHomeless : Form
 {
 	private IContainer components;

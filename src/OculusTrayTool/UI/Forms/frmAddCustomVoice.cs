@@ -8,7 +8,6 @@ using Microsoft.VisualBasic.CompilerServices;
 
 namespace OculusTrayTool;
 
-[DesignerGenerated]
 public class frmAddCustomVoice : Form
 {
 	private IContainer components;

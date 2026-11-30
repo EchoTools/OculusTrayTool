@@ -27,7 +27,6 @@ using OculusTrayTool.MyNameSpace;
 
 namespace OculusTrayTool;
 
-[DesignerGenerated]
 public class FrmMain : Form
 {
 	private delegate void TimerStart();

@@ -13,7 +13,6 @@ using OculusTrayTool.My;
 
 namespace OculusTrayTool;
 
-[DesignerGenerated]
 public class frmImportSteamApps : Form
 {
 	private delegate T Func<T>();

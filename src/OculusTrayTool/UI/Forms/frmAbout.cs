@@ -9,7 +9,6 @@ using Microsoft.VisualBasic.CompilerServices;
 
 namespace OculusTrayTool;
 
-[DesignerGenerated]
 public class frmAbout : Form
 {
 	private IContainer components;

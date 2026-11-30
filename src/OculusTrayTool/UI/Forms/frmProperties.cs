@@ -12,7 +12,6 @@ using Newtonsoft.Json.Linq;
 
 namespace OculusTrayTool;
 
-[DesignerGenerated]
 public class frmProperties : Form
 {
 	private IContainer components;

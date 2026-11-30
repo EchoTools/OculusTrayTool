@@ -8,7 +8,6 @@ using OculusTrayTool.My;
 
 namespace OculusTrayTool;
 
-[DesignerGenerated]
 public class frmSSChanged : Form
 {
 	private IContainer components;

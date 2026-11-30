@@ -16,7 +16,6 @@ using OculusTrayTool.MyNameSpace;
 
 namespace OculusTrayTool;
 
-[DesignerGenerated]
 public class frmProfiles : Form
 {
 	private IContainer components;

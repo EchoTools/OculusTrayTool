@@ -9,7 +9,6 @@ using OculusTrayTool.My;
 
 namespace OculusTrayTool;
 
-[DesignerGenerated]
 public class frmDownloading : Form
 {
 	public delegate void UpdateLabel_delegate(string text);

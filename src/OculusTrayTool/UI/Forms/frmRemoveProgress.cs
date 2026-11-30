@@ -8,7 +8,6 @@ using OculusTrayTool.My;
 
 namespace OculusTrayTool;
 
-[DesignerGenerated]
 public class frmRemoveProgress : Form
 {
 	private IContainer components;

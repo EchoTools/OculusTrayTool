@@ -7,7 +7,6 @@ using Microsoft.VisualBasic.CompilerServices;
 
 namespace OculusTrayTool;
 
-[DesignerGenerated]
 public class frmLaunchOptions : Form
 {
 	private IContainer components;

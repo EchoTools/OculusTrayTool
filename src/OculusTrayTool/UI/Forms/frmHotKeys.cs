@@ -10,7 +10,6 @@ using OculusTrayTool.My;
 
 namespace OculusTrayTool;
 
-[DesignerGenerated]
 public class frmHotKeys : Form
 {
 	private IContainer components;

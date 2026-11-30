@@ -12,7 +12,6 @@ using OculusTrayTool.My;
 
 namespace OculusTrayTool;
 
-[DesignerGenerated]
 public class FrmIgnoredApps : Form
 {
 	private IContainer components;

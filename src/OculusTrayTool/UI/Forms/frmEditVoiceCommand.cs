@@ -8,7 +8,6 @@ using OculusTrayTool.My;
 
 namespace OculusTrayTool;
 
-[DesignerGenerated]
 public class frmEditVoiceCommand : Form
 {
 	private IContainer components;
