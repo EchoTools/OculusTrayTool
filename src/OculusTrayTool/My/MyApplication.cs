@@ -11,13 +11,7 @@ internal class MyApplication : WindowsFormsApplicationBase
 	[STAThread]
 	internal static void Main(string[] Args)
 	{
-		try
-		{
-			Application.SetCompatibleTextRenderingDefault(WindowsFormsApplicationBase.UseCompatibleTextRendering);
-		}
-		finally
-		{
-		}
+		Application.SetCompatibleTextRenderingDefault(WindowsFormsApplicationBase.UseCompatibleTextRendering);
 		CheckUpdate.FinishUpdate(Args);
 		MyProject.Application.Run(Args);
 	}
