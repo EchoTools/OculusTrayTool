@@ -614,7 +614,9 @@ internal sealed class MigrateSettings
 					StringBuilder stringBuilder = new StringBuilder();
 					try
 					{
-						sQLiteCommand.CommandText = "select value from Objects WHERE hashkey='" + text2 + "' AND typename='Application'";
+						sQLiteCommand.CommandText = "select value from Objects WHERE hashkey = @key AND typename='Application'";
+						sQLiteCommand.Parameters.Clear();
+						OTTDB.AddText(sQLiteCommand, "@key", text2);
 						using SQLiteDataReader sQLiteDataReader = sQLiteCommand.ExecuteReader();
 						while (sQLiteDataReader.Read())
 						{

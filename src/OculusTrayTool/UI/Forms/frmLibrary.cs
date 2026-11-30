@@ -1342,7 +1342,9 @@ public class frmLibrary : Form
 			StringBuilder stringBuilder = new StringBuilder();
 			try
 			{
-				sQLiteCommand.CommandText = "Select value from Objects WHERE hashkey='" + text4 + "' AND typename='Application'";
+				sQLiteCommand.CommandText = "Select value from Objects WHERE hashkey = @key AND typename='Application'";
+				sQLiteCommand.Parameters.Clear();
+				OTTDB.AddText(sQLiteCommand, "@key", text4);
 				using SQLiteDataReader sQLiteDataReader = sQLiteCommand.ExecuteReader();
 				if (sQLiteDataReader.HasRows)
 				{
@@ -1706,7 +1708,9 @@ public class frmLibrary : Form
 					goto IL_06c4;
 					IL_05cd:
 					num2 = 83;
-					sQLiteCommand.CommandText = "select value from Objects WHERE hashkey LIKE \"%" + text + "%\" AND typename='UserAppPlayTime'";
+					sQLiteCommand.CommandText = "select value from Objects WHERE hashkey LIKE '%' || @key || '%' AND typename='UserAppPlayTime'";
+					sQLiteCommand.Parameters.Clear();
+					OTTDB.AddText(sQLiteCommand, "@key", text);
 					goto IL_05ea;
 					IL_06c4:
 					num2 = 87;
@@ -2035,7 +2039,9 @@ public class frmLibrary : Form
 					goto IL_0485;
 					IL_0485:
 					num2 = 68;
-					sQLiteCommand.CommandText = "select value from Objects WHERE hashkey='" + text + "_LocalAppState' AND typename='LocalApplicationState'";
+					sQLiteCommand.CommandText = "select value from Objects WHERE hashkey = @key AND typename='LocalApplicationState'";
+					sQLiteCommand.Parameters.Clear();
+					OTTDB.AddText(sQLiteCommand, "@key", text + "_LocalAppState");
 					goto IL_04a2;
 					IL_04a2:
 					num2 = 69;

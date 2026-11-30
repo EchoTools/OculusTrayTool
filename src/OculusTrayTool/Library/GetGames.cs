@@ -188,7 +188,9 @@ internal sealed class GetGames
 					try
 					{
 						SQLiteCommand sQLiteCommand = new SQLiteCommand(sQLiteConnection);
-						sQLiteCommand.CommandText = "select value from Objects WHERE hashkey=\"" + text3 + "_LocalAppState\" AND typename='LocalApplicationState'";
+						sQLiteCommand.CommandText = "select value from Objects WHERE hashkey = @key AND typename='LocalApplicationState'";
+						sQLiteCommand.Parameters.Clear();
+						OTTDB.AddText(sQLiteCommand, "@key", text3 + "_LocalAppState");
 						if (Globals.dbg)
 						{
 							Log.WriteToLog("GetThirdPartyApps:  -> Looking for entry: " + text3 + "_LocalAppState");
@@ -243,7 +245,9 @@ internal sealed class GetGames
 						Log.WriteToLog("GetThirdPartyApps:  -> Not found, looking for secondary entry: " + text3 + ": UserAppPlayTime");
 					}
 					SQLiteCommand sQLiteCommand2 = new SQLiteCommand(sQLiteConnection);
-					sQLiteCommand2.CommandText = "select value from Objects WHERE hashkey LIKE \"%" + text3 + "%\" AND typename='UserAppPlayTime'";
+					sQLiteCommand2.CommandText = "select value from Objects WHERE hashkey LIKE '%' || @key || '%' AND typename='UserAppPlayTime'";
+					sQLiteCommand2.Parameters.Clear();
+					OTTDB.AddText(sQLiteCommand2, "@key", text3);
 					using (SQLiteDataReader sQLiteDataReader2 = sQLiteCommand2.ExecuteReader())
 					{
 						if (sQLiteDataReader2.HasRows)
@@ -452,7 +456,9 @@ internal sealed class GetGames
 					StringBuilder stringBuilder = new StringBuilder();
 					try
 					{
-						sQLiteCommand.CommandText = "select value from Objects WHERE hashkey='" + text5 + "' AND typename='Application'";
+						sQLiteCommand.CommandText = "select value from Objects WHERE hashkey = @key AND typename='Application'";
+						sQLiteCommand.Parameters.Clear();
+						OTTDB.AddText(sQLiteCommand, "@key", text5);
 						using SQLiteDataReader sQLiteDataReader = sQLiteCommand.ExecuteReader();
 						if (sQLiteDataReader.HasRows)
 						{
