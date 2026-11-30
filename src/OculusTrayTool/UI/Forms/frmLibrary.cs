@@ -2116,7 +2116,7 @@ public class frmLibrary : Form
 				break;
 				end_IL_0001:;
 			}
-			catch (Exception ex) when ((num3 != 0) & (num == 0))
+			catch (Exception) when ((num3 != 0) & (num == 0))
 			{
 				try0001_dispatch = 2334;
 				continue;

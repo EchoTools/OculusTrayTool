@@ -79,7 +79,7 @@ public class Resizer
 							control.Font = new Font(font.FontFamily, Ratio, font.Style);
 						}
 					}
-					catch (Exception projectError)
+					catch (Exception)
 					{
 					}
 				}

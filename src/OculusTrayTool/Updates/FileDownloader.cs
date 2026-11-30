@@ -72,7 +72,7 @@ public class FileDownloader : IDisposable
 		{
 			ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
 		}
-		catch (Exception projectError)
+		catch (Exception)
 		{
 		}
 		m_speedStopwatch = new Stopwatch();
@@ -161,7 +161,7 @@ public class FileDownloader : IDisposable
 			contentLength = httpWebResponse.ContentLength;
 			return true;
 		}
-		catch (Exception projectError)
+		catch (Exception)
 		{
 		}
 		return false;

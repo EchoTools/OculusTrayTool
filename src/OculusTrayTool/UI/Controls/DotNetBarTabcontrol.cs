@@ -40,7 +40,7 @@ internal class DotNetBarTabcontrol : TabControl
 		{
 			SelectedTab.BackColor = Color.White;
 		}
-		catch (Exception projectError)
+		catch (Exception)
 		{
 		}
 		graphics.Clear(Color.White);

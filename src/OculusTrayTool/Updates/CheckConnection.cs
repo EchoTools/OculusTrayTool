@@ -21,7 +21,7 @@ internal sealed class CheckConnection
 				result = true;
 			}
 		}
-		catch (Exception projectError)
+		catch (Exception)
 		{
 			HaveiConnection = false;
 			result = false;
