@@ -2,9 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
-using System.Net;
 using System.Text;
-using System.Threading;
 using Microsoft.VisualBasic.CompilerServices;
 using Microsoft.Win32;
 using Newtonsoft.Json.Linq;
@@ -913,80 +911,29 @@ public class Steam
 		return BitConverter.ToInt64(value, 0);
 	}
 
-	public bool TryDownloadAppHeader(ulong appId, object tag, DownloadProgressChangedEventHandler downloadProgressChanged, EventHandler<DataDownloadEventArgs> downloadComplete)
+	public bool TryDownloadAppHeader(ulong appId, object tag, Action<object, DownloadProgress> downloadProgressChanged, EventHandler<DataDownloadEventArgs> downloadComplete)
 	{
 		string url = $"https://steamcdn-a.akamaihd.net/steam/apps/{appId}/header.jpg";
 		return TryDownloadFile(url, tag, downloadProgressChanged, downloadComplete);
 	}
 
-	public static bool TryDownloadFile(string url, object tag, DownloadProgressChangedEventHandler downloadProgressChanged, EventHandler<DataDownloadEventArgs> downloadComplete)
+	public static bool TryDownloadFile(string url, object tag, Action<object, DownloadProgress> downloadProgressChanged, EventHandler<DataDownloadEventArgs> downloadComplete)
 	{
 		try
 		{
-			using (WebClient webClient = new WebClient())
+			byte[] data = Http.GetBytes(url, (downloadProgressChanged == null) ? null : (Action<DownloadProgress>)((DownloadProgress progress) => downloadProgressChanged(tag, progress)));
+			string text = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+			string text2 = Path.Combine(text, Path.GetFileName(new Uri(url).LocalPath));
+			if (!Directory.Exists(text))
 			{
-				webClient.Headers.Add(HttpRequestHeader.UserAgent, "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 5.1; .NET CLR 1.1.4322; .NET CLR 2.0.50727)");
-				webClient.DownloadProgressChanged += downloadProgressChanged;
-				webClient.DownloadDataCompleted += (object sender, DownloadDataCompletedEventArgs e) =>
-				{
-					if (e.Result == null || e.Error != null || e.Cancelled)
-					{
-						return;
-					}
-					object[] array = (object[])e.UserState;
-					Uri uri2 = (Uri)array[0];
-					object objectValue2 = array[1];
-					object objectValue3 = array[2];
-					string text = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
-					string text2 = Path.Combine(text, Path.GetFileName(uri2.LocalPath));
-					if (!Directory.Exists(text))
-					{
-						Directory.CreateDirectory(text);
-					}
-					if (File.Exists(text2))
-					{
-						File.Delete(text2);
-					}
-					File.WriteAllBytes(text2, e.Result);
-					if (downloadComplete != null)
-					{
-						downloadComplete(null, new DataDownloadEventArgs(text2, objectValue3));
-					}
-					object obj2 = objectValue2;
-					ObjectFlowControl.CheckForSyncLockOnValueType(obj2);
-					bool lockTaken2 = false;
-					try
-					{
-						Monitor.Enter(obj2, ref lockTaken2);
-						Monitor.Pulse(objectValue2);
-					}
-					finally
-					{
-						if (lockTaken2)
-						{
-							Monitor.Exit(obj2);
-						}
-					}
-				};
-				Uri uri = new Uri(url);
-				object objectValue = new object();
-				object obj = objectValue;
-				ObjectFlowControl.CheckForSyncLockOnValueType(obj);
-				bool lockTaken = false;
-				try
-				{
-					Monitor.Enter(obj, ref lockTaken);
-					webClient.DownloadDataAsync(uri, new object[3] { uri, objectValue, tag });
-					Monitor.Wait(objectValue);
-				}
-				finally
-				{
-					if (lockTaken)
-					{
-						Monitor.Exit(obj);
-					}
-				}
+				Directory.CreateDirectory(text);
 			}
+			if (File.Exists(text2))
+			{
+				File.Delete(text2);
+			}
+			File.WriteAllBytes(text2, data);
+			downloadComplete?.Invoke(null, new DataDownloadEventArgs(text2, tag));
 			return true;
 		}
 		catch (Exception ex)
@@ -1000,13 +947,8 @@ public class Steam
 	{
 		try
 		{
-			Uri address = new Uri($"https://store.steampowered.com/api/appdetails?appids={appId}&cc=us");
-			using (WebClient webClient = new WebClient())
-			{
-				webClient.Headers.Add(HttpRequestHeader.UserAgent, "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 5.1; .NET CLR 1.1.4322; .NET CLR 2.0.50727)");
-				byte[] bytes = webClient.DownloadData(address);
-				File.WriteAllBytes(fileName, bytes);
-			}
+			byte[] bytes = Http.GetBytes($"https://store.steampowered.com/api/appdetails?appids={appId}&cc=us");
+			File.WriteAllBytes(fileName, bytes);
 			return true;
 		}
 		catch (Exception ex)

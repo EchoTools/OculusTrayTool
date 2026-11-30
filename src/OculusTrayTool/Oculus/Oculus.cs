@@ -6,7 +6,6 @@ using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
 using System.Management;
-using System.Net;
 using System.Security.Cryptography;
 using System.ServiceProcess;
 using System.Text;
@@ -453,7 +452,7 @@ public class Oculus
 		return result;
 	}
 
-	public bool TryDownloadAppHeader(SteamNode steamNode, DownloadProgressChangedEventHandler downloadProgressChanged)
+	public bool TryDownloadAppHeader(SteamNode steamNode, Action<object, DownloadProgress> downloadProgressChanged)
 	{
 		string tempPath = Path.GetTempPath();
 		string text = Path.Combine(tempPath, "icon.png");

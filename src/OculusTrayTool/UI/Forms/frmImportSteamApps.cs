@@ -4,7 +4,6 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
-using System.Net;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows.Forms;
@@ -1347,13 +1346,9 @@ public class frmImportSteamApps : Form
 					{
 						Log.WriteToLog("Importing '" + item.Name + "'");
 						Globals.oculus.TryCreateManifest(item, SteamLaunchType.App);
-						Globals.oculus.TryDownloadAppHeader(item, (object _sender, DownloadProgressChangedEventArgs _e) =>
+						Globals.oculus.TryDownloadAppHeader(item, (object tag, DownloadProgress progress) =>
 						{
-							object[] array = (object[])_e.UserState;
-							Uri uri = (Uri)array[0];
-							object objectValue = array[1];
-							object objectValue2 = array[2];
-							frmProcessing2.UpdateProgressBar(_e.ProgressPercentage, $"Downloading '{objectValue2}'...");
+							frmProcessing2.UpdateProgressBar(progress.Percentage, $"Downloading '{tag}'...");
 						});
 					}
 				}
