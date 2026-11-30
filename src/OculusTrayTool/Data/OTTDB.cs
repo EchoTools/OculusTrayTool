@@ -20,6 +20,11 @@ internal sealed class OTTDB
 
 	public static int numTimer = 0;
 
+	internal static void AddText(SQLiteCommand command, string name, string value)
+	{
+		command.Parameters.AddWithValue(name, value ?? "");
+	}
+
 	public static void OpenOttDB()
 	{
 		try
@@ -411,7 +416,8 @@ internal sealed class OTTDB
 	{
 		SQLiteCommand sQLiteCommand = new SQLiteCommand(ott_cnn);
 		List<string> list = new List<string>();
-		sQLiteCommand.CommandText = "select SpokenCommand,Actions,GameProfile from userVoice where Name = \"" + profileName + "\"";
+		sQLiteCommand.CommandText = "select SpokenCommand,Actions,GameProfile from userVoice where Name = @name";
+		AddText(sQLiteCommand, "@name", profileName);
 		using (SQLiteDataReader sQLiteDataReader = sQLiteCommand.ExecuteReader())
 		{
 			if (sQLiteDataReader.HasRows)
@@ -428,7 +434,10 @@ internal sealed class OTTDB
 	public static void AddVoiceProfileCommand(string voiceProfile, string gameProfile, string spoken, string actions)
 	{
 		SQLiteCommand sQLiteCommand = new SQLiteCommand(ott_cnn);
-		sQLiteCommand.CommandText = "insert Or replace into userVoice (ID, Name, SpokenCommand, Actions, GameProfile) values ((select ID from userVoice where SpokenCommand = \"" + spoken + "\"), \"" + voiceProfile + "\",\"" + spoken + "\",\"" + actions + "\")";
+		sQLiteCommand.CommandText = "insert Or replace into userVoice (ID, Name, SpokenCommand, Actions, GameProfile) values ((select ID from userVoice where SpokenCommand = @spoken), @name, @spoken, @actions)";
+		AddText(sQLiteCommand, "@spoken", spoken);
+		AddText(sQLiteCommand, "@name", voiceProfile);
+		AddText(sQLiteCommand, "@actions", actions);
 		sQLiteCommand.ExecuteNonQuery();
 	}
 
@@ -555,7 +564,23 @@ internal sealed class OTTDB
 		try
 		{
 			SQLiteCommand sQLiteCommand = new SQLiteCommand(ott_cnn);
-			sQLiteCommand.CommandText = "insert Or replace into profiles (ID, DisplayName, PPDP, ASW, Priority, LaunchFile, Path, Method, ASWDelay, CPUDelay, Mirror, GPUScaling, Comment, FOV, ForceMipMap, OffsetMipMap, Enabled) values ((select ID from Profiles where Path = \"" + path + "\"), \"" + displayname + "\",\"" + ppdp + "\",\"" + asw + "\",\"" + priority + "\",\"" + LaunchFile + "\",\"" + path + "\",\"" + method + "\",\"" + aswdelay + "\",\"" + cpudelay + "\",\"" + mirror + "\",\"" + agps + "\",\"" + comment + "\",\"" + fov + "\",\"" + forcemipmap + "\",\"" + offsetmipmap + "\",\"" + enabled + "\")";
+			sQLiteCommand.CommandText = "insert Or replace into profiles (ID, DisplayName, PPDP, ASW, Priority, LaunchFile, Path, Method, ASWDelay, CPUDelay, Mirror, GPUScaling, Comment, FOV, ForceMipMap, OffsetMipMap, Enabled) values ((select ID from Profiles where Path = @path), @displayname, @ppdp, @asw, @priority, @launchfile, @path, @method, @aswdelay, @cpudelay, @mirror, @agps, @comment, @fov, @forcemipmap, @offsetmipmap, @enabled)";
+			AddText(sQLiteCommand, "@path", path);
+			AddText(sQLiteCommand, "@displayname", displayname);
+			AddText(sQLiteCommand, "@ppdp", ppdp);
+			AddText(sQLiteCommand, "@asw", asw);
+			AddText(sQLiteCommand, "@priority", priority);
+			AddText(sQLiteCommand, "@launchfile", LaunchFile);
+			AddText(sQLiteCommand, "@method", method);
+			AddText(sQLiteCommand, "@aswdelay", aswdelay);
+			AddText(sQLiteCommand, "@cpudelay", cpudelay);
+			AddText(sQLiteCommand, "@mirror", mirror);
+			AddText(sQLiteCommand, "@agps", agps);
+			AddText(sQLiteCommand, "@comment", comment);
+			AddText(sQLiteCommand, "@fov", fov);
+			AddText(sQLiteCommand, "@forcemipmap", forcemipmap);
+			AddText(sQLiteCommand, "@offsetmipmap", offsetmipmap);
+			AddText(sQLiteCommand, "@enabled", enabled);
 			sQLiteCommand.ExecuteNonQuery();
 			Log.WriteToLog("Profile updated");
 			Log.WriteToLog("  Display Name: " + displayname);
@@ -588,13 +613,18 @@ internal sealed class OTTDB
 			SQLiteCommand sQLiteCommand = new SQLiteCommand(ott_cnn);
 			if (!string.IsNullOrEmpty(asw))
 			{
-				sQLiteCommand.CommandText = "UPDATE profiles SET ASW=" + asw + " WHERE Path = \"" + path + "\"";
+				sQLiteCommand.CommandText = "UPDATE profiles SET ASW = @asw WHERE Path = @path";
+				AddText(sQLiteCommand, "@asw", asw);
+				AddText(sQLiteCommand, "@path", path);
 				sQLiteCommand.ExecuteNonQuery();
+				sQLiteCommand.Parameters.Clear();
 				Log.WriteToLog("Updated '" + name + "'. New ASW setting is '" + asw + "'");
 			}
 			if (!string.IsNullOrEmpty(ppdp))
 			{
-				sQLiteCommand.CommandText = "UPDATE profiles SET PPDP=" + ppdp + " WHERE Path = \"" + path + "\"";
+				sQLiteCommand.CommandText = "UPDATE profiles SET PPDP = @ppdp WHERE Path = @path";
+				AddText(sQLiteCommand, "@ppdp", ppdp);
+				AddText(sQLiteCommand, "@path", path);
 				sQLiteCommand.ExecuteNonQuery();
 				Log.WriteToLog("Updated '" + name + "'. New Pixel Density setting is '" + ppdp + "'");
 			}
@@ -611,7 +641,8 @@ internal sealed class OTTDB
 		{
 			SQLiteCommand sQLiteCommand = new SQLiteCommand(ott_cnn);
 			string displayName = GetDisplayName(Path);
-			sQLiteCommand.CommandText = "delete from profiles where path = \"" + Path + "\"";
+			sQLiteCommand.CommandText = "delete from profiles where path = @path";
+			AddText(sQLiteCommand, "@path", Path);
 			sQLiteCommand.ExecuteNonQuery();
 			Log.WriteToLog("Profile for '" + displayName + "' has been removed");
 			FrmMain.fmain.AddToListboxAndScroll("Profile for '" + displayName + "' has been removed");
@@ -841,7 +872,8 @@ internal sealed class OTTDB
 		try
 		{
 			SQLiteCommand sQLiteCommand = new SQLiteCommand(ott_cnn);
-			sQLiteCommand.CommandText = "select DisplayName from Profiles where Path = \"" + path + "\" COLLATE NOCASE";
+			sQLiteCommand.CommandText = "select DisplayName from Profiles where Path = @path COLLATE NOCASE";
+			AddText(sQLiteCommand, "@path", path);
 			using SQLiteDataReader sQLiteDataReader = sQLiteCommand.ExecuteReader();
 			if (sQLiteDataReader.HasRows && sQLiteDataReader.Read())
 			{
