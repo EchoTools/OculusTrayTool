@@ -1,6 +1,5 @@
 ﻿using System;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
@@ -15,212 +14,170 @@ public class frmEditAllSelected : Form
 	private IContainer components;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("GroupBox1")]
 	private GroupBox _GroupBox1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("PictureBox10")]
 	private PictureBox _PictureBox10;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ComboAGPS")]
 	private ComboBox _ComboAGPS;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label10")]
 	private Label _Label10;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("PictureBox9")]
 	private PictureBox _PictureBox9;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ComboMirror")]
 	private ComboBox _ComboMirror;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label9")]
 	private Label _Label9;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("NumericUpDown2")]
 	private NumericUpDown _NumericUpDown2;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("PictureBox7")]
 	private PictureBox _PictureBox7;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label7")]
 	private Label _Label7;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("NumericUpDown1")]
 	private NumericUpDown _NumericUpDown1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("PictureBox6")]
 	private PictureBox _PictureBox6;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label6")]
 	private Label _Label6;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("PictureBox5")]
 	private PictureBox _PictureBox5;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("PictureBox4")]
 	private PictureBox _PictureBox4;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("PictureBox3")]
 	private PictureBox _PictureBox3;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("PictureBox2")]
 	private PictureBox _PictureBox2;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ComboMethod")]
 	private ComboBox _ComboMethod;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ComboASW")]
 	private ComboBox _ComboASW;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label5")]
 	private Label _Label5;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ComboCPU")]
 	private ComboBox _ComboCPU;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label4")]
 	private Label _Label4;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ComboSS")]
 	private ComboBox _ComboSS;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label3")]
 	private Label _Label3;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label2")]
 	private Label _Label2;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Button2")]
 	private Button _Button2;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Button1")]
 	private Button _Button1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label1")]
 	private Label _Label1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("TextBoxComment")]
 	private TextBox _TextBoxComment;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label11")]
 	private Label _Label11;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("PictureBox11")]
 	private PictureBox _PictureBox11;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("NumericUpDown3")]
 	private NumericUpDown _NumericUpDown3;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("NumericUpDown4")]
 	private NumericUpDown _NumericUpDown4;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label14")]
 	private Label _Label14;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label13")]
 	private Label _Label13;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label12")]
 	private Label _Label12;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label33")]
 	private Label _Label33;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ComboBox8")]
 	private ComboBox _ComboBox8;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ComboBox9")]
 	private ComboBox _ComboBox9;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label37")]
 	private Label _Label37;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ComboBoxEnabled")]
 	private ComboBox _ComboBoxEnabled;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label15")]
 	private Label _Label15;
 

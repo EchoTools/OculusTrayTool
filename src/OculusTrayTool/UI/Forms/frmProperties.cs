@@ -1,6 +1,5 @@
 ﻿using System;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Runtime.CompilerServices;
@@ -17,42 +16,34 @@ public class frmProperties : Form
 	private IContainer components;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("RichTextBox1")]
 	private RichTextBox _RichTextBox1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("GroupBox1")]
 	private GroupBox _GroupBox1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("LabelProperties")]
 	private Label _LabelProperties;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Button1")]
 	private Button _Button1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("CheckBox1")]
 	private CheckBox _CheckBox1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Button2")]
 	private Button _Button2;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("LabelProperties2")]
 	private Label _LabelProperties2;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("TextBox1")]
 	private TextBox _TextBox1;
 

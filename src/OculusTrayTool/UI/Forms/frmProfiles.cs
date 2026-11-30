@@ -21,297 +21,238 @@ public class frmProfiles : Form
 	private IContainer components;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ListView1")]
 	private ListView _ListView1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ColumnHeader1")]
 	private ColumnHeader _ColumnHeader1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ColumnHeader2")]
 	private ColumnHeader _ColumnHeader2;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ColumnHeader3")]
 	private ColumnHeader _ColumnHeader3;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Button2")]
 	private Button _Button2;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ToolTip1")]
 	private ToolTip _ToolTip1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ColumnHeader4")]
 	private ColumnHeader _ColumnHeader4;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("GroupBox2")]
 	private GroupBox _GroupBox2;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label2")]
 	private Label _Label2;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("CheckVoiceConfirm")]
 	private CheckBox _CheckVoiceConfirm;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ContextMenuStrip1")]
 	private ContextMenuStrip _ContextMenuStrip1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ToolStripMenuItem1")]
 	private ToolStripMenuItem _ToolStripMenuItem1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ToolStripMenuItem2")]
 	private ToolStripMenuItem _ToolStripMenuItem2;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ToolStripMenuItem3")]
 	private ToolStripMenuItem _ToolStripMenuItem3;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ToolStripMenuItem4")]
 	private ToolStripMenuItem _ToolStripMenuItem4;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ToolStripMenuItem5")]
 	private ToolStripMenuItem _ToolStripMenuItem5;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ToolStripSeparator1")]
 	private ToolStripSeparator _ToolStripSeparator1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ToolStripSeparator2")]
 	private ToolStripSeparator _ToolStripSeparator2;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("LaunchAppToolStripMenuItem")]
 	private ToolStripMenuItem _LaunchAppToolStripMenuItem;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("LaunchAppWithOptionsToolStripMenuItem")]
 	private ToolStripMenuItem _LaunchAppWithOptionsToolStripMenuItem;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Button1")]
 	private Button _Button1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ToolStripMenuItem6")]
 	private ToolStripMenuItem _ToolStripMenuItem6;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ToolStripSeparator3")]
 	private ToolStripSeparator _ToolStripSeparator3;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("RemoveAllSelectedProfilesToolStripMenuItem")]
 	private ToolStripMenuItem _RemoveAllSelectedProfilesToolStripMenuItem;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label1")]
 	private Label _Label1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ComboResolution")]
 	private ComboBox _ComboResolution;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label11")]
 	private Label _Label11;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label10")]
 	private Label _Label10;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label9")]
 	private Label _Label9;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label8")]
 	private Label _Label8;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label7")]
 	private Label _Label7;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label6")]
 	private Label _Label6;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label5")]
 	private Label _Label5;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label4")]
 	private Label _Label4;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label3")]
 	private Label _Label3;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label13")]
 	private Label _Label13;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label12")]
 	private Label _Label12;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label15")]
 	private Label _Label15;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label14")]
 	private Label _Label14;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("DbLayoutPanel1")]
 	private DBLayoutPanel _DbLayoutPanel1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label29")]
 	private Label _Label29;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label16")]
 	private Label _Label16;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label17")]
 	private Label _Label17;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label18")]
 	private Label _Label18;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label19")]
 	private Label _Label19;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label20")]
 	private Label _Label20;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label22")]
 	private Label _Label22;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label23")]
 	private Label _Label23;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label24")]
 	private Label _Label24;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label25")]
 	private Label _Label25;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label26")]
 	private Label _Label26;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label27")]
 	private Label _Label27;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label28")]
 	private Label _Label28;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label30")]
 	private Label _Label30;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Button3")]
 	private Button _Button3;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label31")]
 	private Label _Label31;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label32")]
 	private Label _Label32;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("TextBox1")]
 	private TextBox _TextBox1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ColumnHeader5")]
 	private ColumnHeader _ColumnHeader5;
 

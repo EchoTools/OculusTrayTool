@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -17,37 +16,30 @@ public class FrmIgnoredApps : Form
 	private IContainer components;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("GroupBox1")]
 	private GroupBox _GroupBox1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ListView1")]
 	private ListView _ListView1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ColumnHeader1")]
 	private ColumnHeader _ColumnHeader1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ColumnHeader2")]
 	private ColumnHeader _ColumnHeader2;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ColumnHeader3")]
 	private ColumnHeader _ColumnHeader3;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Button1")]
 	private Button _Button1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Button2")]
 	private Button _Button2;
 

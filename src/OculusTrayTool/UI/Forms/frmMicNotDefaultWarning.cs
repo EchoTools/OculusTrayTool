@@ -1,6 +1,5 @@
 ﻿using System;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
 using OculusTrayTool.My;
@@ -12,17 +11,14 @@ public class frmMicNotDefaultWarning : Form
 	private IContainer components;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label1")]
 	private Label _Label1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Button1")]
 	private Button _Button1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("CheckBox1")]
 	private CheckBox _CheckBox1;
 

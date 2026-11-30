@@ -36,187 +36,150 @@ public class frmLibrary : Form
 	private IContainer components;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ListView1")]
 	private ListView _ListView1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ToolTip1")]
 	private ToolTip _ToolTip1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ContextMenuStrip1")]
 	private ContextMenuStrip _ContextMenuStrip1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ToolStripMenuItem3")]
 	private ToolStripMenuItem _ToolStripMenuItem3;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ToolStripMenuItem2")]
 	private ToolStripMenuItem _ToolStripMenuItem2;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ToolStripMenuItem4")]
 	private ToolStripMenuItem _ToolStripMenuItem4;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ToolStripMenuItem7")]
 	private ToolStripMenuItem _ToolStripMenuItem7;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ToolStripMenuItem8")]
 	private ToolStripMenuItem _ToolStripMenuItem8;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("PicturePlay")]
 	private PictureBox _PicturePlay;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ContextMenuStrip2")]
 	private ContextMenuStrip _ContextMenuStrip2;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ReEnableAppToolStripMenuItem")]
 	private ToolStripMenuItem _ReEnableAppToolStripMenuItem;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("GroupBox1")]
 	private GroupBox _GroupBox1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("TextBox1")]
 	private TextBox _TextBox1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Button2")]
 	private Button _Button2;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Label6")]
 	private Label _Label6;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ToolStripMenuItem1")]
 	private ToolStripMenuItem _ToolStripMenuItem1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ToolStripMenuItem9")]
 	private ToolStripMenuItem _ToolStripMenuItem9;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ToolStripSeparator1")]
 	private ToolStripSeparator _ToolStripSeparator1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ToolStripSeparator2")]
 	private ToolStripSeparator _ToolStripSeparator2;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("GroupBox2")]
 	private GroupBox _GroupBox2;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ShowAppInLibraryAndProfilesToolStripMenuItem")]
 	private ToolStripMenuItem _ShowAppInLibraryAndProfilesToolStripMenuItem;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("DotNetBarTabcontrol1")]
 	private DotNetBarTabcontrol _DotNetBarTabcontrol1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("TabPage1")]
 	private TabPage _TabPage1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("MenuStrip1")]
 	private MenuStrip _MenuStrip1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("OptionsToolStripMenuItem")]
 	private ToolStripMenuItem _OptionsToolStripMenuItem;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("AddSteamVRToolStripMenuItem")]
 	private ToolStripMenuItem _AddSteamVRToolStripMenuItem;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ShowToolStripMenuItem")]
 	private ToolStripMenuItem _ShowToolStripMenuItem;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ShowRemoved3rdPartyAppsToolStripMenuItem")]
 	private ToolStripMenuItem _ShowRemoved3rdPartyAppsToolStripMenuItem;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("SortingToolStripMenuItem")]
 	private ToolStripMenuItem _SortingToolStripMenuItem;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("AscendingToolStripMenuItem")]
 	private ToolStripMenuItem _AscendingToolStripMenuItem;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("DescendingToolStripMenuItem")]
 	private ToolStripMenuItem _DescendingToolStripMenuItem;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("RefreshLibraryToolStripMenuItem")]
 	private ToolStripMenuItem _RefreshLibraryToolStripMenuItem;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ShowIgnoredAppsToolStripMenuItem")]
 	private ToolStripMenuItem _ShowIgnoredAppsToolStripMenuItem;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ToolStripMenuItem5")]
 	private ToolStripMenuItem _ToolStripMenuItem5;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ToolStripMenuItem6")]
 	private ToolStripMenuItem _ToolStripMenuItem6;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ToolStripSeparator3")]
 	private ToolStripSeparator _ToolStripSeparator3;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("RemoveProfileToolStripMenuItem")]
 	private ToolStripMenuItem _RemoveProfileToolStripMenuItem;
 
@@ -251,7 +214,6 @@ public class frmLibrary : Form
 	public int IconsLocalDBVersion;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("Client")]
 	private WebClient _Client;
 

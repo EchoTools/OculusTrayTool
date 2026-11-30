@@ -22,212 +22,170 @@ public class frmImportSteamApps : Form
 	private IContainer components;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("lvwAppList")]
 	private ListView _lvwAppList;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("colAppId")]
 	private ColumnHeader _colAppId;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("colName")]
 	private ColumnHeader _colName;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("colType")]
 	private ColumnHeader _colType;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("colGenre")]
 	private ColumnHeader _colGenre;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("colPublisher")]
 	private ColumnHeader _colPublisher;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("colDeveloper")]
 	private ColumnHeader _colDeveloper;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("colExecutable")]
 	private ColumnHeader _colExecutable;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("colArguments")]
 	private ColumnHeader _colArguments;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("colOSList")]
 	private ColumnHeader _colOSList;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("colReleaseDate")]
 	private ColumnHeader _colReleaseDate;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("colDescription")]
 	private ColumnHeader _colDescription;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("tsApps")]
 	private ToolStrip _tsApps;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("ssApps")]
 	private StatusStrip _ssApps;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("tsbImportApps")]
 	private ToolStripButton _tsbImportApps;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("tsbDownloadAssets")]
 	private ToolStripButton _tsbDownloadAssets;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("colLibraryFolder")]
 	private ColumnHeader _colLibraryFolder;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("colInstallDir")]
 	private ColumnHeader _colInstallDir;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("cmsApps")]
 	private ContextMenuStrip _cmsApps;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("tsmiOpenFileLocation")]
 	private ToolStripMenuItem _tsmiOpenFileLocation;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("tsmiLaunchApp")]
 	private ToolStripMenuItem _tsmiLaunchApp;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("tsbRemoveApps")]
 	private ToolStripButton _tsbRemoveApps;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("colInstalled")]
 	private ColumnHeader _colInstalled;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("imApps")]
 	private ImageList _imApps;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("tsbRefresh")]
 	private ToolStripButton _tsbRefresh;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("toolStripSeparator3")]
 	private ToolStripSeparator _toolStripSeparator3;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("tsbSelectAll")]
 	private ToolStripButton _tsbSelectAll;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("tsbClear")]
 	private ToolStripButton _tsbClear;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("toolStripSeparator1")]
 	private ToolStripSeparator _toolStripSeparator1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("toolStripSeparator2")]
 	private ToolStripSeparator _toolStripSeparator2;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("tsbStartService")]
 	private ToolStripButton _tsbStartService;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("tsbStopService")]
 	private ToolStripButton _tsbStopService;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("toolStripSeparator4")]
 	private ToolStripSeparator _toolStripSeparator4;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("tscbVrManifest")]
 	private ToolStripCheckBox _tscbVrManifest;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("tstbSearch")]
 	private ToolStripSpringTextBox _tstbSearch;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("tsbSearch")]
 	private ToolStripButton _tsbSearch;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("tsbRestartService")]
 	private ToolStripButton _tsbRestartService;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("tslSearch")]
 	private ToolStripLabel _tslSearch;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("toolStripSeparator5")]
 	private ToolStripSeparator _toolStripSeparator5;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("panel1")]
 	private Panel _panel1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("pictureBox1")]
 	private PictureBox _pictureBox1;
 
 	[CompilerGenerated]
-	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	[AccessedThroughProperty("tsslHeadsoftLogo")]
 	private ToolStripStatusLabel _tsslHeadsoftLogo;
 
