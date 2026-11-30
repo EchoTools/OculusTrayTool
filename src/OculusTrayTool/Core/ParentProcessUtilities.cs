@@ -46,9 +46,8 @@ public struct ParentProcessUtilities
 		{
 			result = Process.GetProcessById(processInformation.InheritedFromUniqueProcessId.ToInt32());
 		}
-		catch (ArgumentException ex)
+		catch (ArgumentException)
 		{
-			ArgumentException ex2 = ex;
 			result = null;
 		}
 		return result;

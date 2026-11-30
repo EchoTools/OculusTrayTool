@@ -465,12 +465,11 @@ internal sealed class RunCommand
 				}
 				catch (InvalidOperationException ex)
 				{
-					InvalidOperationException ex2 = ex;
-					if ((double)ex2.HResult == Conversions.ToDouble("-2146233079 "))
+					if ((double)ex.HResult == Conversions.ToDouble("-2146233079 "))
 					{
 						return;
 					}
-					Log.WriteToLog("Warning: CloseDebugTool: " + ex2.Message);
+					Log.WriteToLog("Warning: CloseDebugTool: " + ex.Message);
 				}
 			}
 			if (DebugToolInstances > 0)
@@ -552,8 +551,7 @@ internal sealed class RunCommand
 		}
 		catch (Win32Exception ex3)
 		{
-			Win32Exception ex4 = ex3;
-			if (ex4.HResult.ToString() == "0x80004005")
+			if (ex3.HResult.ToString() == "0x80004005")
 			{
 			}
 			else

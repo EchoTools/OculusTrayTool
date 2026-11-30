@@ -345,8 +345,7 @@ public class frmProperties : Form
 			}
 			catch (JsonReaderException ex)
 			{
-				JsonReaderException ex2 = ex;
-				Interaction.MsgBox(ex2.Message, MsgBoxStyle.Exclamation, "JSON validation failed");
+				Interaction.MsgBox(ex.Message, MsgBoxStyle.Exclamation, "JSON validation failed");
 				result = false;
 			}
 			catch (Exception ex3)
