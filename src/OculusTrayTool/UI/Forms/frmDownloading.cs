@@ -96,11 +96,8 @@ public class frmDownloading : Form
 	public static void CenterForm(Form frm, Form parent = null)
 	{
 		Rectangle rectangle = parent?.RectangleToScreen(parent.ClientRectangle) ?? Screen.FromPoint(frm.Location).WorkingArea;
-		checked
-		{
-			int num = rectangle.Left + ((rectangle.Width - frm.Width) / 2);
-			int num2 = rectangle.Top + ((rectangle.Height - frm.Height) / 2);
-			frm.Location = new Point(num, num2);
-		}
+		int num = rectangle.Left + ((rectangle.Width - frm.Width) / 2);
+		int num2 = rectangle.Top + ((rectangle.Height - frm.Height) / 2);
+		frm.Location = new Point(num, num2);
 	}
 }

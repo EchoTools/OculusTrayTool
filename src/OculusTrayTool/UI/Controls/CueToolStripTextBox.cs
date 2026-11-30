@@ -69,10 +69,7 @@ public class CueToolStripTextBox : ToolStripTextBox
 
 	static CueToolStripTextBox()
 	{
-		checked
-		{
-			EM_SETCUEBANNER = (uint)(unchecked((long)ECM_FIRST) + 1L);
-		}
+		EM_SETCUEBANNER = (uint)(unchecked((long)ECM_FIRST) + 1L);
 	}
 
 	private void InitializeComponent()

@@ -5023,24 +5023,21 @@ public class FrmMain : Form
 		{
 			Log.WriteToLog("Entering CheckWarnings");
 		}
-		checked
+		if (hasError)
 		{
-			if (hasError)
-			{
-				DotNetBarTabcontrol1.TabPages[4].Text = "Log (Error)";
-				ListBox1.TopIndex = ListBox1.Items.Count - 1;
-				ListBox1.Refresh();
-			}
-			else if (hasWarning)
-			{
-				DotNetBarTabcontrol1.TabPages[4].Text = "Log (Warning)";
-				ListBox1.TopIndex = ListBox1.Items.Count - 1;
-				ListBox1.Refresh();
-			}
-			else if (!(!hasError & !hasWarning) && Globals.dbg)
-			{
-				Log.WriteToLog("Exiting CheckWarnings");
-			}
+			DotNetBarTabcontrol1.TabPages[4].Text = "Log (Error)";
+			ListBox1.TopIndex = ListBox1.Items.Count - 1;
+			ListBox1.Refresh();
+		}
+		else if (hasWarning)
+		{
+			DotNetBarTabcontrol1.TabPages[4].Text = "Log (Warning)";
+			ListBox1.TopIndex = ListBox1.Items.Count - 1;
+			ListBox1.Refresh();
+		}
+		else if (!(!hasError & !hasWarning) && Globals.dbg)
+		{
+			Log.WriteToLog("Exiting CheckWarnings");
 		}
 	}
 
@@ -6454,420 +6451,414 @@ public class FrmMain : Form
 		{
 			return;
 		}
-		checked
+		_Closure_0024__136_002D0 obj = default;
+		_Closure_0024__136_002D1 obj2 = default;
+		foreach (KeyValuePair<string, string> profileTimer in profileTimerList)
 		{
-			_Closure_0024__136_002D0 obj = default;
-			_Closure_0024__136_002D1 obj2 = default;
-			foreach (KeyValuePair<string, string> profileTimer in profileTimerList)
+			Process[] processesByName = Process.GetProcessesByName(Path.GetFileNameWithoutExtension(profileTimer.Key));
+			if (processesByName.Length <= 0)
 			{
-				Process[] processesByName = Process.GetProcessesByName(Path.GetFileNameWithoutExtension(profileTimer.Key));
-				if (processesByName.Length <= 0)
+				continue;
+			}
+			try
+			{
+				obj = new _Closure_0024__136_002D0(obj);
+				pTimer.Stop();
+				runningApp = profileTimer.Key;
+				CurrentSS = profileTimer.Value;
+				pid = processesByName[0].Id;
+				runningapp_displayname = OTTDB.GetDisplayName(runningApp);
+				Log.WriteToLog("Game launch detected using Timer:  " + runningapp_displayname + " with PID " + Conversions.ToString(pid) + " (" + appName + ")");
+				AddToListboxAndScroll(runningapp_displayname + ": Applying profile");
+				Thread thread = new Thread(() =>
 				{
-					continue;
+					RunCommand.Run_debug_tool(CurrentSS);
+				});
+				thread.Start();
+				obj._0024VB_0024Local_fov = "";
+				if (profileFOV.TryGetValue(runningApp.ToLower(), out obj._0024VB_0024Local_fov))
+				{
+					Thread thread2 = new Thread(obj._Lambda_0024__1);
+					thread2.Start();
 				}
-				try
+				obj._0024VB_0024Local_forcemipmap = "";
+				if (profileForceMipMap.TryGetValue(runningApp.ToLower(), out obj._0024VB_0024Local_forcemipmap))
 				{
-					obj = new _Closure_0024__136_002D0(obj);
-					pTimer.Stop();
-					runningApp = profileTimer.Key;
-					CurrentSS = profileTimer.Value;
-					pid = processesByName[0].Id;
-					runningapp_displayname = OTTDB.GetDisplayName(runningApp);
-					Log.WriteToLog("Game launch detected using Timer:  " + runningapp_displayname + " with PID " + Conversions.ToString(pid) + " (" + appName + ")");
-					AddToListboxAndScroll(runningapp_displayname + ": Applying profile");
-					Thread thread = new Thread(() =>
+					Thread thread3 = new Thread(obj._Lambda_0024__2);
+					thread3.Start();
+				}
+				obj._0024VB_0024Local_offsetmipmap = "";
+				if (profileOffsetMipMap.TryGetValue(runningApp.ToLower(), out obj._0024VB_0024Local_offsetmipmap))
+				{
+					Thread thread4 = new Thread(obj._Lambda_0024__3);
+					thread4.Start();
+				}
+				string value = "";
+				if (profileAGPS.TryGetValue(runningApp.ToLower(), out value))
+				{
+					if (Operators.CompareString(value, "0", TextCompare: false) == 0)
 					{
-						RunCommand.Run_debug_tool(CurrentSS);
-					});
-					thread.Start();
-					obj._0024VB_0024Local_fov = "";
-					if (profileFOV.TryGetValue(runningApp.ToLower(), out obj._0024VB_0024Local_fov))
-					{
-						Thread thread2 = new Thread(obj._Lambda_0024__1);
-						thread2.Start();
-					}
-					obj._0024VB_0024Local_forcemipmap = "";
-					if (profileForceMipMap.TryGetValue(runningApp.ToLower(), out obj._0024VB_0024Local_forcemipmap))
-					{
-						Thread thread3 = new Thread(obj._Lambda_0024__2);
-						thread3.Start();
-					}
-					obj._0024VB_0024Local_offsetmipmap = "";
-					if (profileOffsetMipMap.TryGetValue(runningApp.ToLower(), out obj._0024VB_0024Local_offsetmipmap))
-					{
-						Thread thread4 = new Thread(obj._Lambda_0024__3);
-						thread4.Start();
-					}
-					string value = "";
-					if (profileAGPS.TryGetValue(runningApp.ToLower(), out value))
-					{
-						if (Operators.CompareString(value, "0", TextCompare: false) == 0)
+						Thread thread5 = new Thread(() =>
 						{
-							Thread thread5 = new Thread(() =>
+							RunCommand.Run_debug_tool_agps("false");
+						});
+						thread5.Start();
+					}
+					else
+					{
+						Thread thread6 = new Thread(() =>
+						{
+							RunCommand.Run_debug_tool_agps("true");
+						});
+						thread6.Start();
+					}
+				}
+				if (HomeIsMirrored)
+				{
+					Process[] processesByName2 = Process.GetProcessesByName("OculusMirror");
+					if (processesByName2.Length > 0)
+					{
+						processesByName2[0].Kill();
+						HomeIsMirrored = false;
+					}
+				}
+				if ((!GetConfig.SetRiftDefault | (MySettingsProperty.Settings.SetRiftAudioDefault != 2)) && MySettingsProperty.Settings.VoiceConfirmProfile)
+				{
+					Thread thread7 = new Thread(() =>
+					{
+						MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\gamelaunchdetected.wav");
+					});
+					thread7.Start();
+				}
+				if (GetConfig.SetRiftDefault)
+				{
+					if (MySettingsProperty.Settings.SetRiftAudioDefault == 2)
+					{
+						if (MySettingsProperty.Settings.VoiceConfirmProfile)
+						{
+							Thread thread8 = new Thread(() =>
 							{
-								RunCommand.Run_debug_tool_agps("false");
+								AudioSwitcher.SetDefaultAudioDeviceOnStart(PlayLaunchDetected: true);
 							});
-							thread5.Start();
+							thread8.Start();
 						}
 						else
 						{
-							Thread thread6 = new Thread(() =>
+							Thread thread9 = new Thread(() =>
 							{
-								RunCommand.Run_debug_tool_agps("true");
+								AudioSwitcher.SetDefaultAudioDeviceOnStart(PlayLaunchDetected: false);
 							});
-							thread6.Start();
+							thread9.Start();
 						}
 					}
-					if (HomeIsMirrored)
+					if (MySettingsProperty.Settings.SetRiftMicDefault == 2)
 					{
-						Process[] processesByName2 = Process.GetProcessesByName("OculusMirror");
-						if (processesByName2.Length > 0)
+						Thread thread10 = new Thread(() =>
 						{
-							processesByName2[0].Kill();
-							HomeIsMirrored = false;
-						}
-					}
-					if ((!GetConfig.SetRiftDefault | (MySettingsProperty.Settings.SetRiftAudioDefault != 2)) && MySettingsProperty.Settings.VoiceConfirmProfile)
-					{
-						Thread thread7 = new Thread(() =>
-						{
-							MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\gamelaunchdetected.wav");
+							AudioSwitcher.SetDefaultMicDeviceOnStart();
 						});
-						thread7.Start();
+						thread10.Start();
 					}
-					if (GetConfig.SetRiftDefault)
-					{
-						if (MySettingsProperty.Settings.SetRiftAudioDefault == 2)
-						{
-							if (MySettingsProperty.Settings.VoiceConfirmProfile)
-							{
-								Thread thread8 = new Thread(() =>
-								{
-									AudioSwitcher.SetDefaultAudioDeviceOnStart(PlayLaunchDetected: true);
-								});
-								thread8.Start();
-							}
-							else
-							{
-								Thread thread9 = new Thread(() =>
-								{
-									AudioSwitcher.SetDefaultAudioDeviceOnStart(PlayLaunchDetected: false);
-								});
-								thread9.Start();
-							}
-						}
-						if (MySettingsProperty.Settings.SetRiftMicDefault == 2)
-						{
-							Thread thread10 = new Thread(() =>
-							{
-								AudioSwitcher.SetDefaultMicDeviceOnStart();
-							});
-							thread10.Start();
-						}
-					}
-					string value2 = "";
-					if (profileCpuDelay.TryGetValue(runningApp.ToLower(), out value2))
-					{
-						cpuTimer.AutoReset = false;
-						cpuTimer.Interval = Conversions.ToInteger(value2) * 1000;
-						cpuTimer.Elapsed += ApplyCpuPrioTick;
-						cpuTimer.Start();
-						Log.WriteToLog("Timer: " + runningapp_displayname + ": Applying CPU Priority in " + value2 + " seconds");
-					}
-					string value3 = "";
-					if (profileAswDelay.TryGetValue(runningApp.ToLower(), out value3))
-					{
-						aswTimer.AutoReset = false;
-						aswTimer.Interval = Conversions.ToInteger(value3) * 1000;
-						aswTimer.Elapsed += ApplyAswTick;
-						aswTimer.Start();
-						Log.WriteToLog("Timer: " + runningapp_displayname + ": Applying ASW setting in " + value3 + " seconds");
-						AddToListboxAndScroll(runningapp_displayname + ": Applying ASW setting in " + value3 + " seconds");
-					}
-					string value4 = "";
-					if (profileMirror.TryGetValue(runningApp.ToLower(), out value4))
-					{
-						if (Operators.CompareString(value4, "1", TextCompare: false) == 0)
-						{
-							MinMaxApp.MinimizeCount = 0;
-							mirrorTimer.AutoReset = true;
-							mirrorTimer.Interval = 5000.0;
-							mirrorTimer.Elapsed += ApplyMirrorTick;
-							mirrorTimer.Start();
-						}
-						if (Operators.CompareString(value4, "2", TextCompare: false) == 0)
-						{
-							Log.WriteToLog("Starting Oculus Mirror");
-							Process.Start(OculusPath + "Support\\oculus-diagnostics\\OculusMirror.exe");
-						}
-					}
-					if (Operators.ConditionalCompareObjectNotEqual(GetCurrentResolution(), MySettingsProperty.Settings.DesktopResolution, TextCompare: false))
-					{
-						obj2 = new _Closure_0024__136_002D1(obj2);
-						AddToListboxAndScroll("Setting Desktop resolution to " + MySettingsProperty.Settings.DesktopResolution);
-						Log.WriteToLog("Setting Desktop resolution to " + MySettingsProperty.Settings.DesktopResolution);
-						string[] array = Strings.Split(MySettingsProperty.Settings.DesktopResolution, "x");
-						obj2._0024VB_0024Local_yRes = (short)Conversions.ToInteger(array[0].Trim());
-						obj2._0024VB_0024Local_xRes = (short)Conversions.ToInteger(array[1].Trim());
-						Thread thread11 = new Thread(obj2._Lambda_0024__10);
-						thread11.Start();
-					}
-					if (Globals.dbg)
-					{
-						Log.WriteToLog("Starting AppWatchWorker in 2 seconds");
-					}
-					Thread.Sleep(2000);
-					AppWatchWorker.DoWork += AppWork;
-					AppWatchWorker.RunWorkerAsync();
-					if (Globals.dbg)
-					{
-						Log.WriteToLog("Worker started");
-					}
-					break;
 				}
-				catch (Exception ex)
+				string value2 = "";
+				if (profileCpuDelay.TryGetValue(runningApp.ToLower(), out value2))
 				{
-					ProjectData.SetProjectError(ex);
-					Exception ex2 = ex;
-					AddToListboxAndScroll(ex2.Message);
-					StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
-					Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
-					ProjectData.ClearProjectError();
+					cpuTimer.AutoReset = false;
+					cpuTimer.Interval = Conversions.ToInteger(value2) * 1000;
+					cpuTimer.Elapsed += ApplyCpuPrioTick;
+					cpuTimer.Start();
+					Log.WriteToLog("Timer: " + runningapp_displayname + ": Applying CPU Priority in " + value2 + " seconds");
 				}
+				string value3 = "";
+				if (profileAswDelay.TryGetValue(runningApp.ToLower(), out value3))
+				{
+					aswTimer.AutoReset = false;
+					aswTimer.Interval = Conversions.ToInteger(value3) * 1000;
+					aswTimer.Elapsed += ApplyAswTick;
+					aswTimer.Start();
+					Log.WriteToLog("Timer: " + runningapp_displayname + ": Applying ASW setting in " + value3 + " seconds");
+					AddToListboxAndScroll(runningapp_displayname + ": Applying ASW setting in " + value3 + " seconds");
+				}
+				string value4 = "";
+				if (profileMirror.TryGetValue(runningApp.ToLower(), out value4))
+				{
+					if (Operators.CompareString(value4, "1", TextCompare: false) == 0)
+					{
+						MinMaxApp.MinimizeCount = 0;
+						mirrorTimer.AutoReset = true;
+						mirrorTimer.Interval = 5000.0;
+						mirrorTimer.Elapsed += ApplyMirrorTick;
+						mirrorTimer.Start();
+					}
+					if (Operators.CompareString(value4, "2", TextCompare: false) == 0)
+					{
+						Log.WriteToLog("Starting Oculus Mirror");
+						Process.Start(OculusPath + "Support\\oculus-diagnostics\\OculusMirror.exe");
+					}
+				}
+				if (Operators.ConditionalCompareObjectNotEqual(GetCurrentResolution(), MySettingsProperty.Settings.DesktopResolution, TextCompare: false))
+				{
+					obj2 = new _Closure_0024__136_002D1(obj2);
+					AddToListboxAndScroll("Setting Desktop resolution to " + MySettingsProperty.Settings.DesktopResolution);
+					Log.WriteToLog("Setting Desktop resolution to " + MySettingsProperty.Settings.DesktopResolution);
+					string[] array = Strings.Split(MySettingsProperty.Settings.DesktopResolution, "x");
+					obj2._0024VB_0024Local_yRes = (short)Conversions.ToInteger(array[0].Trim());
+					obj2._0024VB_0024Local_xRes = (short)Conversions.ToInteger(array[1].Trim());
+					Thread thread11 = new Thread(obj2._Lambda_0024__10);
+					thread11.Start();
+				}
+				if (Globals.dbg)
+				{
+					Log.WriteToLog("Starting AppWatchWorker in 2 seconds");
+				}
+				Thread.Sleep(2000);
+				AppWatchWorker.DoWork += AppWork;
+				AppWatchWorker.RunWorkerAsync();
+				if (Globals.dbg)
+				{
+					Log.WriteToLog("Worker started");
+				}
+				break;
+			}
+			catch (Exception ex)
+			{
+				ProjectData.SetProjectError(ex);
+				Exception ex2 = ex;
+				AddToListboxAndScroll(ex2.Message);
+				StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
+				Log.WriteToLog(ex2.ToString() + stackTrace.ToString());
+				ProjectData.ClearProjectError();
 			}
 		}
 	}
 
 	private void Watcher_EventArrived(object sender, EventArrivedEventArgs e)
 	{
-		checked
+		try
 		{
+			if (ManualStart)
+			{
+				return;
+			}
 			try
 			{
-				if (ManualStart)
+				ManagementBaseObject managementBaseObject = (ManagementBaseObject)e.NewEvent.Properties["TargetInstance"].Value;
+				runningApp = managementBaseObject.Properties["ExecutablePath"].Value.ToString();
+				appName = managementBaseObject.Properties["ExecutablePath"].Value.ToString().ToLower();
+				if (AllAppsList.ContainsKey(runningApp))
 				{
-					return;
-				}
-				try
-				{
-					ManagementBaseObject managementBaseObject = (ManagementBaseObject)e.NewEvent.Properties["TargetInstance"].Value;
-					runningApp = managementBaseObject.Properties["ExecutablePath"].Value.ToString();
-					appName = managementBaseObject.Properties["ExecutablePath"].Value.ToString().ToLower();
-					if (AllAppsList.ContainsKey(runningApp))
-					{
-						pid = Conversions.ToInteger(managementBaseObject.Properties["processId"].Value.ToString().ToLower());
-						if (Globals.dbg)
-						{
-							Log.WriteToLog("Process " + runningApp + " was found in list, storing PID");
-						}
-					}
-				}
-				catch (Exception ex)
-				{
-					ProjectData.SetProjectError(ex);
-					Exception ex2 = ex;
-					ProjectData.ClearProjectError();
-					return;
-				}
-				if (Operators.CompareString(Path.GetFileNameWithoutExtension(runningApp), "OculusDash", TextCompare: false) == 0 && Operators.CompareString(MySettingsProperty.Settings.OVRSrvPrio, "Normal", TextCompare: false) != 0)
-				{
-					Thread thread = new Thread(() =>
-					{
-						ChangeCPUPrioDash(MySettingsProperty.Settings.OVRSrvPrio);
-					});
-					thread.Start();
-				}
-				string value = "";
-				if (profileList.TryGetValue(appName, out value))
-				{
-					Watcher.Stop();
-					pTimer.Stop();
-					CurrentSS = value;
-					runningAppExe = Path.GetFileName(runningApp);
-					runningapp_displayname = OTTDB.GetDisplayName(runningApp);
-					Log.WriteToLog("Game launch detected using WMI: " + runningapp_displayname + " with PID " + Conversions.ToString(pid) + " (" + appName + ")");
+					pid = Conversions.ToInteger(managementBaseObject.Properties["processId"].Value.ToString().ToLower());
 					if (Globals.dbg)
 					{
-						Log.WriteToLog(runningApp + ": Super Sampling @ " + CurrentSS);
+						Log.WriteToLog("Process " + runningApp + " was found in list, storing PID");
 					}
-					AddToListboxAndScroll(runningapp_displayname + ": Applying profile");
-					Thread thread2 = new Thread(() =>
+				}
+			}
+			catch (Exception ex)
+			{
+				ProjectData.SetProjectError(ex);
+				Exception ex2 = ex;
+				ProjectData.ClearProjectError();
+				return;
+			}
+			if (Operators.CompareString(Path.GetFileNameWithoutExtension(runningApp), "OculusDash", TextCompare: false) == 0 && Operators.CompareString(MySettingsProperty.Settings.OVRSrvPrio, "Normal", TextCompare: false) != 0)
+			{
+				Thread thread = new Thread(() =>
+				{
+					ChangeCPUPrioDash(MySettingsProperty.Settings.OVRSrvPrio);
+				});
+				thread.Start();
+			}
+			string value = "";
+			if (profileList.TryGetValue(appName, out value))
+			{
+				Watcher.Stop();
+				pTimer.Stop();
+				CurrentSS = value;
+				runningAppExe = Path.GetFileName(runningApp);
+				runningapp_displayname = OTTDB.GetDisplayName(runningApp);
+				Log.WriteToLog("Game launch detected using WMI: " + runningapp_displayname + " with PID " + Conversions.ToString(pid) + " (" + appName + ")");
+				if (Globals.dbg)
+				{
+					Log.WriteToLog(runningApp + ": Super Sampling @ " + CurrentSS);
+				}
+				AddToListboxAndScroll(runningapp_displayname + ": Applying profile");
+				Thread thread2 = new Thread(() =>
+				{
+					RunCommand.Run_debug_tool(CurrentSS);
+				});
+				thread2.Start();
+				string value2 = "";
+				if (profileFOV.TryGetValue(runningApp.ToLower(), out value2))
+				{
+					Thread thread3 = new Thread(() =>
 					{
-						RunCommand.Run_debug_tool(CurrentSS);
+						RunCommand.Run_debug_tool_fov(value2);
 					});
-					thread2.Start();
-					string value2 = "";
-					if (profileFOV.TryGetValue(runningApp.ToLower(), out value2))
+					thread3.Start();
+				}
+				string value3 = "";
+				if (profileForceMipMap.TryGetValue(runningApp.ToLower(), out value3))
+				{
+					Thread thread4 = new Thread(() =>
 					{
-						Thread thread3 = new Thread(() =>
+						RunCommand.Run_debug_tool_force_mipmap(value3.ToLower());
+					});
+					thread4.Start();
+				}
+				string value4 = "";
+				if (profileOffsetMipMap.TryGetValue(runningApp.ToLower(), out value4))
+				{
+					Thread thread5 = new Thread(() =>
+					{
+						RunCommand.Run_debug_tool_offset_mipmap(value4);
+					});
+					thread5.Start();
+				}
+				string value5 = "";
+				if (profileAGPS.TryGetValue(runningApp.ToLower(), out value5))
+				{
+					if (Operators.CompareString(value5, "0", TextCompare: false) == 0)
+					{
+						Thread thread6 = new Thread(() =>
 						{
-							RunCommand.Run_debug_tool_fov(value2);
+							RunCommand.Run_debug_tool_agps("false");
 						});
-						thread3.Start();
+						thread6.Start();
 					}
-					string value3 = "";
-					if (profileForceMipMap.TryGetValue(runningApp.ToLower(), out value3))
+					else
 					{
-						Thread thread4 = new Thread(() =>
+						Thread thread7 = new Thread(() =>
 						{
-							RunCommand.Run_debug_tool_force_mipmap(value3.ToLower());
+							RunCommand.Run_debug_tool_agps("true");
 						});
-						thread4.Start();
+						thread7.Start();
 					}
-					string value4 = "";
-					if (profileOffsetMipMap.TryGetValue(runningApp.ToLower(), out value4))
+				}
+				if (HomeIsMirrored)
+				{
+					Process[] processesByName = Process.GetProcessesByName("OculusMirror");
+					if (processesByName.Length > 0)
 					{
-						Thread thread5 = new Thread(() =>
-						{
-							RunCommand.Run_debug_tool_offset_mipmap(value4);
-						});
-						thread5.Start();
+						processesByName[0].Kill();
+						HomeIsMirrored = false;
 					}
-					string value5 = "";
-					if (profileAGPS.TryGetValue(runningApp.ToLower(), out value5))
+				}
+				if ((!GetConfig.SetRiftDefault | (MySettingsProperty.Settings.SetRiftAudioDefault != 2)) && MySettingsProperty.Settings.VoiceConfirmProfile)
+				{
+					Thread thread8 = new Thread(() =>
 					{
-						if (Operators.CompareString(value5, "0", TextCompare: false) == 0)
+						MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\gamelaunchdetected.wav");
+					});
+					thread8.Start();
+				}
+				if (GetConfig.SetRiftDefault)
+				{
+					if (MySettingsProperty.Settings.SetRiftAudioDefault == 2)
+					{
+						if (MySettingsProperty.Settings.VoiceConfirmProfile)
 						{
-							Thread thread6 = new Thread(() =>
+							Thread thread9 = new Thread(() =>
 							{
-								RunCommand.Run_debug_tool_agps("false");
+								AudioSwitcher.SetDefaultAudioDeviceOnStart(PlayLaunchDetected: true);
 							});
-							thread6.Start();
+							thread9.Start();
 						}
 						else
 						{
-							Thread thread7 = new Thread(() =>
+							Thread thread10 = new Thread(() =>
 							{
-								RunCommand.Run_debug_tool_agps("true");
+								AudioSwitcher.SetDefaultAudioDeviceOnStart(PlayLaunchDetected: false);
 							});
-							thread7.Start();
+							thread10.Start();
 						}
 					}
-					if (HomeIsMirrored)
+					if (MySettingsProperty.Settings.SetRiftMicDefault == 2)
 					{
-						Process[] processesByName = Process.GetProcessesByName("OculusMirror");
-						if (processesByName.Length > 0)
+						Thread thread11 = new Thread(() =>
 						{
-							processesByName[0].Kill();
-							HomeIsMirrored = false;
-						}
-					}
-					if ((!GetConfig.SetRiftDefault | (MySettingsProperty.Settings.SetRiftAudioDefault != 2)) && MySettingsProperty.Settings.VoiceConfirmProfile)
-					{
-						Thread thread8 = new Thread(() =>
-						{
-							MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\gamelaunchdetected.wav");
+							AudioSwitcher.SetDefaultMicDeviceOnStart();
 						});
-						thread8.Start();
-					}
-					if (GetConfig.SetRiftDefault)
-					{
-						if (MySettingsProperty.Settings.SetRiftAudioDefault == 2)
-						{
-							if (MySettingsProperty.Settings.VoiceConfirmProfile)
-							{
-								Thread thread9 = new Thread(() =>
-								{
-									AudioSwitcher.SetDefaultAudioDeviceOnStart(PlayLaunchDetected: true);
-								});
-								thread9.Start();
-							}
-							else
-							{
-								Thread thread10 = new Thread(() =>
-								{
-									AudioSwitcher.SetDefaultAudioDeviceOnStart(PlayLaunchDetected: false);
-								});
-								thread10.Start();
-							}
-						}
-						if (MySettingsProperty.Settings.SetRiftMicDefault == 2)
-						{
-							Thread thread11 = new Thread(() =>
-							{
-								AudioSwitcher.SetDefaultMicDeviceOnStart();
-							});
-							thread11.Start();
-						}
-					}
-					string value6 = "";
-					if (profileCpuDelay.TryGetValue(runningApp.ToLower(), out value6))
-					{
-						cpuTimer.AutoReset = false;
-						cpuTimer.Interval = Conversions.ToInteger(value6) * 1000;
-						cpuTimer.Elapsed += ApplyCpuPrioTick;
-						cpuTimer.Start();
-						Log.WriteToLog(runningapp_displayname + ": Applying CPU Priority in " + value6 + " seconds");
-						AddToListboxAndScroll(runningapp_displayname + ": Applying CPU Priority in " + value6 + " seconds");
-					}
-					string value7 = "";
-					if (profileAswDelay.TryGetValue(runningApp.ToLower(), out value7))
-					{
-						aswTimer.AutoReset = false;
-						aswTimer.Interval = Conversions.ToInteger(value7) * 1000;
-						aswTimer.Elapsed += ApplyAswTick;
-						aswTimer.Start();
-						Log.WriteToLog(runningapp_displayname + ": Applying ASW setting in " + value7 + " seconds");
-						AddToListboxAndScroll(runningapp_displayname + ": Applying ASW setting in " + value7 + " seconds");
-					}
-					string value8 = "";
-					if (profileMirror.TryGetValue(runningApp.ToLower(), out value8))
-					{
-						if (Operators.CompareString(value8, "1", TextCompare: false) == 0)
-						{
-							MinMaxApp.MinimizeCount = 0;
-							mirrorTimer.AutoReset = true;
-							mirrorTimer.Interval = 5000.0;
-							mirrorTimer.Elapsed += ApplyMirrorTick;
-							mirrorTimer.Start();
-						}
-						if (Operators.CompareString(value8, "2", TextCompare: false) == 0)
-						{
-							Log.WriteToLog("Starting Oculus Mirror");
-							Process.Start(OculusPath + "Support\\oculus-diagnostics\\OculusMirror.exe");
-						}
-					}
-					if (Operators.ConditionalCompareObjectNotEqual(GetCurrentResolution(), MySettingsProperty.Settings.DesktopResolution, TextCompare: false))
-					{
-						AddToListboxAndScroll("Setting Desktop resolution to " + MySettingsProperty.Settings.DesktopResolution);
-						Log.WriteToLog("Setting Desktop resolution to " + MySettingsProperty.Settings.DesktopResolution);
-						string[] array = Strings.Split(MySettingsProperty.Settings.DesktopResolution, "x");
-						short num = (short)Conversions.ToInteger(array[0].Trim());
-						short num2 = (short)Conversions.ToInteger(array[1].Trim());
-						Thread thread12 = new Thread(() =>
-						{
-							Resolution.ChangeDisplaySettings(num, num2);
-						});
-						thread12.Start();
-					}
-					if (Globals.dbg)
-					{
-						Log.WriteToLog("Starting AppWatchWorker in 2 seconds");
-					}
-					Thread.Sleep(2000);
-					AppWatchWorker.DoWork += AppWork;
-					AppWatchWorker.RunWorkerAsync();
-					if (Globals.dbg)
-					{
-						Log.WriteToLog("Worker started");
+						thread11.Start();
 					}
 				}
-				else
+				string value6 = "";
+				if (profileCpuDelay.TryGetValue(runningApp.ToLower(), out value6))
 				{
-					runningApp = "";
+					cpuTimer.AutoReset = false;
+					cpuTimer.Interval = Conversions.ToInteger(value6) * 1000;
+					cpuTimer.Elapsed += ApplyCpuPrioTick;
+					cpuTimer.Start();
+					Log.WriteToLog(runningapp_displayname + ": Applying CPU Priority in " + value6 + " seconds");
+					AddToListboxAndScroll(runningapp_displayname + ": Applying CPU Priority in " + value6 + " seconds");
+				}
+				string value7 = "";
+				if (profileAswDelay.TryGetValue(runningApp.ToLower(), out value7))
+				{
+					aswTimer.AutoReset = false;
+					aswTimer.Interval = Conversions.ToInteger(value7) * 1000;
+					aswTimer.Elapsed += ApplyAswTick;
+					aswTimer.Start();
+					Log.WriteToLog(runningapp_displayname + ": Applying ASW setting in " + value7 + " seconds");
+					AddToListboxAndScroll(runningapp_displayname + ": Applying ASW setting in " + value7 + " seconds");
+				}
+				string value8 = "";
+				if (profileMirror.TryGetValue(runningApp.ToLower(), out value8))
+				{
+					if (Operators.CompareString(value8, "1", TextCompare: false) == 0)
+					{
+						MinMaxApp.MinimizeCount = 0;
+						mirrorTimer.AutoReset = true;
+						mirrorTimer.Interval = 5000.0;
+						mirrorTimer.Elapsed += ApplyMirrorTick;
+						mirrorTimer.Start();
+					}
+					if (Operators.CompareString(value8, "2", TextCompare: false) == 0)
+					{
+						Log.WriteToLog("Starting Oculus Mirror");
+						Process.Start(OculusPath + "Support\\oculus-diagnostics\\OculusMirror.exe");
+					}
+				}
+				if (Operators.ConditionalCompareObjectNotEqual(GetCurrentResolution(), MySettingsProperty.Settings.DesktopResolution, TextCompare: false))
+				{
+					AddToListboxAndScroll("Setting Desktop resolution to " + MySettingsProperty.Settings.DesktopResolution);
+					Log.WriteToLog("Setting Desktop resolution to " + MySettingsProperty.Settings.DesktopResolution);
+					string[] array = Strings.Split(MySettingsProperty.Settings.DesktopResolution, "x");
+					short num = (short)Conversions.ToInteger(array[0].Trim());
+					short num2 = (short)Conversions.ToInteger(array[1].Trim());
+					Thread thread12 = new Thread(() =>
+					{
+						Resolution.ChangeDisplaySettings(num, num2);
+					});
+					thread12.Start();
+				}
+				if (Globals.dbg)
+				{
+					Log.WriteToLog("Starting AppWatchWorker in 2 seconds");
+				}
+				Thread.Sleep(2000);
+				AppWatchWorker.DoWork += AppWork;
+				AppWatchWorker.RunWorkerAsync();
+				if (Globals.dbg)
+				{
+					Log.WriteToLog("Worker started");
 				}
 			}
-			catch (Exception ex3)
+			else
 			{
-				ProjectData.SetProjectError(ex3);
-				Exception ex4 = ex3;
-				Log.WriteToLog("Watcher_EventArrived: " + ex4.ToString());
-				if (OTTDB.numWMI > 0)
-				{
-					CreateWatcher();
-				}
-				ProjectData.ClearProjectError();
+				runningApp = "";
 			}
+		}
+		catch (Exception ex3)
+		{
+			ProjectData.SetProjectError(ex3);
+			Exception ex4 = ex3;
+			Log.WriteToLog("Watcher_EventArrived: " + ex4.ToString());
+			if (OTTDB.numWMI > 0)
+			{
+				CreateWatcher();
+			}
+			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -8163,20 +8154,17 @@ public class FrmMain : Form
 
 	public void AddToListboxAndScroll(string text)
 	{
-		checked
+		if (InvokeRequired)
 		{
-			if (InvokeRequired)
-			{
-				AddToListboxAndScrollDelegate method = AddToListboxAndScroll;
-				Invoke(method, text);
-			}
-			else
-			{
-				ListBox1.Items.Add(DateAndTime.TimeOfDay.ToString("HH:mm:ss ") + text);
-				ListBox1.TopIndex = ListBox1.Items.Count - 1;
-				numLogMessages++;
-				DotNetBarTabcontrol1.TabPages[4].Text = "Log Window (" + Conversions.ToString(numLogMessages) + ")";
-			}
+			AddToListboxAndScrollDelegate method = AddToListboxAndScroll;
+			Invoke(method, text);
+		}
+		else
+		{
+			ListBox1.Items.Add(DateAndTime.TimeOfDay.ToString("HH:mm:ss ") + text);
+			ListBox1.TopIndex = ListBox1.Items.Count - 1;
+			numLogMessages++;
+			DotNetBarTabcontrol1.TabPages[4].Text = "Log Window (" + Conversions.ToString(numLogMessages) + ")";
 		}
 	}
 
@@ -8905,428 +8893,425 @@ public class FrmMain : Form
 		}
 		string value = "";
 		FuncToKeyDictionary.TryGetValue(Key.ToString().ToUpper(), out value);
-		checked
+		if (Operators.CompareString(value, "", TextCompare: false) != 0)
 		{
-			if (Operators.CompareString(value, "", TextCompare: false) != 0)
+			if (Operators.CompareString(value, "ASW Auto", TextCompare: false) == 0)
 			{
-				if (Operators.CompareString(value, "ASW Auto", TextCompare: false) == 0)
+				AddToListboxAndScroll("Setting ASW to Auto");
+				RunCommand.Run_debug_tool_asw("server:asw.Auto");
+				if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
 				{
-					AddToListboxAndScroll("Setting ASW to Auto");
-					RunCommand.Run_debug_tool_asw("server:asw.Auto");
+					Thread thread = new Thread(() =>
+					{
+						MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\enabled.wav");
+					});
+					thread.Start();
+				}
+			}
+			if (Operators.CompareString(value, "ASW Off", TextCompare: false) == 0)
+			{
+				AddToListboxAndScroll("Setting ASW to Off");
+				RunCommand.Run_debug_tool_asw("server:asw.Off");
+				if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
+				{
+					Thread thread2 = new Thread(() =>
+					{
+						MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\disabled.wav");
+					});
+					thread2.Start();
+				}
+			}
+			if (Operators.CompareString(value, "ASW 45", TextCompare: false) == 0)
+			{
+				AddToListboxAndScroll("Setting ASW to Clock45");
+				RunCommand.Run_debug_tool_asw("server:asw.Clock45");
+				if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
+				{
+					Thread thread3 = new Thread(() =>
+					{
+						MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\frameratelocked.wav");
+					});
+					thread3.Start();
+				}
+			}
+			if (Operators.CompareString(value, "Close HUD", TextCompare: false) == 0)
+			{
+				RunCommand.Run_debug_tool_info("perfhud reset\r\nlayerhud reset");
+			}
+			if (Operators.CompareString(value, "HUD ASW Mode", TextCompare: false) == 0)
+			{
+				RunCommand.Run_debug_tool_info("layerhud set-mode 0\r\nperfhud set-mode 6");
+			}
+			if (Operators.CompareString(value, "HUD Performance", TextCompare: false) == 0)
+			{
+				RunCommand.Run_debug_tool_info("layerhud set-mode 0\r\nperfhud set-mode 1");
+			}
+			if (Operators.CompareString(value, "HUD Pixel Density", TextCompare: false) == 0)
+			{
+				RunCommand.Run_debug_tool_info("layerhud set-mode 1\r\nperfhud set-mode 0");
+			}
+			if (Operators.CompareString(value, "HUD Latency", TextCompare: false) == 0)
+			{
+				RunCommand.Run_debug_tool_info("layerhud set-mode 0\r\nperfhud set-mode 2");
+			}
+			if (Operators.CompareString(value, "HUD Application Render", TextCompare: false) == 0)
+			{
+				RunCommand.Run_debug_tool_info("layerhud set-mode 0\r\nperfhud set-mode 3");
+			}
+			if (Operators.CompareString(value, "HUD Compositor Render", TextCompare: false) == 0)
+			{
+				RunCommand.Run_debug_tool_info("layerhud set-mode 0\r\nperfhud set-mode 4");
+			}
+			if (Operators.CompareString(value, "Exit running VR app", TextCompare: false) == 0)
+			{
+				try
+				{
+					if (((Operators.CompareString(runningAppExe, "cmd.exe", TextCompare: false) != 0) & (Operators.CompareString(runningapp_displayname, "", TextCompare: false) != 0) & (pid != 0)) && AllAppsList.ContainsValue(runningapp_displayname))
+					{
+						KillRunningApp.GetParentProcess(pid);
+						pid = 0;
+					}
+				}
+				catch (Exception ex)
+				{
+					ProjectData.SetProjectError(ex);
+					Exception ex2 = ex;
+					Log.WriteToLog("Termination request for " + runningapp_displayname + "(" + runningAppExe + ") with PID " + Conversions.ToString(pid) + " failed: " + ex2.Message);
+					AddToListboxAndScroll("Termination request for " + runningapp_displayname + " with PID " + Conversions.ToString(pid) + " failed: " + ex2.Message);
+					pid = 0;
+					ProjectData.ClearProjectError();
+				}
+			}
+			if (Operators.CompareString(value, "Next HUD", TextCompare: false) == 0)
+			{
+				if (ComboVisualHUD.SelectedIndex == ComboVisualHUD.Items.Count - 1)
+				{
+					ComboVisualHUD.SelectedIndex = 0;
+				}
+				else
+				{
+					ComboVisualHUD.SelectedIndex += 1;
+				}
+			}
+			if (Operators.CompareString(value, "Previous HUD", TextCompare: false) == 0)
+			{
+				if (ComboVisualHUD.SelectedIndex == 0)
+				{
+					ComboVisualHUD.SelectedIndex = ComboVisualHUD.Items.Count - 1;
+				}
+				else
+				{
+					ComboVisualHUD.SelectedIndex -= 1;
+				}
+			}
+			if (Operators.CompareString(value, "Next ASW Mode", TextCompare: false) == 0)
+			{
+				if (CurrentASW != NextASW.Count - 1)
+				{
+					CurrentASW++;
+				}
+				else
+				{
+					CurrentASW = 0;
+				}
+				string left = NextASW[CurrentASW];
+				if (Operators.CompareString(left, "45", TextCompare: false) == 0)
+				{
+					AddToListboxAndScroll("Setting ASW to Clock45");
+					Thread thread4 = new Thread(() =>
+					{
+						RunCommand.Run_debug_tool_asw("server:asw.Clock45");
+					});
+					thread4.Start();
 					if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
 					{
-						Thread thread = new Thread(() =>
+						Thread thread5 = new Thread(() =>
+						{
+							MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\frameratelockedat45fps.wav");
+						});
+						thread5.Start();
+					}
+				}
+				if (Operators.CompareString(left, "Off", TextCompare: false) == 0)
+				{
+					AddToListboxAndScroll("Setting ASW to Off");
+					Thread thread6 = new Thread(() =>
+					{
+						RunCommand.Run_debug_tool_asw("server:asw.Off");
+					});
+					thread6.Start();
+					if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
+					{
+						Thread thread7 = new Thread(() =>
+						{
+							MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\disabled.wav");
+						});
+						thread7.Start();
+					}
+				}
+				if (Operators.CompareString(left, "Auto", TextCompare: false) == 0)
+				{
+					AddToListboxAndScroll("Setting ASW to Auto");
+					Thread thread8 = new Thread(() =>
+					{
+						RunCommand.Run_debug_tool_asw("server:asw.Auto");
+					});
+					thread8.Start();
+					if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
+					{
+						Thread thread9 = new Thread(() =>
 						{
 							MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\enabled.wav");
 						});
-						thread.Start();
+						thread9.Start();
 					}
 				}
-				if (Operators.CompareString(value, "ASW Off", TextCompare: false) == 0)
+				if (Operators.CompareString(left, "30", TextCompare: false) == 0)
+				{
+					AddToListboxAndScroll("Setting ASW to 30Hz");
+					Thread thread10 = new Thread(() =>
+					{
+						RunCommand.Run_debug_tool_asw("server:asw.Clock30");
+					});
+					thread10.Start();
+					if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
+					{
+						Thread thread11 = new Thread(() =>
+						{
+							MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\frameratelockedat30fps.wav");
+						});
+						thread11.Start();
+					}
+				}
+				if (Operators.CompareString(left, "18", TextCompare: false) == 0)
+				{
+					AddToListboxAndScroll("Setting ASW to 18Hz");
+					Thread thread12 = new Thread(() =>
+					{
+						RunCommand.Run_debug_tool_asw("server:asw.Clock18");
+					});
+					thread12.Start();
+					if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
+					{
+						Thread thread13 = new Thread(() =>
+						{
+							MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\frameratelockedat18fps.wav");
+						});
+						thread13.Start();
+					}
+				}
+				if (Operators.CompareString(left, "45f", TextCompare: false) == 0)
+				{
+					AddToListboxAndScroll("Setting ASW to 45Hz (Forced)");
+					Thread thread14 = new Thread(() =>
+					{
+						RunCommand.Run_debug_tool_asw("server:asw.Sim45");
+					});
+					thread14.Start();
+					if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
+					{
+						Thread thread15 = new Thread(() =>
+						{
+							MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\framerateforcedto45fps.wav");
+						});
+						thread15.Start();
+					}
+				}
+				if (Operators.CompareString(left, "Adaptive", TextCompare: false) == 0)
+				{
+					AddToListboxAndScroll("Setting ASW to Adaptive");
+					Thread thread16 = new Thread(() =>
+					{
+						RunCommand.Run_debug_tool_asw("server:asw.Adaptive");
+					});
+					thread16.Start();
+					if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
+					{
+						Thread thread17 = new Thread(() =>
+						{
+							MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\adaptiveframerateenabled.wav");
+						});
+						thread17.Start();
+					}
+				}
+			}
+			if (Operators.CompareString(value, "Previous ASW Mode", TextCompare: false) == 0)
+			{
+				if (CurrentASW != 0)
+				{
+					CurrentASW--;
+				}
+				else
+				{
+					CurrentASW = NextASW.Count - 1;
+				}
+				string left2 = NextASW[CurrentASW];
+				if (Operators.CompareString(left2, "45", TextCompare: false) == 0)
+				{
+					AddToListboxAndScroll("Setting ASW to 45hz");
+					RunCommand.Run_debug_tool_asw("server:asw.Clock45");
+					if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
+					{
+						Thread thread18 = new Thread(() =>
+						{
+							MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\frameratelockedat45fps.wav");
+						});
+						thread18.Start();
+					}
+				}
+				if (Operators.CompareString(left2, "Off", TextCompare: false) == 0)
 				{
 					AddToListboxAndScroll("Setting ASW to Off");
 					RunCommand.Run_debug_tool_asw("server:asw.Off");
 					if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
 					{
-						Thread thread2 = new Thread(() =>
+						Thread thread19 = new Thread(() =>
 						{
 							MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\disabled.wav");
 						});
-						thread2.Start();
+						thread19.Start();
 					}
 				}
-				if (Operators.CompareString(value, "ASW 45", TextCompare: false) == 0)
+				if (Operators.CompareString(left2, "Auto", TextCompare: false) == 0)
 				{
-					AddToListboxAndScroll("Setting ASW to Clock45");
-					RunCommand.Run_debug_tool_asw("server:asw.Clock45");
+					AddToListboxAndScroll("Setting ASW to Auto");
+					RunCommand.Run_debug_tool_asw("server:asw.Auto");
 					if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
 					{
-						Thread thread3 = new Thread(() =>
+						Thread thread20 = new Thread(() =>
 						{
-							MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\frameratelocked.wav");
+							MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\enabled.wav");
 						});
-						thread3.Start();
+						thread20.Start();
 					}
 				}
-				if (Operators.CompareString(value, "Close HUD", TextCompare: false) == 0)
+				if (Operators.CompareString(left2, "30", TextCompare: false) == 0)
 				{
-					RunCommand.Run_debug_tool_info("perfhud reset\r\nlayerhud reset");
-				}
-				if (Operators.CompareString(value, "HUD ASW Mode", TextCompare: false) == 0)
-				{
-					RunCommand.Run_debug_tool_info("layerhud set-mode 0\r\nperfhud set-mode 6");
-				}
-				if (Operators.CompareString(value, "HUD Performance", TextCompare: false) == 0)
-				{
-					RunCommand.Run_debug_tool_info("layerhud set-mode 0\r\nperfhud set-mode 1");
-				}
-				if (Operators.CompareString(value, "HUD Pixel Density", TextCompare: false) == 0)
-				{
-					RunCommand.Run_debug_tool_info("layerhud set-mode 1\r\nperfhud set-mode 0");
-				}
-				if (Operators.CompareString(value, "HUD Latency", TextCompare: false) == 0)
-				{
-					RunCommand.Run_debug_tool_info("layerhud set-mode 0\r\nperfhud set-mode 2");
-				}
-				if (Operators.CompareString(value, "HUD Application Render", TextCompare: false) == 0)
-				{
-					RunCommand.Run_debug_tool_info("layerhud set-mode 0\r\nperfhud set-mode 3");
-				}
-				if (Operators.CompareString(value, "HUD Compositor Render", TextCompare: false) == 0)
-				{
-					RunCommand.Run_debug_tool_info("layerhud set-mode 0\r\nperfhud set-mode 4");
-				}
-				if (Operators.CompareString(value, "Exit running VR app", TextCompare: false) == 0)
-				{
-					try
+					AddToListboxAndScroll("Setting ASW to 30Hz");
+					Thread thread21 = new Thread(() =>
 					{
-						if (((Operators.CompareString(runningAppExe, "cmd.exe", TextCompare: false) != 0) & (Operators.CompareString(runningapp_displayname, "", TextCompare: false) != 0) & (pid != 0)) && AllAppsList.ContainsValue(runningapp_displayname))
+						RunCommand.Run_debug_tool_asw("server:asw.Clock30");
+					});
+					thread21.Start();
+					if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
+					{
+						Thread thread22 = new Thread(() =>
 						{
-							KillRunningApp.GetParentProcess(pid);
-							pid = 0;
-						}
-					}
-					catch (Exception ex)
-					{
-						ProjectData.SetProjectError(ex);
-						Exception ex2 = ex;
-						Log.WriteToLog("Termination request for " + runningapp_displayname + "(" + runningAppExe + ") with PID " + Conversions.ToString(pid) + " failed: " + ex2.Message);
-						AddToListboxAndScroll("Termination request for " + runningapp_displayname + " with PID " + Conversions.ToString(pid) + " failed: " + ex2.Message);
-						pid = 0;
-						ProjectData.ClearProjectError();
+							MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\frameratelockedat30fps.wav");
+						});
+						thread22.Start();
 					}
 				}
-				if (Operators.CompareString(value, "Next HUD", TextCompare: false) == 0)
+				if (Operators.CompareString(left2, "18", TextCompare: false) == 0)
 				{
-					if (ComboVisualHUD.SelectedIndex == ComboVisualHUD.Items.Count - 1)
+					AddToListboxAndScroll("Setting ASW to 18Hz");
+					Thread thread23 = new Thread(() =>
 					{
-						ComboVisualHUD.SelectedIndex = 0;
-					}
-					else
+						RunCommand.Run_debug_tool_asw("server:asw.Clock18");
+					});
+					thread23.Start();
+					if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
 					{
-						ComboVisualHUD.SelectedIndex += 1;
+						Thread thread24 = new Thread(() =>
+						{
+							MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\frameratelockedat18fps.wav");
+						});
+						thread24.Start();
 					}
 				}
-				if (Operators.CompareString(value, "Previous HUD", TextCompare: false) == 0)
+				if (Operators.CompareString(left2, "45f", TextCompare: false) == 0)
 				{
-					if (ComboVisualHUD.SelectedIndex == 0)
+					AddToListboxAndScroll("Setting ASW to 45Hz (forced)");
+					Thread thread25 = new Thread(() =>
 					{
-						ComboVisualHUD.SelectedIndex = ComboVisualHUD.Items.Count - 1;
-					}
-					else
+						RunCommand.Run_debug_tool_asw("server:asw.Sim45");
+					});
+					thread25.Start();
+					if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
 					{
-						ComboVisualHUD.SelectedIndex -= 1;
+						Thread thread26 = new Thread(() =>
+						{
+							MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\framerateforcedto45fps.wav");
+						});
+						thread26.Start();
 					}
 				}
-				if (Operators.CompareString(value, "Next ASW Mode", TextCompare: false) == 0)
+				if (Operators.CompareString(left2, "Adaptive", TextCompare: false) == 0)
 				{
-					if (CurrentASW != NextASW.Count - 1)
+					AddToListboxAndScroll("Setting ASW to Adaptive");
+					Thread thread27 = new Thread(() =>
 					{
-						CurrentASW++;
-					}
-					else
+						RunCommand.Run_debug_tool_asw("server:asw.Adaptive");
+					});
+					thread27.Start();
+					if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
 					{
-						CurrentASW = 0;
-					}
-					string left = NextASW[CurrentASW];
-					if (Operators.CompareString(left, "45", TextCompare: false) == 0)
-					{
-						AddToListboxAndScroll("Setting ASW to Clock45");
-						Thread thread4 = new Thread(() =>
+						Thread thread28 = new Thread(() =>
 						{
-							RunCommand.Run_debug_tool_asw("server:asw.Clock45");
+							MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\adaptiveframerateenabled.wav");
 						});
-						thread4.Start();
-						if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
-						{
-							Thread thread5 = new Thread(() =>
-							{
-								MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\frameratelockedat45fps.wav");
-							});
-							thread5.Start();
-						}
-					}
-					if (Operators.CompareString(left, "Off", TextCompare: false) == 0)
-					{
-						AddToListboxAndScroll("Setting ASW to Off");
-						Thread thread6 = new Thread(() =>
-						{
-							RunCommand.Run_debug_tool_asw("server:asw.Off");
-						});
-						thread6.Start();
-						if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
-						{
-							Thread thread7 = new Thread(() =>
-							{
-								MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\disabled.wav");
-							});
-							thread7.Start();
-						}
-					}
-					if (Operators.CompareString(left, "Auto", TextCompare: false) == 0)
-					{
-						AddToListboxAndScroll("Setting ASW to Auto");
-						Thread thread8 = new Thread(() =>
-						{
-							RunCommand.Run_debug_tool_asw("server:asw.Auto");
-						});
-						thread8.Start();
-						if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
-						{
-							Thread thread9 = new Thread(() =>
-							{
-								MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\enabled.wav");
-							});
-							thread9.Start();
-						}
-					}
-					if (Operators.CompareString(left, "30", TextCompare: false) == 0)
-					{
-						AddToListboxAndScroll("Setting ASW to 30Hz");
-						Thread thread10 = new Thread(() =>
-						{
-							RunCommand.Run_debug_tool_asw("server:asw.Clock30");
-						});
-						thread10.Start();
-						if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
-						{
-							Thread thread11 = new Thread(() =>
-							{
-								MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\frameratelockedat30fps.wav");
-							});
-							thread11.Start();
-						}
-					}
-					if (Operators.CompareString(left, "18", TextCompare: false) == 0)
-					{
-						AddToListboxAndScroll("Setting ASW to 18Hz");
-						Thread thread12 = new Thread(() =>
-						{
-							RunCommand.Run_debug_tool_asw("server:asw.Clock18");
-						});
-						thread12.Start();
-						if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
-						{
-							Thread thread13 = new Thread(() =>
-							{
-								MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\frameratelockedat18fps.wav");
-							});
-							thread13.Start();
-						}
-					}
-					if (Operators.CompareString(left, "45f", TextCompare: false) == 0)
-					{
-						AddToListboxAndScroll("Setting ASW to 45Hz (Forced)");
-						Thread thread14 = new Thread(() =>
-						{
-							RunCommand.Run_debug_tool_asw("server:asw.Sim45");
-						});
-						thread14.Start();
-						if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
-						{
-							Thread thread15 = new Thread(() =>
-							{
-								MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\framerateforcedto45fps.wav");
-							});
-							thread15.Start();
-						}
-					}
-					if (Operators.CompareString(left, "Adaptive", TextCompare: false) == 0)
-					{
-						AddToListboxAndScroll("Setting ASW to Adaptive");
-						Thread thread16 = new Thread(() =>
-						{
-							RunCommand.Run_debug_tool_asw("server:asw.Adaptive");
-						});
-						thread16.Start();
-						if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
-						{
-							Thread thread17 = new Thread(() =>
-							{
-								MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\adaptiveframerateenabled.wav");
-							});
-							thread17.Start();
-						}
-					}
-				}
-				if (Operators.CompareString(value, "Previous ASW Mode", TextCompare: false) == 0)
-				{
-					if (CurrentASW != 0)
-					{
-						CurrentASW--;
-					}
-					else
-					{
-						CurrentASW = NextASW.Count - 1;
-					}
-					string left2 = NextASW[CurrentASW];
-					if (Operators.CompareString(left2, "45", TextCompare: false) == 0)
-					{
-						AddToListboxAndScroll("Setting ASW to 45hz");
-						RunCommand.Run_debug_tool_asw("server:asw.Clock45");
-						if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
-						{
-							Thread thread18 = new Thread(() =>
-							{
-								MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\frameratelockedat45fps.wav");
-							});
-							thread18.Start();
-						}
-					}
-					if (Operators.CompareString(left2, "Off", TextCompare: false) == 0)
-					{
-						AddToListboxAndScroll("Setting ASW to Off");
-						RunCommand.Run_debug_tool_asw("server:asw.Off");
-						if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
-						{
-							Thread thread19 = new Thread(() =>
-							{
-								MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\disabled.wav");
-							});
-							thread19.Start();
-						}
-					}
-					if (Operators.CompareString(left2, "Auto", TextCompare: false) == 0)
-					{
-						AddToListboxAndScroll("Setting ASW to Auto");
-						RunCommand.Run_debug_tool_asw("server:asw.Auto");
-						if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
-						{
-							Thread thread20 = new Thread(() =>
-							{
-								MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\enabled.wav");
-							});
-							thread20.Start();
-						}
-					}
-					if (Operators.CompareString(left2, "30", TextCompare: false) == 0)
-					{
-						AddToListboxAndScroll("Setting ASW to 30Hz");
-						Thread thread21 = new Thread(() =>
-						{
-							RunCommand.Run_debug_tool_asw("server:asw.Clock30");
-						});
-						thread21.Start();
-						if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
-						{
-							Thread thread22 = new Thread(() =>
-							{
-								MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\frameratelockedat30fps.wav");
-							});
-							thread22.Start();
-						}
-					}
-					if (Operators.CompareString(left2, "18", TextCompare: false) == 0)
-					{
-						AddToListboxAndScroll("Setting ASW to 18Hz");
-						Thread thread23 = new Thread(() =>
-						{
-							RunCommand.Run_debug_tool_asw("server:asw.Clock18");
-						});
-						thread23.Start();
-						if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
-						{
-							Thread thread24 = new Thread(() =>
-							{
-								MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\frameratelockedat18fps.wav");
-							});
-							thread24.Start();
-						}
-					}
-					if (Operators.CompareString(left2, "45f", TextCompare: false) == 0)
-					{
-						AddToListboxAndScroll("Setting ASW to 45Hz (forced)");
-						Thread thread25 = new Thread(() =>
-						{
-							RunCommand.Run_debug_tool_asw("server:asw.Sim45");
-						});
-						thread25.Start();
-						if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
-						{
-							Thread thread26 = new Thread(() =>
-							{
-								MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\framerateforcedto45fps.wav");
-							});
-							thread26.Start();
-						}
-					}
-					if (Operators.CompareString(left2, "Adaptive", TextCompare: false) == 0)
-					{
-						AddToListboxAndScroll("Setting ASW to Adaptive");
-						Thread thread27 = new Thread(() =>
-						{
-							RunCommand.Run_debug_tool_asw("server:asw.Adaptive");
-						});
-						thread27.Start();
-						if (MySettingsProperty.Settings.HotKeyVoiceConfirmation)
-						{
-							Thread thread28 = new Thread(() =>
-							{
-								MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\adaptiveframerateenabled.wav");
-							});
-							thread28.Start();
-						}
+						thread28.Start();
 					}
 				}
 			}
-			if (Operators.CompareString(Key.ToString().ToUpper(), MySettingsProperty.Settings.KeyboardVoiceActivationKey, TextCompare: false) != 0)
-			{
-				return;
-			}
-			if (MySettingsProperty.Settings.VoiceActivationKeyContinous)
-			{
-				if (!VoiceCommands.isListening)
-				{
-					VoiceCommands.isListening = true;
-					SetTitleIsListening();
-					if (!MySettingsProperty.Settings.DisableVoiceControlAudioFeedback)
-					{
-						Thread thread29 = new Thread(() =>
-						{
-							MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\speechon.wav", AudioPlayMode.Background);
-						});
-						thread29.Start();
-					}
-					CultureInfo culture = new CultureInfo(CultureInfo.CurrentUICulture.Name);
-					VoiceCommands.sRecognize = new SpeechRecognitionEngine(culture);
-					VoiceCommands.sRecognize.SetInputToDefaultAudioDevice();
-					VoiceCommands.sRecognize.SpeechRecognized += VoiceCommands.sRecognize_SpeechRecognized;
-					VoiceCommands.buildGrammars();
-				}
-				else
-				{
-					if (!MySettingsProperty.Settings.DisableVoiceControlAudioFeedback)
-					{
-						Thread thread30 = new Thread(() =>
-						{
-							MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\speechoff.wav", AudioPlayMode.Background);
-						});
-						thread30.Start();
-					}
-					VoiceCommands.StopListening();
-					RemoveTitleIsListening();
-				}
-			}
-			if (!MySettingsProperty.Settings.VoiceActivationKeyPush || VoiceCommands.isListening)
-			{
-				return;
-			}
-			if (!MySettingsProperty.Settings.DisableVoiceControlAudioFeedback)
-			{
-				Thread thread31 = new Thread(() =>
-				{
-					MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\speechon.wav", AudioPlayMode.Background);
-				});
-				thread31.Start();
-			}
-			CultureInfo culture2 = new CultureInfo(CultureInfo.CurrentUICulture.Name);
-			VoiceCommands.sRecognize = new SpeechRecognitionEngine(culture2);
-			VoiceCommands.sRecognize.SetInputToDefaultAudioDevice();
-			VoiceCommands.sRecognize.SpeechRecognized += VoiceCommands.sRecognize_SpeechRecognized;
-			VoiceCommands.buildGrammars();
-			VoiceCommands.isListening = true;
-			SetTitleIsListening();
 		}
+		if (Operators.CompareString(Key.ToString().ToUpper(), MySettingsProperty.Settings.KeyboardVoiceActivationKey, TextCompare: false) != 0)
+		{
+			return;
+		}
+		if (MySettingsProperty.Settings.VoiceActivationKeyContinous)
+		{
+			if (!VoiceCommands.isListening)
+			{
+				VoiceCommands.isListening = true;
+				SetTitleIsListening();
+				if (!MySettingsProperty.Settings.DisableVoiceControlAudioFeedback)
+				{
+					Thread thread29 = new Thread(() =>
+					{
+						MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\speechon.wav", AudioPlayMode.Background);
+					});
+					thread29.Start();
+				}
+				CultureInfo culture = new CultureInfo(CultureInfo.CurrentUICulture.Name);
+				VoiceCommands.sRecognize = new SpeechRecognitionEngine(culture);
+				VoiceCommands.sRecognize.SetInputToDefaultAudioDevice();
+				VoiceCommands.sRecognize.SpeechRecognized += VoiceCommands.sRecognize_SpeechRecognized;
+				VoiceCommands.buildGrammars();
+			}
+			else
+			{
+				if (!MySettingsProperty.Settings.DisableVoiceControlAudioFeedback)
+				{
+					Thread thread30 = new Thread(() =>
+					{
+						MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\speechoff.wav", AudioPlayMode.Background);
+					});
+					thread30.Start();
+				}
+				VoiceCommands.StopListening();
+				RemoveTitleIsListening();
+			}
+		}
+		if (!MySettingsProperty.Settings.VoiceActivationKeyPush || VoiceCommands.isListening)
+		{
+			return;
+		}
+		if (!MySettingsProperty.Settings.DisableVoiceControlAudioFeedback)
+		{
+			Thread thread31 = new Thread(() =>
+			{
+				MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\speechon.wav", AudioPlayMode.Background);
+			});
+			thread31.Start();
+		}
+		CultureInfo culture2 = new CultureInfo(CultureInfo.CurrentUICulture.Name);
+		VoiceCommands.sRecognize = new SpeechRecognitionEngine(culture2);
+		VoiceCommands.sRecognize.SetInputToDefaultAudioDevice();
+		VoiceCommands.sRecognize.SpeechRecognized += VoiceCommands.sRecognize_SpeechRecognized;
+		VoiceCommands.buildGrammars();
+		VoiceCommands.isListening = true;
+		SetTitleIsListening();
 	}
 
 	private void kbHook_KeyUp(Keys Key)
@@ -9653,12 +9638,9 @@ public class FrmMain : Form
 
 	public object GetCurrentResolution()
 	{
-		checked
-		{
-			short num = (short)Screen.PrimaryScreen.Bounds.Width;
-			short num2 = (short)Screen.PrimaryScreen.Bounds.Height;
-			return num.ToString().Trim() + " x " + num2.ToString().Trim();
-		}
+		short num = (short)Screen.PrimaryScreen.Bounds.Width;
+		short num2 = (short)Screen.PrimaryScreen.Bounds.Height;
+		return num.ToString().Trim() + " x " + num2.ToString().Trim();
 	}
 
 	private void ComboOVRPrio_SelectedIndexChanged(object sender, EventArgs e)

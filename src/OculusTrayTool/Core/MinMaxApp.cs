@@ -81,58 +81,55 @@ internal sealed class MinMaxApp
 
 	public static void MinimizeApp(string app)
 	{
-		checked
+		try
 		{
-			try
+			if (MinimizeCount == 2)
 			{
-				if (MinimizeCount == 2)
+				if (Globals.dbg)
 				{
-					if (Globals.dbg)
-					{
-						Log.WriteToLog(app + " has been minimized twice, exiting");
-					}
-					FrmMain.fmain.mirrorTimer.Enabled = false;
-					return;
+					Log.WriteToLog(app + " has been minimized twice, exiting");
 				}
-				if ((SetMirrorRetry >= 5) & (MinimizeCount == 0))
+				FrmMain.fmain.mirrorTimer.Enabled = false;
+				return;
+			}
+			if ((SetMirrorRetry >= 5) & (MinimizeCount == 0))
+			{
+				Log.WriteToLog("MinimizeApp: " + app + ": Re-tried " + Conversions.ToString(SetMirrorRetry) + " times then gave up. Check the process in Task Manager and verify the .exe path and name.");
+				FrmMain.fmain.mirrorTimer.Enabled = false;
+				return;
+			}
+			bool flag = false;
+			Process[] processesByName = Process.GetProcessesByName(app);
+			WINDOWPLACEMENT lpwndpl = default;
+			foreach (Process process in processesByName)
+			{
+				if (process.MainWindowHandle.ToInt32() != 0)
 				{
-					Log.WriteToLog("MinimizeApp: " + app + ": Re-tried " + Conversions.ToString(SetMirrorRetry) + " times then gave up. Check the process in Task Manager and verify the .exe path and name.");
-					FrmMain.fmain.mirrorTimer.Enabled = false;
-					return;
-				}
-				bool flag = false;
-				Process[] processesByName = Process.GetProcessesByName(app);
-				WINDOWPLACEMENT lpwndpl = default;
-				foreach (Process process in processesByName)
-				{
-					if (process.MainWindowHandle.ToInt32() != 0)
-					{
-						wHandle = process.MainWindowHandle.ToInt32();
-						GetWindowPlacement((IntPtr)wHandle, ref lpwndpl);
-						ShowWindow((IntPtr)wHandle, SHOW_WINDOW.SW_SHOWMINIMIZED);
-						Log.WriteToLog("MinimizeApp: " + app + ": Minimized to taskbar");
-						FrmMain.fmain.AddToListboxAndScroll(app + ": Minimized to taskbar");
-						flag = true;
-						MinimizeCount++;
-						break;
-					}
-				}
-				if (!flag)
-				{
-					Log.WriteToLog("MinimizeApp: " + app + ": Sleeping 1 second and re-trying");
-					Thread.Sleep(1000);
-					SetMirrorRetry++;
-					MinimizeApp(app);
+					wHandle = process.MainWindowHandle.ToInt32();
+					GetWindowPlacement((IntPtr)wHandle, ref lpwndpl);
+					ShowWindow((IntPtr)wHandle, SHOW_WINDOW.SW_SHOWMINIMIZED);
+					Log.WriteToLog("MinimizeApp: " + app + ": Minimized to taskbar");
+					FrmMain.fmain.AddToListboxAndScroll(app + ": Minimized to taskbar");
+					flag = true;
+					MinimizeCount++;
+					break;
 				}
 			}
-			catch (Exception ex)
+			if (!flag)
 			{
-				ProjectData.SetProjectError(ex);
-				Exception ex2 = ex;
-				Log.WriteToLog("MinimizeApp: " + app + ": " + ex2.Message);
-				FrmMain.fmain.AddToListboxAndScroll("MinimizeApp: " + app + ": " + ex2.Message);
-				ProjectData.ClearProjectError();
+				Log.WriteToLog("MinimizeApp: " + app + ": Sleeping 1 second and re-trying");
+				Thread.Sleep(1000);
+				SetMirrorRetry++;
+				MinimizeApp(app);
 			}
+		}
+		catch (Exception ex)
+		{
+			ProjectData.SetProjectError(ex);
+			Exception ex2 = ex;
+			Log.WriteToLog("MinimizeApp: " + app + ": " + ex2.Message);
+			FrmMain.fmain.AddToListboxAndScroll("MinimizeApp: " + app + ": " + ex2.Message);
+			ProjectData.ClearProjectError();
 		}
 	}
 

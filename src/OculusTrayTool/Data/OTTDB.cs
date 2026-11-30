@@ -518,102 +518,99 @@ internal sealed class OTTDB
 		numWMI = 0;
 		numTimer = 0;
 		SQLiteCommand sQLiteCommand = new SQLiteCommand(ott_cnn);
-		checked
+		try
 		{
-			try
+			sQLiteCommand.CommandText = "select * from profiles";
+			using (SQLiteDataReader sQLiteDataReader = sQLiteCommand.ExecuteReader())
 			{
-				sQLiteCommand.CommandText = "select * from profiles";
-				using (SQLiteDataReader sQLiteDataReader = sQLiteCommand.ExecuteReader())
+				if (sQLiteDataReader.HasRows)
 				{
-					if (sQLiteDataReader.HasRows)
+					while (sQLiteDataReader.Read())
 					{
-						while (sQLiteDataReader.Read())
+						string text = Conversions.ToString(sQLiteDataReader[1]);
+						string text2 = Conversions.ToString(sQLiteDataReader[2]);
+						string text3 = Conversions.ToString(sQLiteDataReader[3]);
+						string text4 = Conversions.ToString(sQLiteDataReader[4]);
+						string text5 = Conversions.ToString(sQLiteDataReader[5]);
+						string text6 = Conversions.ToString(sQLiteDataReader[6]);
+						string text7 = Conversions.ToString(sQLiteDataReader[7]);
+						string text8 = Conversions.ToString((sQLiteDataReader.FieldCount > 8) ? sQLiteDataReader[8] : "5");
+						string text9 = Conversions.ToString((sQLiteDataReader.FieldCount > 9) ? sQLiteDataReader[9] : "5");
+						string text10 = Conversions.ToString(sQLiteDataReader[10]);
+						string text11 = Conversions.ToString(sQLiteDataReader[11]);
+						string text12 = Conversions.ToString(sQLiteDataReader[12]);
+						string text13 = Conversions.ToString(sQLiteDataReader[13]);
+						string text14 = Conversions.ToString(sQLiteDataReader[14]);
+						string text15 = Conversions.ToString(sQLiteDataReader[15]);
+						string text16 = Conversions.ToString(sQLiteDataReader[16]);
+						if (Operators.CompareString(text16, "No", TextCompare: false) == 0)
 						{
-							string text = Conversions.ToString(sQLiteDataReader[1]);
-							string text2 = Conversions.ToString(sQLiteDataReader[2]);
-							string text3 = Conversions.ToString(sQLiteDataReader[3]);
-							string text4 = Conversions.ToString(sQLiteDataReader[4]);
-							string text5 = Conversions.ToString(sQLiteDataReader[5]);
-							string text6 = Conversions.ToString(sQLiteDataReader[6]);
-							string text7 = Conversions.ToString(sQLiteDataReader[7]);
-							string text8 = Conversions.ToString((sQLiteDataReader.FieldCount > 8) ? sQLiteDataReader[8] : "5");
-							string text9 = Conversions.ToString((sQLiteDataReader.FieldCount > 9) ? sQLiteDataReader[9] : "5");
-							string text10 = Conversions.ToString(sQLiteDataReader[10]);
-							string text11 = Conversions.ToString(sQLiteDataReader[11]);
-							string text12 = Conversions.ToString(sQLiteDataReader[12]);
-							string text13 = Conversions.ToString(sQLiteDataReader[13]);
-							string text14 = Conversions.ToString(sQLiteDataReader[14]);
-							string text15 = Conversions.ToString(sQLiteDataReader[15]);
-							string text16 = Conversions.ToString(sQLiteDataReader[16]);
-							if (Operators.CompareString(text16, "No", TextCompare: false) == 0)
+							num++;
+						}
+						foreach (KeyValuePair<string, string> game in MyProject.Forms.frmProfiles.GameList)
+						{
+							if (Operators.CompareString(game.Value, text6, TextCompare: false) == 0)
 							{
-								num++;
+								MyProject.Forms.frmProfiles.GameList.Remove(game.Key);
+								break;
 							}
-							foreach (KeyValuePair<string, string> game in MyProject.Forms.frmProfiles.GameList)
+						}
+						MyProject.Forms.frmLibrary.DisplayNameList.Add(text.ToLower());
+						ListViewItem listViewItem = new ListViewItem();
+						listViewItem = MyProject.Forms.frmProfiles.ListView1.Items.Add(text);
+						listViewItem.Tag = text + "," + text2 + "," + text3 + "," + text7 + "," + text4 + "," + text6 + "," + text8 + "," + text9 + "," + text10 + "," + text11 + "," + text12 + "," + text13 + "," + text14 + "," + text15 + "," + text16;
+						listViewItem.SubItems.Add(text2);
+						listViewItem.SubItems.Add(text3);
+						listViewItem.SubItems.Add(text4);
+						listViewItem.SubItems.Add(text16);
+						if (Globals.dbg)
+						{
+							Log.WriteToLog(text + "," + text3 + "," + text2 + "," + text4 + "," + text5 + "," + text6 + "," + text7);
+						}
+						GetConfig.numprofiles++;
+						if (Operators.CompareString(text16, "Yes", TextCompare: false) == 0)
+						{
+							MyProject.Forms.FrmMain.profileDisplayNames.Add(text6, text);
+							if (Operators.CompareString(text7, "WMI", TextCompare: false) == 0)
 							{
-								if (Operators.CompareString(game.Value, text6, TextCompare: false) == 0)
-								{
-									MyProject.Forms.frmProfiles.GameList.Remove(game.Key);
-									break;
-								}
+								MyProject.Forms.FrmMain.profileList.Add(text6.ToLower(), text2);
+								numWMI++;
 							}
-							MyProject.Forms.frmLibrary.DisplayNameList.Add(text.ToLower());
-							ListViewItem listViewItem = new ListViewItem();
-							listViewItem = MyProject.Forms.frmProfiles.ListView1.Items.Add(text);
-							listViewItem.Tag = text + "," + text2 + "," + text3 + "," + text7 + "," + text4 + "," + text6 + "," + text8 + "," + text9 + "," + text10 + "," + text11 + "," + text12 + "," + text13 + "," + text14 + "," + text15 + "," + text16;
-							listViewItem.SubItems.Add(text2);
-							listViewItem.SubItems.Add(text3);
-							listViewItem.SubItems.Add(text4);
-							listViewItem.SubItems.Add(text16);
-							if (Globals.dbg)
+							if (Operators.CompareString(text7, "Timer", TextCompare: false) == 0)
 							{
-								Log.WriteToLog(text + "," + text3 + "," + text2 + "," + text4 + "," + text5 + "," + text6 + "," + text7);
+								MyProject.Forms.FrmMain.profileTimerList.Add(text6, text2);
+								numTimer++;
 							}
-							GetConfig.numprofiles++;
-							if (Operators.CompareString(text16, "Yes", TextCompare: false) == 0)
+							MyProject.Forms.frmLibrary.ManualStartProfiles.Add(text6.ToLower(), text2);
+							MyProject.Forms.FrmMain.profileASWList.Add(text6.ToLower(), text3);
+							if (Operators.CompareString(text4, "Default", TextCompare: false) != 0)
 							{
-								MyProject.Forms.FrmMain.profileDisplayNames.Add(text6, text);
-								if (Operators.CompareString(text7, "WMI", TextCompare: false) == 0)
-								{
-									MyProject.Forms.FrmMain.profileList.Add(text6.ToLower(), text2);
-									numWMI++;
-								}
-								if (Operators.CompareString(text7, "Timer", TextCompare: false) == 0)
-								{
-									MyProject.Forms.FrmMain.profileTimerList.Add(text6, text2);
-									numTimer++;
-								}
-								MyProject.Forms.frmLibrary.ManualStartProfiles.Add(text6.ToLower(), text2);
-								MyProject.Forms.FrmMain.profileASWList.Add(text6.ToLower(), text3);
-								if (Operators.CompareString(text4, "Default", TextCompare: false) != 0)
-								{
-									MyProject.Forms.FrmMain.profilePriorityList.Add(text6.ToLower(), text4);
-									MyProject.Forms.FrmMain.profileCpuDelay.Add(text6.ToLower(), text9);
-								}
-								MyProject.Forms.FrmMain.profileNames.Add(text6);
-								MyProject.Forms.FrmMain.profileAswDelay.Add(text6.ToLower(), text8);
-								MyProject.Forms.FrmMain.profilePaths.Add(text6, text5);
-								MyProject.Forms.FrmMain.profileMirror.Add(text6.ToLower(), text10);
-								MyProject.Forms.FrmMain.profileAGPS.Add(text6.ToLower(), text11);
-								MyProject.Forms.FrmMain.profileFOV.Add(text6.ToLower(), text13);
-								MyProject.Forms.FrmMain.profileOffsetMipMap.Add(text6.ToLower(), text15);
-								MyProject.Forms.FrmMain.profileForceMipMap.Add(text6.ToLower(), text14);
+								MyProject.Forms.FrmMain.profilePriorityList.Add(text6.ToLower(), text4);
+								MyProject.Forms.FrmMain.profileCpuDelay.Add(text6.ToLower(), text9);
 							}
+							MyProject.Forms.FrmMain.profileNames.Add(text6);
+							MyProject.Forms.FrmMain.profileAswDelay.Add(text6.ToLower(), text8);
+							MyProject.Forms.FrmMain.profilePaths.Add(text6, text5);
+							MyProject.Forms.FrmMain.profileMirror.Add(text6.ToLower(), text10);
+							MyProject.Forms.FrmMain.profileAGPS.Add(text6.ToLower(), text11);
+							MyProject.Forms.FrmMain.profileFOV.Add(text6.ToLower(), text13);
+							MyProject.Forms.FrmMain.profileOffsetMipMap.Add(text6.ToLower(), text15);
+							MyProject.Forms.FrmMain.profileForceMipMap.Add(text6.ToLower(), text14);
 						}
 					}
 				}
-				Log.WriteToLog(Conversions.ToString(GetConfig.numprofiles) + " profiles found");
-				Log.WriteToLog(Conversions.ToString(num) + " profiles are disabled");
-				Log.WriteToLog("  " + Conversions.ToString(numWMI) + " monitored using WMI");
-				Log.WriteToLog("  " + Conversions.ToString(numTimer) + " monitored using Timer");
 			}
-			catch (Exception ex)
-			{
-				ProjectData.SetProjectError(ex);
-				Exception ex2 = ex;
-				Log.WriteToLog("GetProfiles(): " + ex2.Message);
-				ProjectData.ClearProjectError();
-			}
+			Log.WriteToLog(Conversions.ToString(GetConfig.numprofiles) + " profiles found");
+			Log.WriteToLog(Conversions.ToString(num) + " profiles are disabled");
+			Log.WriteToLog("  " + Conversions.ToString(numWMI) + " monitored using WMI");
+			Log.WriteToLog("  " + Conversions.ToString(numTimer) + " monitored using Timer");
+		}
+		catch (Exception ex)
+		{
+			ProjectData.SetProjectError(ex);
+			Exception ex2 = ex;
+			Log.WriteToLog("GetProfiles(): " + ex2.Message);
+			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -1093,163 +1090,160 @@ internal sealed class OTTDB
 	{
 		Log.WriteToLog("Performing database consistency check...");
 		FrmMain.fmain.AddToListboxAndScroll("Performing database consistency check...");
-		checked
+		try
 		{
+			if (ott_cnn.State == ConnectionState.Closed)
+			{
+				ott_cnn = new SQLiteConnection("Data Source=" + Application.StartupPath + "\\ott.db");
+				ott_cnn.Open();
+			}
+			SQLiteCommand sQLiteCommand = new SQLiteCommand(ott_cnn);
+			List<string> list = new List<string>();
+			int num = 0;
+			int num2 = 0;
 			try
 			{
-				if (ott_cnn.State == ConnectionState.Closed)
+				sQLiteCommand.CommandText = "select ID, DisplayName, CompletePath from knownApps";
+				using SQLiteDataReader sQLiteDataReader = sQLiteCommand.ExecuteReader();
+				if (sQLiteDataReader.HasRows)
 				{
-					ott_cnn = new SQLiteConnection("Data Source=" + Application.StartupPath + "\\ott.db");
-					ott_cnn.Open();
-				}
-				SQLiteCommand sQLiteCommand = new SQLiteCommand(ott_cnn);
-				List<string> list = new List<string>();
-				int num = 0;
-				int num2 = 0;
-				try
-				{
-					sQLiteCommand.CommandText = "select ID, DisplayName, CompletePath from knownApps";
-					using SQLiteDataReader sQLiteDataReader = sQLiteCommand.ExecuteReader();
-					if (sQLiteDataReader.HasRows)
+					while (sQLiteDataReader.Read())
 					{
-						while (sQLiteDataReader.Read())
+						int num3 = Conversions.ToInteger(sQLiteDataReader[0]);
+						string text = Conversions.ToString(sQLiteDataReader[1]);
+						string text2 = Conversions.ToString(sQLiteDataReader[2]);
+						if (text2.Contains("\\\\") | text2.Contains("/"))
 						{
-							int num3 = Conversions.ToInteger(sQLiteDataReader[0]);
-							string text = Conversions.ToString(sQLiteDataReader[1]);
-							string text2 = Conversions.ToString(sQLiteDataReader[2]);
-							if (text2.Contains("\\\\") | text2.Contains("/"))
+							string text3 = text2.Replace("\\\\", "\\").Replace("/", "\\");
+							if (File.Exists(text3))
 							{
-								string text3 = text2.Replace("\\\\", "\\").Replace("/", "\\");
-								if (File.Exists(text3))
-								{
-									Log.WriteToLog(text + " has incorrect path in knownApps, correcting it");
-									SQLiteCommand sQLiteCommand2 = new SQLiteCommand(ott_cnn);
-									sQLiteCommand2.CommandText = "UPDATE knownApps SET CompletePath = '" + text3 + "' WHERE CompletePath = '" + text2 + "'";
-									sQLiteCommand2.ExecuteNonQuery();
-									sQLiteCommand2.Dispose();
-									num++;
-								}
+								Log.WriteToLog(text + " has incorrect path in knownApps, correcting it");
+								SQLiteCommand sQLiteCommand2 = new SQLiteCommand(ott_cnn);
+								sQLiteCommand2.CommandText = "UPDATE knownApps SET CompletePath = '" + text3 + "' WHERE CompletePath = '" + text2 + "'";
+								sQLiteCommand2.ExecuteNonQuery();
+								sQLiteCommand2.Dispose();
+								num++;
 							}
 						}
 					}
 				}
-				catch (Exception ex)
+			}
+			catch (Exception ex)
+			{
+				ProjectData.SetProjectError(ex);
+				Exception ex2 = ex;
+				if (Globals.dbg)
 				{
-					ProjectData.SetProjectError(ex);
-					Exception ex2 = ex;
-					if (Globals.dbg)
-					{
-						Log.WriteToLog("Table 'knownApps' does not exist yet, ignoring");
-					}
-					ProjectData.ClearProjectError();
+					Log.WriteToLog("Table 'knownApps' does not exist yet, ignoring");
 				}
-				try
+				ProjectData.ClearProjectError();
+			}
+			try
+			{
+				sQLiteCommand.CommandText = "select ID, DisplayName, Path from profiles";
+				using SQLiteDataReader sQLiteDataReader2 = sQLiteCommand.ExecuteReader();
+				if (sQLiteDataReader2.HasRows)
 				{
-					sQLiteCommand.CommandText = "select ID, DisplayName, Path from profiles";
-					using SQLiteDataReader sQLiteDataReader2 = sQLiteCommand.ExecuteReader();
-					if (sQLiteDataReader2.HasRows)
+					while (sQLiteDataReader2.Read())
 					{
-						while (sQLiteDataReader2.Read())
+						int num3 = Conversions.ToInteger(sQLiteDataReader2[0]);
+						string text = Conversions.ToString(sQLiteDataReader2[1]);
+						string text2 = Conversions.ToString(sQLiteDataReader2[2]);
+						if (text2.Contains("\\\\") | text2.Contains("/"))
 						{
-							int num3 = Conversions.ToInteger(sQLiteDataReader2[0]);
-							string text = Conversions.ToString(sQLiteDataReader2[1]);
-							string text2 = Conversions.ToString(sQLiteDataReader2[2]);
-							if (text2.Contains("\\\\") | text2.Contains("/"))
+							string text3 = text2.Replace("\\\\", "\\").Replace("/", "\\");
+							if (File.Exists(text3))
 							{
-								string text3 = text2.Replace("\\\\", "\\").Replace("/", "\\");
-								if (File.Exists(text3))
-								{
-									Log.WriteToLog(text + " has incorrect path in profiles, correcting it");
-									SQLiteCommand sQLiteCommand3 = new SQLiteCommand(ott_cnn);
-									sQLiteCommand3.CommandText = "UPDATE profiles SET Path = '" + text3 + "' WHERE Path = '" + text2 + "'";
-									sQLiteCommand3.ExecuteNonQuery();
-									sQLiteCommand3.Dispose();
-									num++;
-								}
-								else
-								{
-									num2++;
-									Log.WriteToLog("WARNING: Path for profile '" + text + "' does not exist. Game might have been uninstalled. Recommend removing the profile.");
-									MyProject.Forms.FrmMain.AddToListboxAndScroll("WARNING: Path for profile '" + text + "' does not exist. Game might have been uninstalled. Recommend removing the profile.");
-								}
+								Log.WriteToLog(text + " has incorrect path in profiles, correcting it");
+								SQLiteCommand sQLiteCommand3 = new SQLiteCommand(ott_cnn);
+								sQLiteCommand3.CommandText = "UPDATE profiles SET Path = '" + text3 + "' WHERE Path = '" + text2 + "'";
+								sQLiteCommand3.ExecuteNonQuery();
+								sQLiteCommand3.Dispose();
+								num++;
 							}
-							else if (!File.Exists(text2))
+							else
 							{
 								num2++;
 								Log.WriteToLog("WARNING: Path for profile '" + text + "' does not exist. Game might have been uninstalled. Recommend removing the profile.");
 								MyProject.Forms.FrmMain.AddToListboxAndScroll("WARNING: Path for profile '" + text + "' does not exist. Game might have been uninstalled. Recommend removing the profile.");
 							}
 						}
-					}
-				}
-				catch (Exception ex3)
-				{
-					ProjectData.SetProjectError(ex3);
-					Exception ex4 = ex3;
-					if (Globals.dbg)
-					{
-						Log.WriteToLog("Table 'profiles' does not exist!");
-					}
-					ProjectData.ClearProjectError();
-				}
-				try
-				{
-					sQLiteCommand.CommandText = "select ID, Mirror, DisplayName from profiles";
-					using SQLiteDataReader sQLiteDataReader3 = sQLiteCommand.ExecuteReader();
-					if (sQLiteDataReader3.HasRows)
-					{
-						while (sQLiteDataReader3.Read())
+						else if (!File.Exists(text2))
 						{
-							int num3 = Conversions.ToInteger(sQLiteDataReader3[0]);
-							string left = Conversions.ToString(sQLiteDataReader3[1]);
-							string text = Conversions.ToString(sQLiteDataReader3[2]);
-							if ((Operators.CompareString(left, "0", TextCompare: false) != 0) & (Operators.CompareString(left, "1", TextCompare: false) != 0) & (Operators.CompareString(left, "2", TextCompare: false) != 0))
-							{
-								Log.WriteToLog(text + " has incorrect value for 'Mirror' in profiles, correcting it");
-								MyProject.Forms.FrmMain.AddToListboxAndScroll(text + " has incorrect value for 'Mirror' in profiles, correcting it");
-								SQLiteCommand sQLiteCommand4 = new SQLiteCommand(ott_cnn);
-								sQLiteCommand4.CommandText = "UPDATE profiles SET Mirror = '0' WHERE ID = '" + Conversions.ToString(num3) + "'";
-								sQLiteCommand4.ExecuteNonQuery();
-								sQLiteCommand4.Dispose();
-								num++;
-							}
+							num2++;
+							Log.WriteToLog("WARNING: Path for profile '" + text + "' does not exist. Game might have been uninstalled. Recommend removing the profile.");
+							MyProject.Forms.FrmMain.AddToListboxAndScroll("WARNING: Path for profile '" + text + "' does not exist. Game might have been uninstalled. Recommend removing the profile.");
 						}
 					}
 				}
-				catch (Exception ex5)
-				{
-					ProjectData.SetProjectError(ex5);
-					Exception ex6 = ex5;
-					if (Globals.dbg)
-					{
-						Log.WriteToLog("Table 'profiles' does not exist!");
-					}
-					ProjectData.ClearProjectError();
-				}
-				if (num > 0)
-				{
-					Log.WriteToLog("Fixed " + Conversions.ToString(num) + " problems");
-					FrmMain.fmain.AddToListboxAndScroll("Fixed " + Conversions.ToString(num) + " problems");
-				}
-				if ((num == 0) & (num2 == 0))
-				{
-					Log.WriteToLog("No issues found");
-					FrmMain.fmain.AddToListboxAndScroll("No issues found");
-				}
-				MySettingsProperty.Settings.DBCheck = false;
-				MySettingsProperty.Settings.Save();
-				ott_cnn.Close();
 			}
-			catch (Exception ex7)
+			catch (Exception ex3)
 			{
-				ProjectData.SetProjectError(ex7);
-				Exception ex8 = ex7;
-				ott_cnn.Close();
-				MySettingsProperty.Settings.DBCheck = false;
-				MySettingsProperty.Settings.Save();
-				Log.WriteToLog("CheckDB: " + ex8.Message);
+				ProjectData.SetProjectError(ex3);
+				Exception ex4 = ex3;
+				if (Globals.dbg)
+				{
+					Log.WriteToLog("Table 'profiles' does not exist!");
+				}
 				ProjectData.ClearProjectError();
 			}
+			try
+			{
+				sQLiteCommand.CommandText = "select ID, Mirror, DisplayName from profiles";
+				using SQLiteDataReader sQLiteDataReader3 = sQLiteCommand.ExecuteReader();
+				if (sQLiteDataReader3.HasRows)
+				{
+					while (sQLiteDataReader3.Read())
+					{
+						int num3 = Conversions.ToInteger(sQLiteDataReader3[0]);
+						string left = Conversions.ToString(sQLiteDataReader3[1]);
+						string text = Conversions.ToString(sQLiteDataReader3[2]);
+						if ((Operators.CompareString(left, "0", TextCompare: false) != 0) & (Operators.CompareString(left, "1", TextCompare: false) != 0) & (Operators.CompareString(left, "2", TextCompare: false) != 0))
+						{
+							Log.WriteToLog(text + " has incorrect value for 'Mirror' in profiles, correcting it");
+							MyProject.Forms.FrmMain.AddToListboxAndScroll(text + " has incorrect value for 'Mirror' in profiles, correcting it");
+							SQLiteCommand sQLiteCommand4 = new SQLiteCommand(ott_cnn);
+							sQLiteCommand4.CommandText = "UPDATE profiles SET Mirror = '0' WHERE ID = '" + Conversions.ToString(num3) + "'";
+							sQLiteCommand4.ExecuteNonQuery();
+							sQLiteCommand4.Dispose();
+							num++;
+						}
+					}
+				}
+			}
+			catch (Exception ex5)
+			{
+				ProjectData.SetProjectError(ex5);
+				Exception ex6 = ex5;
+				if (Globals.dbg)
+				{
+					Log.WriteToLog("Table 'profiles' does not exist!");
+				}
+				ProjectData.ClearProjectError();
+			}
+			if (num > 0)
+			{
+				Log.WriteToLog("Fixed " + Conversions.ToString(num) + " problems");
+				FrmMain.fmain.AddToListboxAndScroll("Fixed " + Conversions.ToString(num) + " problems");
+			}
+			if ((num == 0) & (num2 == 0))
+			{
+				Log.WriteToLog("No issues found");
+				FrmMain.fmain.AddToListboxAndScroll("No issues found");
+			}
+			MySettingsProperty.Settings.DBCheck = false;
+			MySettingsProperty.Settings.Save();
+			ott_cnn.Close();
+		}
+		catch (Exception ex7)
+		{
+			ProjectData.SetProjectError(ex7);
+			Exception ex8 = ex7;
+			ott_cnn.Close();
+			MySettingsProperty.Settings.DBCheck = false;
+			MySettingsProperty.Settings.Save();
+			Log.WriteToLog("CheckDB: " + ex8.Message);
+			ProjectData.ClearProjectError();
 		}
 	}
 

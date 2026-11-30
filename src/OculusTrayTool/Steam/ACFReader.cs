@@ -113,57 +113,54 @@ public class ACFReader
 	private bool AcfToJson(string acfText, JToken jToken)
 	{
 		bool result;
-		checked
+		try
 		{
-			try
+			int length = acfText.Length;
+			int num = 0;
+			while (num < length)
 			{
-				int length = acfText.Length;
-				int num = 0;
-				while (num < length)
+				int num2 = acfText.IndexOf('"', num);
+				if (num2 == -1)
 				{
-					int num2 = acfText.IndexOf('"', num);
-					if (num2 == -1)
-					{
-						break;
-					}
-					int num3 = acfText.IndexOf('"', num2 + 1);
-					if (num3 == -1)
-					{
-						break;
-					}
-					num = num3 + 1;
-					string key = acfText.Substring(num2 + 1, num3 - num2 - 1);
-					int num4 = acfText.IndexOf('"', num);
-					int num5 = acfText.IndexOf('{', num);
-					if (num5 == -1 || (num4 != -1 && num4 < num5))
-					{
-						int num6 = acfText.IndexOf('"', num4 + 1);
-						string text = acfText.Substring(num4 + 1, num6 - num4 - 1);
-						num = num6 + 1;
-						jToken[key] = text;
-					}
-					else
-					{
-						int num7 = StringNextEndOf(acfText, '{', '}', num5 + 1);
-						string acfText2 = acfText.Substring(num5 + 1, num7 - num5 - 1);
-						JObject jToken2 = (JObject)(jToken[key] = new JObject());
-						AcfToJson(acfText2, jToken2);
-						num = num7 + 1;
-					}
+					break;
+				}
+				int num3 = acfText.IndexOf('"', num2 + 1);
+				if (num3 == -1)
+				{
+					break;
+				}
+				num = num3 + 1;
+				string key = acfText.Substring(num2 + 1, num3 - num2 - 1);
+				int num4 = acfText.IndexOf('"', num);
+				int num5 = acfText.IndexOf('{', num);
+				if (num5 == -1 || (num4 != -1 && num4 < num5))
+				{
+					int num6 = acfText.IndexOf('"', num4 + 1);
+					string text = acfText.Substring(num4 + 1, num6 - num4 - 1);
+					num = num6 + 1;
+					jToken[key] = text;
+				}
+				else
+				{
+					int num7 = StringNextEndOf(acfText, '{', '}', num5 + 1);
+					string acfText2 = acfText.Substring(num5 + 1, num7 - num5 - 1);
+					JObject jToken2 = (JObject)(jToken[key] = new JObject());
+					AcfToJson(acfText2, jToken2);
+					num = num7 + 1;
 				}
 			}
-			catch (Exception ex)
-			{
-				ProjectData.SetProjectError(ex);
-				Exception ex2 = ex;
-				Log.WriteToLog("AcfToJson: " + ex2.Message);
-				result = false;
-				ProjectData.ClearProjectError();
-				goto IL_014f;
-			}
-			result = true;
+		}
+		catch (Exception ex)
+		{
+			ProjectData.SetProjectError(ex);
+			Exception ex2 = ex;
+			Log.WriteToLog("AcfToJson: " + ex2.Message);
+			result = false;
+			ProjectData.ClearProjectError();
 			goto IL_014f;
 		}
+		result = true;
+		goto IL_014f;
 		IL_014f:
 		return result;
 	}
@@ -171,17 +168,14 @@ public class ACFReader
 	public int StringCountChars(string text, char ch)
 	{
 		int num = 0;
-		checked
+		for (int i = 0; i < text.Length; i++)
 		{
-			for (int i = 0; i < text.Length; i++)
+			if (text[i] == ch)
 			{
-				if (text[i] == ch)
-				{
-					num++;
-				}
+				num++;
 			}
-			return num;
 		}
+		return num;
 	}
 
 	public int StringNextEndOf(string str, char open, char close, int startIndex)
@@ -192,24 +186,21 @@ public class ACFReader
 		}
 		int num = 0;
 		int num2 = 0;
-		checked
+		for (int i = startIndex; i < str.Length; i++)
 		{
-			for (int i = startIndex; i < str.Length; i++)
+			if (str[i] == open)
 			{
-				if (str[i] == open)
+				num++;
+			}
+			if (str[i] == close)
+			{
+				num2++;
+				if (num2 > num)
 				{
-					num++;
-				}
-				if (str[i] == close)
-				{
-					num2++;
-					if (num2 > num)
-					{
-						return i;
-					}
+					return i;
 				}
 			}
-			throw new InvalidOperationException();
 		}
+		throw new InvalidOperationException();
 	}
 }

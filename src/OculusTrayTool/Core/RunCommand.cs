@@ -479,135 +479,132 @@ internal sealed class RunCommand
 		{
 			Log.WriteToLog("Entering CloseDebugTool");
 		}
-		checked
+		try
 		{
-			try
+			Log.WriteToLog("Checking for running instances of the OculusDebugTool");
+			DebugToolInstances = 0;
+			Process[] processesByName = Process.GetProcessesByName("OculusDebugToolCLI");
+			Process[] array = processesByName;
+			foreach (Process process in array)
 			{
-				Log.WriteToLog("Checking for running instances of the OculusDebugTool");
-				DebugToolInstances = 0;
-				Process[] processesByName = Process.GetProcessesByName("OculusDebugToolCLI");
-				Process[] array = processesByName;
-				foreach (Process process in array)
+				try
 				{
-					try
+					process.Kill();
+					DebugToolInstances++;
+					Thread.Sleep(100);
+				}
+				catch (InvalidOperationException ex)
+				{
+					ProjectData.SetProjectError(ex);
+					InvalidOperationException ex2 = ex;
+					if ((double)ex2.HResult == Conversions.ToDouble("-2146233079 "))
 					{
-						process.Kill();
-						DebugToolInstances++;
-						Thread.Sleep(100);
-					}
-					catch (InvalidOperationException ex)
-					{
-						ProjectData.SetProjectError(ex);
-						InvalidOperationException ex2 = ex;
-						if ((double)ex2.HResult == Conversions.ToDouble("-2146233079 "))
-						{
-							ProjectData.ClearProjectError();
-							return;
-						}
-						Log.WriteToLog("Warning: CloseDebugTool: " + ex2.Message);
 						ProjectData.ClearProjectError();
+						return;
 					}
+					Log.WriteToLog("Warning: CloseDebugTool: " + ex2.Message);
+					ProjectData.ClearProjectError();
 				}
-				if (DebugToolInstances > 0)
-				{
-					Log.WriteToLog("Killed " + Conversions.ToString(DebugToolInstances) + " running instances of the OculusDebugTool");
-				}
-				else
-				{
-					Log.WriteToLog("Found " + Conversions.ToString(DebugToolInstances) + " running instances of the OculusDebugTool");
-				}
-				if (File.Exists(Application.StartupPath + "\\perf_info.txt"))
-				{
-					File.Delete(Application.StartupPath + "\\perf_info.txt");
-					if (Globals.dbg)
-					{
-						Log.WriteToLog("Deleted temporary file: perf_info.txt");
-					}
-				}
-				if (File.Exists(Application.StartupPath + "\\ppdp.txt"))
-				{
-					File.Delete(Application.StartupPath + "\\ppdp.txt");
-					if (Globals.dbg)
-					{
-						Log.WriteToLog("Deleted temporary file: ppdp.txt");
-					}
-				}
-				if (File.Exists(Application.StartupPath + "\\usb.txt"))
-				{
-					File.Delete(Application.StartupPath + "\\usb.txt");
-					if (Globals.dbg)
-					{
-						Log.WriteToLog("Deleted temporary file: usb.txt");
-					}
-				}
-				if (File.Exists(Application.StartupPath + "\\fov.txt"))
-				{
-					File.Delete(Application.StartupPath + "\\fov.txt");
-					if (Globals.dbg)
-					{
-						Log.WriteToLog("Deleted temporary file: fov.txt");
-					}
-				}
-				if (File.Exists(Application.StartupPath + "\\agps.txt"))
-				{
-					File.Delete(Application.StartupPath + "\\agps.txt");
-					if (Globals.dbg)
-					{
-						Log.WriteToLog("Deleted temporary file: agps.txt");
-					}
-				}
-				if (File.Exists(Application.StartupPath + "\\asw.txt"))
-				{
-					File.Delete(Application.StartupPath + "\\asw.txt");
-					if (Globals.dbg)
-					{
-						Log.WriteToLog("Deleted temporary file: asw.txt");
-					}
-				}
-				if (File.Exists(Application.StartupPath + "\\force.txt"))
-				{
-					File.Delete(Application.StartupPath + "\\force.txt");
-					if (Globals.dbg)
-					{
-						Log.WriteToLog("Deleted temporary file: force.txt");
-					}
-				}
-				if (File.Exists(Application.StartupPath + "\\offset.txt"))
-				{
-					File.Delete(Application.StartupPath + "\\offset.txt");
-					if (Globals.dbg)
-					{
-						Log.WriteToLog("Deleted temporary file: offset.txt");
-					}
-				}
+			}
+			if (DebugToolInstances > 0)
+			{
+				Log.WriteToLog("Killed " + Conversions.ToString(DebugToolInstances) + " running instances of the OculusDebugTool");
+			}
+			else
+			{
+				Log.WriteToLog("Found " + Conversions.ToString(DebugToolInstances) + " running instances of the OculusDebugTool");
+			}
+			if (File.Exists(Application.StartupPath + "\\perf_info.txt"))
+			{
+				File.Delete(Application.StartupPath + "\\perf_info.txt");
 				if (Globals.dbg)
 				{
-					Log.WriteToLog("Exiting CloseDebugTool");
+					Log.WriteToLog("Deleted temporary file: perf_info.txt");
 				}
 			}
-			catch (Win32Exception ex3)
+			if (File.Exists(Application.StartupPath + "\\ppdp.txt"))
 			{
-				ProjectData.SetProjectError(ex3);
-				Win32Exception ex4 = ex3;
-				if (Operators.CompareString(ex4.HResult.ToString(), "0x80004005", TextCompare: false) == 0)
+				File.Delete(Application.StartupPath + "\\ppdp.txt");
+				if (Globals.dbg)
 				{
-					ProjectData.ClearProjectError();
-				}
-				else
-				{
-					ProjectData.ClearProjectError();
+					Log.WriteToLog("Deleted temporary file: ppdp.txt");
 				}
 			}
-			catch (Exception ex5)
+			if (File.Exists(Application.StartupPath + "\\usb.txt"))
 			{
-				ProjectData.SetProjectError(ex5);
-				Exception ex6 = ex5;
-				Log.WriteToLog("CloseDebugTool: " + ex6.Message);
-				StackTrace stackTrace = new StackTrace(ex6, fNeedFileInfo: true);
-				Log.WriteToLog(ex6.ToString() + stackTrace.ToString());
-				FrmMain.fmain.AddToListboxAndScroll("* " + ex6.Message);
+				File.Delete(Application.StartupPath + "\\usb.txt");
+				if (Globals.dbg)
+				{
+					Log.WriteToLog("Deleted temporary file: usb.txt");
+				}
+			}
+			if (File.Exists(Application.StartupPath + "\\fov.txt"))
+			{
+				File.Delete(Application.StartupPath + "\\fov.txt");
+				if (Globals.dbg)
+				{
+					Log.WriteToLog("Deleted temporary file: fov.txt");
+				}
+			}
+			if (File.Exists(Application.StartupPath + "\\agps.txt"))
+			{
+				File.Delete(Application.StartupPath + "\\agps.txt");
+				if (Globals.dbg)
+				{
+					Log.WriteToLog("Deleted temporary file: agps.txt");
+				}
+			}
+			if (File.Exists(Application.StartupPath + "\\asw.txt"))
+			{
+				File.Delete(Application.StartupPath + "\\asw.txt");
+				if (Globals.dbg)
+				{
+					Log.WriteToLog("Deleted temporary file: asw.txt");
+				}
+			}
+			if (File.Exists(Application.StartupPath + "\\force.txt"))
+			{
+				File.Delete(Application.StartupPath + "\\force.txt");
+				if (Globals.dbg)
+				{
+					Log.WriteToLog("Deleted temporary file: force.txt");
+				}
+			}
+			if (File.Exists(Application.StartupPath + "\\offset.txt"))
+			{
+				File.Delete(Application.StartupPath + "\\offset.txt");
+				if (Globals.dbg)
+				{
+					Log.WriteToLog("Deleted temporary file: offset.txt");
+				}
+			}
+			if (Globals.dbg)
+			{
+				Log.WriteToLog("Exiting CloseDebugTool");
+			}
+		}
+		catch (Win32Exception ex3)
+		{
+			ProjectData.SetProjectError(ex3);
+			Win32Exception ex4 = ex3;
+			if (Operators.CompareString(ex4.HResult.ToString(), "0x80004005", TextCompare: false) == 0)
+			{
 				ProjectData.ClearProjectError();
 			}
+			else
+			{
+				ProjectData.ClearProjectError();
+			}
+		}
+		catch (Exception ex5)
+		{
+			ProjectData.SetProjectError(ex5);
+			Exception ex6 = ex5;
+			Log.WriteToLog("CloseDebugTool: " + ex6.Message);
+			StackTrace stackTrace = new StackTrace(ex6, fNeedFileInfo: true);
+			Log.WriteToLog(ex6.ToString() + stackTrace.ToString());
+			FrmMain.fmain.AddToListboxAndScroll("* " + ex6.Message);
+			ProjectData.ClearProjectError();
 		}
 	}
 

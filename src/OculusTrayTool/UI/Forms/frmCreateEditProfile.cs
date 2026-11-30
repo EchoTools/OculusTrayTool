@@ -1488,58 +1488,55 @@ public class frmCreateEditProfile : Form
 			return;
 		}
 		MyProject.Forms.frmProfiles.TopMost = true;
-		checked
+		if (Operators.CompareString(TextDisplayName.Text, "- All Games & Apps -", TextCompare: false) != 0)
 		{
-			if (Operators.CompareString(TextDisplayName.Text, "- All Games & Apps -", TextCompare: false) != 0)
+			pLaunchfile = Path.GetFileName(TextBoxPath.Text);
+			pPath = TextBoxPath.Text;
+			OTTDB.AddProfile(TextDisplayName.Text, ComboASW.Text, ComboSS.Text, ComboCPU.Text, pLaunchfile, pPath, ComboMethod.Text, NumericUpDown1.Value.ToString(), NumericUpDown2.Value.ToString(), ComboMirror.SelectedIndex.ToString(), ComboAGPS.SelectedIndex.ToString(), TextBoxComment.Text, NumericUpDown3.Value + " " + NumericUpDown4.Value, ComboBox8.Text, ComboBox9.Text, ComboBoxEnabled.Text);
+		}
+		else
+		{
+			Cursor = Cursors.WaitCursor;
+			int num = ComboBox1.Items.Count - 1;
+			for (int i = 1; i <= num; i++)
 			{
+				GameItem gameItem = (GameItem)ComboBox1.Items[i];
+				TextBoxPath.Text = gameItem.info;
+				TextDisplayName.Text = gameItem.Name;
 				pLaunchfile = Path.GetFileName(TextBoxPath.Text);
 				pPath = TextBoxPath.Text;
 				OTTDB.AddProfile(TextDisplayName.Text, ComboASW.Text, ComboSS.Text, ComboCPU.Text, pLaunchfile, pPath, ComboMethod.Text, NumericUpDown1.Value.ToString(), NumericUpDown2.Value.ToString(), ComboMirror.SelectedIndex.ToString(), ComboAGPS.SelectedIndex.ToString(), TextBoxComment.Text, NumericUpDown3.Value + " " + NumericUpDown4.Value, ComboBox8.Text, ComboBox9.Text, ComboBoxEnabled.Text);
 			}
-			else
-			{
-				Cursor = Cursors.WaitCursor;
-				int num = ComboBox1.Items.Count - 1;
-				for (int i = 1; i <= num; i++)
-				{
-					GameItem gameItem = (GameItem)ComboBox1.Items[i];
-					TextBoxPath.Text = gameItem.info;
-					TextDisplayName.Text = gameItem.Name;
-					pLaunchfile = Path.GetFileName(TextBoxPath.Text);
-					pPath = TextBoxPath.Text;
-					OTTDB.AddProfile(TextDisplayName.Text, ComboASW.Text, ComboSS.Text, ComboCPU.Text, pLaunchfile, pPath, ComboMethod.Text, NumericUpDown1.Value.ToString(), NumericUpDown2.Value.ToString(), ComboMirror.SelectedIndex.ToString(), ComboAGPS.SelectedIndex.ToString(), TextBoxComment.Text, NumericUpDown3.Value + " " + NumericUpDown4.Value, ComboBox8.Text, ComboBox9.Text, ComboBoxEnabled.Text);
-				}
-				Cursor = Cursors.Default;
-			}
-			OTTDB.GetProfiles();
-			if (MyProject.Forms.FrmMain.HomeIsRunning | MySettingsProperty.Settings.StartAppwatcherOnStart)
-			{
-				if (OTTDB.numWMI > 0)
-				{
-					MyProject.Forms.FrmMain.CreateWatcher();
-				}
-				if (OTTDB.numTimer > 0)
-				{
-					MyProject.Forms.FrmMain.pTimer.Start();
-				}
-			}
-			ComboBox1.Items.Remove(RuntimeHelpers.GetObjectValue(ComboBox1.SelectedItem));
-			ComboBox1.Text = "- Select Game -";
-			ComboSS.SelectedIndex = 0;
-			ComboASW.SelectedIndex = 0;
-			ComboCPU.SelectedIndex = 0;
-			ComboMethod.SelectedIndex = 0;
-			NumericUpDown1.Value = 5m;
-			NumericUpDown2.Value = 5m;
-			TextBoxPath.Text = "";
-			TextDisplayName.Text = "";
-			ComboMirror.SelectedIndex = 0;
-			ComboAGPS.SelectedIndex = 1;
-			NumericUpDown3.Value = 0m;
-			NumericUpDown4.Value = 0m;
-			ComboBoxEnabled.Text = "Yes";
-			Close();
+			Cursor = Cursors.Default;
 		}
+		OTTDB.GetProfiles();
+		if (MyProject.Forms.FrmMain.HomeIsRunning | MySettingsProperty.Settings.StartAppwatcherOnStart)
+		{
+			if (OTTDB.numWMI > 0)
+			{
+				MyProject.Forms.FrmMain.CreateWatcher();
+			}
+			if (OTTDB.numTimer > 0)
+			{
+				MyProject.Forms.FrmMain.pTimer.Start();
+			}
+		}
+		ComboBox1.Items.Remove(RuntimeHelpers.GetObjectValue(ComboBox1.SelectedItem));
+		ComboBox1.Text = "- Select Game -";
+		ComboSS.SelectedIndex = 0;
+		ComboASW.SelectedIndex = 0;
+		ComboCPU.SelectedIndex = 0;
+		ComboMethod.SelectedIndex = 0;
+		NumericUpDown1.Value = 5m;
+		NumericUpDown2.Value = 5m;
+		TextBoxPath.Text = "";
+		TextDisplayName.Text = "";
+		ComboMirror.SelectedIndex = 0;
+		ComboAGPS.SelectedIndex = 1;
+		NumericUpDown3.Value = 0m;
+		NumericUpDown4.Value = 0m;
+		ComboBoxEnabled.Text = "Yes";
+		Close();
 	}
 
 	private void Button2_Click(object sender, EventArgs e)

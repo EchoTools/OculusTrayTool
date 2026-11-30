@@ -367,241 +367,238 @@ internal sealed class GetGames
 
 	public static void GetFiles(string p)
 	{
-		checked
+		try
 		{
+			SQLiteConnection sQLiteConnection = new SQLiteConnection();
+			string[] array = Strings.Split(MySettingsProperty.Settings.LibraryPath, ",");
+			string oculusPath = MySettingsProperty.Settings.OculusPath;
+			string text = "";
+			string text2 = "";
+			string text3 = Path.Combine(oculusPath, "CoreData\\Software\\StoreAssets");
+			if ((Operators.CompareString(MySettingsProperty.Settings.LibraryPath, "", TextCompare: false) != 0) & !string.IsNullOrWhiteSpace(MySettingsProperty.Settings.LibraryPath.ToString()))
+			{
+				text = array[0];
+				text2 = Path.Combine(text, "Software\\StoreAssets");
+			}
+			else
+			{
+				text = oculusPath;
+			}
+			if (Globals.dbg)
+			{
+				Log.WriteToLog("GetApps: Looking for Oculus database");
+			}
+			if (!File.Exists(Application.StartupPath + "\\data.sqlite"))
+			{
+				return;
+			}
+			if (Globals.dbg)
+			{
+				Log.WriteToLog("GetApps: Opening database copy");
+			}
 			try
 			{
-				SQLiteConnection sQLiteConnection = new SQLiteConnection();
-				string[] array = Strings.Split(MySettingsProperty.Settings.LibraryPath, ",");
-				string oculusPath = MySettingsProperty.Settings.OculusPath;
-				string text = "";
-				string text2 = "";
-				string text3 = Path.Combine(oculusPath, "CoreData\\Software\\StoreAssets");
-				if ((Operators.CompareString(MySettingsProperty.Settings.LibraryPath, "", TextCompare: false) != 0) & !string.IsNullOrWhiteSpace(MySettingsProperty.Settings.LibraryPath.ToString()))
+				if (sQLiteConnection.State == ConnectionState.Closed)
 				{
-					text = array[0];
-					text2 = Path.Combine(text, "Software\\StoreAssets");
+					sQLiteConnection = new SQLiteConnection("Data Source=" + Application.StartupPath + "\\data.sqlite");
+					sQLiteConnection.Open();
 				}
-				else
-				{
-					text = oculusPath;
-				}
-				if (Globals.dbg)
-				{
-					Log.WriteToLog("GetApps: Looking for Oculus database");
-				}
-				if (!File.Exists(Application.StartupPath + "\\data.sqlite"))
-				{
-					return;
-				}
-				if (Globals.dbg)
-				{
-					Log.WriteToLog("GetApps: Opening database copy");
-				}
+			}
+			catch (Exception ex)
+			{
+				ProjectData.SetProjectError(ex);
+				Exception ex2 = ex;
+				Log.WriteToLog("GetApps: Failed to open database copy: " + ex2.Message);
+				Interaction.MsgBox("Failed to open database copy: " + ex2.Message, MsgBoxStyle.Critical, "Error opening database");
+				FrmMain.fmain.AddToListboxAndScroll("Failed to open database copy: " + ex2.Message);
+				MyProject.Forms.FrmMain.hasError = true;
+				ProjectData.ClearProjectError();
+				return;
+			}
+			Log.WriteToLog("Parsing Manifests in " + p);
+			SQLiteCommand sQLiteCommand = new SQLiteCommand(sQLiteConnection);
+			string[] files = Directory.GetFiles(p, "*.mini");
+			foreach (string text4 in files)
+			{
 				try
 				{
-					if (sQLiteConnection.State == ConnectionState.Closed)
+					if (!MyProject.Forms.FrmMain.includedApps.Contains(text4) && MyProject.Forms.FrmMain.ignoredApps.Contains(text4.Replace(".mini", "")))
 					{
-						sQLiteConnection = new SQLiteConnection("Data Source=" + Application.StartupPath + "\\data.sqlite");
-						sQLiteConnection.Open();
-					}
-				}
-				catch (Exception ex)
-				{
-					ProjectData.SetProjectError(ex);
-					Exception ex2 = ex;
-					Log.WriteToLog("GetApps: Failed to open database copy: " + ex2.Message);
-					Interaction.MsgBox("Failed to open database copy: " + ex2.Message, MsgBoxStyle.Critical, "Error opening database");
-					FrmMain.fmain.AddToListboxAndScroll("Failed to open database copy: " + ex2.Message);
-					MyProject.Forms.FrmMain.hasError = true;
-					ProjectData.ClearProjectError();
-					return;
-				}
-				Log.WriteToLog("Parsing Manifests in " + p);
-				SQLiteCommand sQLiteCommand = new SQLiteCommand(sQLiteConnection);
-				string[] files = Directory.GetFiles(p, "*.mini");
-				foreach (string text4 in files)
-				{
-					try
-					{
-						if (!MyProject.Forms.FrmMain.includedApps.Contains(text4) && MyProject.Forms.FrmMain.ignoredApps.Contains(text4.Replace(".mini", "")))
-						{
-							if (Globals.dbg)
-							{
-								Log.WriteToLog("GetApps: " + text4 + " is on the ignore list");
-							}
-							continue;
-						}
 						if (Globals.dbg)
 						{
-							Log.WriteToLog("GetApps: Opening " + text4);
-						}
-						string json = File.ReadAllText(text4);
-						JObject jObject = JObject.Parse(json);
-						string text5 = "";
-						text5 = jObject.SelectToken("appId").ToString();
-						if (Operators.CompareString(text5, "", TextCompare: false) == 0)
-						{
-							continue;
-						}
-						if (Globals.dbg)
-						{
-							Log.WriteToLog("    appId is '" + text5 + "'");
-						}
-						string text6 = jObject.SelectToken("canonicalName").ToString();
-						if (Globals.dbg)
-						{
-							Log.WriteToLog("    canonicalName is '" + text6 + "'");
-						}
-						string text7 = jObject.SelectToken("launchFile").ToString().Replace("/", "\\");
-						if (Globals.dbg)
-						{
-							Log.WriteToLog("    launchfile is '" + text7 + "'");
-						}
-						string text8 = p.Replace("\\Manifests", "") + "\\Software\\" + text6.Replace("/", "\\").Replace("\\\\", "\\") + "\\" + text7.Replace("/", "\\").Replace("\\\\", "\\");
-						if (Globals.dbg)
-						{
-							Log.WriteToLog("    completePath is '" + text8 + "'");
-						}
-						StringBuilder stringBuilder = new StringBuilder();
-						try
-						{
-							sQLiteCommand.CommandText = "select value from Objects WHERE hashkey='" + text5 + "' AND typename='Application'";
-							using SQLiteDataReader sQLiteDataReader = sQLiteCommand.ExecuteReader();
-							if (sQLiteDataReader.HasRows)
-							{
-								while (sQLiteDataReader.Read())
-								{
-									byte[] bytes = GetBytes(sQLiteDataReader);
-									stringBuilder.Append(Encoding.Default.GetString(bytes));
-								}
-								goto IL_04a9;
-							}
-						}
-						catch (Exception ex3)
-						{
-							ProjectData.SetProjectError(ex3);
-							Exception ex4 = ex3;
-							Log.WriteToLog("GetApps:  -> Failed to read database entry for appId '" + text5 + "': " + ex4.Message);
-							FrmMain.fmain.AddToListboxAndScroll("Failed to read database entry for appId '" + text5 + "': " + ex4.Message);
-							MyProject.Forms.FrmMain.hasError = true;
-							ProjectData.ClearProjectError();
-							return;
+							Log.WriteToLog("GetApps: " + text4 + " is on the ignore list");
 						}
 						continue;
-						IL_04a9:
-						if (stringBuilder.ToString().Contains("FLAT") && !MyProject.Forms.FrmMain.includedApps.Contains(text4))
+					}
+					if (Globals.dbg)
+					{
+						Log.WriteToLog("GetApps: Opening " + text4);
+					}
+					string json = File.ReadAllText(text4);
+					JObject jObject = JObject.Parse(json);
+					string text5 = "";
+					text5 = jObject.SelectToken("appId").ToString();
+					if (Operators.CompareString(text5, "", TextCompare: false) == 0)
+					{
+						continue;
+					}
+					if (Globals.dbg)
+					{
+						Log.WriteToLog("    appId is '" + text5 + "'");
+					}
+					string text6 = jObject.SelectToken("canonicalName").ToString();
+					if (Globals.dbg)
+					{
+						Log.WriteToLog("    canonicalName is '" + text6 + "'");
+					}
+					string text7 = jObject.SelectToken("launchFile").ToString().Replace("/", "\\");
+					if (Globals.dbg)
+					{
+						Log.WriteToLog("    launchfile is '" + text7 + "'");
+					}
+					string text8 = p.Replace("\\Manifests", "") + "\\Software\\" + text6.Replace("/", "\\").Replace("\\\\", "\\") + "\\" + text7.Replace("/", "\\").Replace("\\\\", "\\");
+					if (Globals.dbg)
+					{
+						Log.WriteToLog("    completePath is '" + text8 + "'");
+					}
+					StringBuilder stringBuilder = new StringBuilder();
+					try
+					{
+						sQLiteCommand.CommandText = "select value from Objects WHERE hashkey='" + text5 + "' AND typename='Application'";
+						using SQLiteDataReader sQLiteDataReader = sQLiteCommand.ExecuteReader();
+						if (sQLiteDataReader.HasRows)
 						{
-							if (!MyProject.Forms.FrmMain.ignoredApps.Contains(text4))
+							while (sQLiteDataReader.Read())
 							{
-								if (Globals.dbg)
-								{
-									Log.WriteToLog("GetApps:  ->  App does not appear to be a VR app, adding to ignore list");
-								}
-								OTTDB.AddIgnoreApp(text4);
-								MyProject.Forms.FrmMain.ignoredApps.Add(text4);
+								byte[] bytes = GetBytes(sQLiteDataReader);
+								stringBuilder.Append(Encoding.Default.GetString(bytes));
 							}
-							continue;
+							goto IL_04a9;
 						}
-						string text9 = Regex.Replace(stringBuilder.ToString(), "[^A-Za-z0-9\\-/]", ":").Replace(":::", ":").Replace("::", ":");
-						string text10 = "display:name::";
-						string value = ":display:short:description";
-						int num = text9.IndexOf(text10);
-						int num2 = text9.IndexOf(value);
-						if (num <= -1 || num2 <= -1)
+					}
+					catch (Exception ex3)
+					{
+						ProjectData.SetProjectError(ex3);
+						Exception ex4 = ex3;
+						Log.WriteToLog("GetApps:  -> Failed to read database entry for appId '" + text5 + "': " + ex4.Message);
+						FrmMain.fmain.AddToListboxAndScroll("Failed to read database entry for appId '" + text5 + "': " + ex4.Message);
+						MyProject.Forms.FrmMain.hasError = true;
+						ProjectData.ClearProjectError();
+						return;
+					}
+					continue;
+					IL_04a9:
+					if (stringBuilder.ToString().Contains("FLAT") && !MyProject.Forms.FrmMain.includedApps.Contains(text4))
+					{
+						if (!MyProject.Forms.FrmMain.ignoredApps.Contains(text4))
 						{
-							continue;
-						}
-						string text11 = Strings.Mid(text9, num + text10.Length + 1, num2 - num - text10.Length).Replace(":", " ").TrimEnd(':')
-							.TrimEnd(' ');
-						text11 = text11.Remove(text11.Length - 1);
-						if (Globals.dbg)
-						{
-							Log.WriteToLog("    Appname is '" + text11 + "'");
-						}
-						if (!((Operators.CompareString(text11, "", TextCompare: false) != 0) & (Operators.CompareString(text8, "", TextCompare: false) != 0)))
-						{
-							continue;
-						}
-						if (!MyProject.Forms.FrmMain.AllAppsList.ContainsKey(text8))
-						{
-							MyProject.Forms.FrmMain.AllAppsList.Add(text8, text11);
 							if (Globals.dbg)
 							{
-								Log.WriteToLog("All Apps List: Added Oculus Store App '" + text11 + "' with path '" + text8 + "'");
+								Log.WriteToLog("GetApps:  ->  App does not appear to be a VR app, adding to ignore list");
 							}
+							OTTDB.AddIgnoreApp(text4);
+							MyProject.Forms.FrmMain.ignoredApps.Add(text4);
 						}
-						if (OTTDB.CheckHiddenApp(text7, text11, "Both"))
+						continue;
+					}
+					string text9 = Regex.Replace(stringBuilder.ToString(), "[^A-Za-z0-9\\-/]", ":").Replace(":::", ":").Replace("::", ":");
+					string text10 = "display:name::";
+					string value = ":display:short:description";
+					int num = text9.IndexOf(text10);
+					int num2 = text9.IndexOf(value);
+					if (num <= -1 || num2 <= -1)
+					{
+						continue;
+					}
+					string text11 = Strings.Mid(text9, num + text10.Length + 1, num2 - num - text10.Length).Replace(":", " ").TrimEnd(':')
+						.TrimEnd(' ');
+					text11 = text11.Remove(text11.Length - 1);
+					if (Globals.dbg)
+					{
+						Log.WriteToLog("    Appname is '" + text11 + "'");
+					}
+					if (!((Operators.CompareString(text11, "", TextCompare: false) != 0) & (Operators.CompareString(text8, "", TextCompare: false) != 0)))
+					{
+						continue;
+					}
+					if (!MyProject.Forms.FrmMain.AllAppsList.ContainsKey(text8))
+					{
+						MyProject.Forms.FrmMain.AllAppsList.Add(text8, text11);
+						if (Globals.dbg)
 						{
-							continue;
+							Log.WriteToLog("All Apps List: Added Oculus Store App '" + text11 + "' with path '" + text8 + "'");
 						}
-						if (!MyProject.Forms.frmProfiles.GameList.ContainsKey(text11))
+					}
+					if (OTTDB.CheckHiddenApp(text7, text11, "Both"))
+					{
+						continue;
+					}
+					if (!MyProject.Forms.frmProfiles.GameList.ContainsKey(text11))
+					{
+						if (!MyProject.Forms.FrmMain.profilePaths.ContainsKey(text8))
 						{
-							if (!MyProject.Forms.FrmMain.profilePaths.ContainsKey(text8))
-							{
-								MyProject.Forms.frmProfiles.GameList.Add(text11, text8);
-								Log.WriteToLog("Oculus Store App '" + text11 + "' added to available games list");
-							}
-							else
-							{
-								Log.WriteToLog("Oculus Store App '" + text11 + "' has a profile, NOT added");
-							}
-						}
-						if (!manifesDictionary.ContainsKey(text11))
-						{
-							manifesDictionary.Add(text11, text4);
-						}
-						if (File.Exists(text3 + "\\" + text6 + "_assets\\cover_landscape_image.jpg"))
-						{
-							if (!assetPaths.ContainsKey(text11))
-							{
-								assetPaths.Add(text11, text3 + "\\" + text6 + "_assets");
-								if (Globals.dbg)
-								{
-									Log.WriteToLog("Added " + text3 + "\\" + text6 + "_assets as asset path for '" + text11 + "'");
-								}
-							}
-						}
-						else if (File.Exists(text2 + "\\" + text6 + "_assets\\cover_landscape_image.jpg"))
-						{
-							if (!assetPaths.ContainsKey(text11))
-							{
-								assetPaths.Add(text11, text2 + "\\" + text6 + "_assets");
-								if (Globals.dbg)
-								{
-									Log.WriteToLog("Added " + text2 + "\\" + text6 + "_assets as asset path for '" + text11 + "'");
-								}
-							}
+							MyProject.Forms.frmProfiles.GameList.Add(text11, text8);
+							Log.WriteToLog("Oculus Store App '" + text11 + "' added to available games list");
 						}
 						else
 						{
-							Log.WriteToLog("GetFiles(): Warning: Could not find asset path for '" + text11 + "' in ");
-							Log.WriteToLog(" -> " + text3 + "\\" + text6 + "_assets");
-							Log.WriteToLog(" -> " + text2 + "\\" + text6 + "_assets");
+							Log.WriteToLog("Oculus Store App '" + text11 + "' has a profile, NOT added");
 						}
 					}
-					catch (Exception ex5)
+					if (!manifesDictionary.ContainsKey(text11))
 					{
-						ProjectData.SetProjectError(ex5);
-						Exception ex6 = ex5;
-						Log.WriteToLog("GetApps:  -> Failed to open manifest file: " + ex6.Message);
-						ProjectData.ClearProjectError();
+						manifesDictionary.Add(text11, text4);
+					}
+					if (File.Exists(text3 + "\\" + text6 + "_assets\\cover_landscape_image.jpg"))
+					{
+						if (!assetPaths.ContainsKey(text11))
+						{
+							assetPaths.Add(text11, text3 + "\\" + text6 + "_assets");
+							if (Globals.dbg)
+							{
+								Log.WriteToLog("Added " + text3 + "\\" + text6 + "_assets as asset path for '" + text11 + "'");
+							}
+						}
+					}
+					else if (File.Exists(text2 + "\\" + text6 + "_assets\\cover_landscape_image.jpg"))
+					{
+						if (!assetPaths.ContainsKey(text11))
+						{
+							assetPaths.Add(text11, text2 + "\\" + text6 + "_assets");
+							if (Globals.dbg)
+							{
+								Log.WriteToLog("Added " + text2 + "\\" + text6 + "_assets as asset path for '" + text11 + "'");
+							}
+						}
+					}
+					else
+					{
+						Log.WriteToLog("GetFiles(): Warning: Could not find asset path for '" + text11 + "' in ");
+						Log.WriteToLog(" -> " + text3 + "\\" + text6 + "_assets");
+						Log.WriteToLog(" -> " + text2 + "\\" + text6 + "_assets");
 					}
 				}
-				sQLiteCommand.Dispose();
-				sQLiteConnection.Close();
-				if (Globals.dbg)
+				catch (Exception ex5)
 				{
-					Log.WriteToLog("GetApps: Connection closed");
+					ProjectData.SetProjectError(ex5);
+					Exception ex6 = ex5;
+					Log.WriteToLog("GetApps:  -> Failed to open manifest file: " + ex6.Message);
+					ProjectData.ClearProjectError();
 				}
 			}
-			catch (Exception ex7)
+			sQLiteCommand.Dispose();
+			sQLiteConnection.Close();
+			if (Globals.dbg)
 			{
-				ProjectData.SetProjectError(ex7);
-				Exception ex8 = ex7;
-				Log.WriteToLog("GetApps: " + ex8.Message);
-				ProjectData.ClearProjectError();
+				Log.WriteToLog("GetApps: Connection closed");
 			}
+		}
+		catch (Exception ex7)
+		{
+			ProjectData.SetProjectError(ex7);
+			Exception ex8 = ex7;
+			Log.WriteToLog("GetApps: " + ex8.Message);
+			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -615,16 +612,13 @@ internal sealed class GetGames
 	{
 		byte[] array = new byte[2048];
 		long num = 0L;
-		checked
+		using MemoryStream memoryStream = new MemoryStream();
+		long target = default;
+		for (; InlineAssignHelper(ref target, reader.GetBytes(0, num, array, 0, array.Length)) > 0; num += target)
 		{
-			using MemoryStream memoryStream = new MemoryStream();
-			long target = default;
-			for (; InlineAssignHelper(ref target, reader.GetBytes(0, num, array, 0, array.Length)) > 0; num += target)
-			{
-				memoryStream.Write(array, 0, (int)target);
-			}
-			return memoryStream.ToArray();
+			memoryStream.Write(array, 0, (int)target);
 		}
+		return memoryStream.ToArray();
 	}
 
 	private static T InlineAssignHelper<T>(ref T target, T value)

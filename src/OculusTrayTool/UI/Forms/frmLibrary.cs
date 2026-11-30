@@ -1250,16 +1250,13 @@ public class frmLibrary : Form
 	{
 		byte[] array = new byte[2048];
 		long num = 0L;
-		checked
+		using MemoryStream memoryStream = new MemoryStream();
+		long target = default;
+		for (; InlineAssignHelper(ref target, reader.GetBytes(0, num, array, 0, array.Length)) > 0; num += target)
 		{
-			using MemoryStream memoryStream = new MemoryStream();
-			long target = default;
-			for (; InlineAssignHelper(ref target, reader.GetBytes(0, num, array, 0, array.Length)) > 0; num += target)
-			{
-				memoryStream.Write(array, 0, (int)target);
-			}
-			return memoryStream.ToArray();
+			memoryStream.Write(array, 0, (int)target);
 		}
+		return memoryStream.ToArray();
 	}
 
 	private static T InlineAssignHelper<T>(ref T target, T value)
@@ -1316,123 +1313,120 @@ public class frmLibrary : Form
 		SQLiteCommand sQLiteCommand = new SQLiteCommand(cnn);
 		ListView1.BeginUpdate();
 		string[] files = Directory.GetFiles(p, "*.mini");
-		checked
+		foreach (string text in files)
 		{
-			foreach (string text in files)
+			string json = File.ReadAllText(text);
+			JObject jObject = JObject.Parse(json);
+			string text2 = p.Replace("\\Manifests", "") + "\\Software";
+			string text3 = jObject.SelectToken("canonicalName").ToString();
+			string text4 = jObject.SelectToken("appId").ToString();
+			string text5 = text2 + "\\" + text3 + "\\" + jObject.SelectToken("launchFile").ToString().Replace("/", "\\");
+			string text6 = MySettingsProperty.Settings.OculusPath.TrimEnd('\\') + "\\CoreData\\Software\\StoreAssets\\" + text3 + "_assets";
+			string text7 = text6 + "\\small_landscape_image.jpg";
+			if (!File.Exists(text7))
 			{
-				string json = File.ReadAllText(text);
-				JObject jObject = JObject.Parse(json);
-				string text2 = p.Replace("\\Manifests", "") + "\\Software";
-				string text3 = jObject.SelectToken("canonicalName").ToString();
-				string text4 = jObject.SelectToken("appId").ToString();
-				string text5 = text2 + "\\" + text3 + "\\" + jObject.SelectToken("launchFile").ToString().Replace("/", "\\");
-				string text6 = MySettingsProperty.Settings.OculusPath.TrimEnd('\\') + "\\CoreData\\Software\\StoreAssets\\" + text3 + "_assets";
-				string text7 = text6 + "\\small_landscape_image.jpg";
-				if (!File.Exists(text7))
+				Log.WriteToLog("Could not find game icon '" + text7 + "', looking in the other library paths");
+				string[] array = Strings.Split(MySettingsProperty.Settings.LibraryPath, ",");
+				foreach (string text8 in array)
 				{
-					Log.WriteToLog("Could not find game icon '" + text7 + "', looking in the other library paths");
-					string[] array = Strings.Split(MySettingsProperty.Settings.LibraryPath, ",");
-					foreach (string text8 in array)
+					text6 = text8.TrimEnd('\\') + "\\Software\\StoreAssets\\" + text3 + "_assets";
+					text7 = text6 + "\\small_landscape_image.jpg";
+					if (File.Exists(text7))
 					{
-						text6 = text8.TrimEnd('\\') + "\\Software\\StoreAssets\\" + text3 + "_assets";
-						text7 = text6 + "\\small_landscape_image.jpg";
-						if (File.Exists(text7))
-						{
-							Log.WriteToLog("Found game icon at '" + text7 + "'");
-							break;
-						}
+						Log.WriteToLog("Found game icon at '" + text7 + "'");
+						break;
 					}
 				}
-				if (Operators.CompareString(text4, "", TextCompare: false) == 0)
-				{
-					continue;
-				}
-				StringBuilder stringBuilder = new StringBuilder();
-				try
-				{
-					sQLiteCommand.CommandText = "Select value from Objects WHERE hashkey='" + text4 + "' AND typename='Application'";
-					using SQLiteDataReader sQLiteDataReader = sQLiteCommand.ExecuteReader();
-					if (sQLiteDataReader.HasRows)
-					{
-						while (sQLiteDataReader.Read())
-						{
-							byte[] bytes = GetBytes(sQLiteDataReader);
-							stringBuilder.Append(Encoding.Default.GetString(bytes));
-						}
-						goto IL_03fb;
-					}
-				}
-				catch (Exception ex3)
-				{
-					ProjectData.SetProjectError(ex3);
-					Exception ex4 = ex3;
-					Log.WriteToLog("Failed to read database entry for appId '" + text4 + "': " + ex4.Message);
-					FrmMain.fmain.AddToListboxAndScroll("Failed to read database entry for appId '" + text4 + "': " + ex4.Message);
-					MyProject.Forms.FrmMain.hasError = true;
-					ProjectData.ClearProjectError();
-					return;
-				}
+			}
+			if (Operators.CompareString(text4, "", TextCompare: false) == 0)
+			{
 				continue;
-				IL_03fb:
-				string text9 = Regex.Replace(stringBuilder.ToString(), "[^A-Za-z0-9\\-/]", ":").Replace(":::", ":").Replace("::", ":");
-				string text10 = "display:name::";
-				string value = ((Conversions.ToInteger(MyProject.Forms.FrmMain.OculusAppVersion) < 118) ? ":grouping" : ":display:short:description");
-				int num = text9.IndexOf(text10);
-				int num2 = text9.IndexOf(value);
-				if (num <= -1 || num2 <= -1)
-				{
-					continue;
-				}
-				string text11 = Strings.Mid(text9, num + text10.Length + 1, num2 - num - text10.Length).Replace(":", " ").TrimEnd(':')
-					.TrimEnd(' ');
-				text11 = text11.Remove(text11.Length - 1);
-				ListViewItem listViewItem = ListView1.FindItemWithText(text11);
-				if (listViewItem != null)
-				{
-					continue;
-				}
-				if (File.Exists(text7))
-				{
-					using Image image = Image.FromFile(text7);
-					imageListLarge.Images.Add(text5, image);
-				}
-				else
-				{
-					imageListLarge.Images.Add(text5, Resources.removed_app);
-				}
-				ListViewItem listViewItem2 = new ListViewItem(text11, text5);
-				listViewItem2.Tag = Path.GetFileName(text5) + "," + text6 + "," + text.Replace(".mini", "") + "," + text5;
-				if (ManualStartProfiles.ContainsKey(text5) | ManualStartProfiles.ContainsKey(text5.ToLower()))
-				{
-					listViewItem2.ForeColor = Color.Green;
-				}
-				else if (DisplayNameList.Contains(text11.ToLower()))
-				{
-					listViewItem2.ForeColor = Color.Blue;
-				}
-				else
-				{
-					listViewItem2.ForeColor = Color.Red;
-				}
-				ListView1.Items.Add(listViewItem2);
-				if (!IconGameList.Contains(text11))
-				{
-					IconGameList.Add(text11);
-				}
 			}
-			ListView1.Sorting = SortOrder.Ascending;
-			ListView1.Sort();
-			ListView1.EndUpdate();
-			sQLiteCommand.Dispose();
-			cnn.Close();
-			if (Globals.dbg)
+			StringBuilder stringBuilder = new StringBuilder();
+			try
 			{
-				Log.WriteToLog("Connection closed");
+				sQLiteCommand.CommandText = "Select value from Objects WHERE hashkey='" + text4 + "' AND typename='Application'";
+				using SQLiteDataReader sQLiteDataReader = sQLiteCommand.ExecuteReader();
+				if (sQLiteDataReader.HasRows)
+				{
+					while (sQLiteDataReader.Read())
+					{
+						byte[] bytes = GetBytes(sQLiteDataReader);
+						stringBuilder.Append(Encoding.Default.GetString(bytes));
+					}
+					goto IL_03fb;
+				}
 			}
-			if (Globals.dbg)
+			catch (Exception ex3)
 			{
-				Log.WriteToLog("Exiting GetOculusLibrary");
+				ProjectData.SetProjectError(ex3);
+				Exception ex4 = ex3;
+				Log.WriteToLog("Failed to read database entry for appId '" + text4 + "': " + ex4.Message);
+				FrmMain.fmain.AddToListboxAndScroll("Failed to read database entry for appId '" + text4 + "': " + ex4.Message);
+				MyProject.Forms.FrmMain.hasError = true;
+				ProjectData.ClearProjectError();
+				return;
 			}
+			continue;
+			IL_03fb:
+			string text9 = Regex.Replace(stringBuilder.ToString(), "[^A-Za-z0-9\\-/]", ":").Replace(":::", ":").Replace("::", ":");
+			string text10 = "display:name::";
+			string value = ((Conversions.ToInteger(MyProject.Forms.FrmMain.OculusAppVersion) < 118) ? ":grouping" : ":display:short:description");
+			int num = text9.IndexOf(text10);
+			int num2 = text9.IndexOf(value);
+			if (num <= -1 || num2 <= -1)
+			{
+				continue;
+			}
+			string text11 = Strings.Mid(text9, num + text10.Length + 1, num2 - num - text10.Length).Replace(":", " ").TrimEnd(':')
+				.TrimEnd(' ');
+			text11 = text11.Remove(text11.Length - 1);
+			ListViewItem listViewItem = ListView1.FindItemWithText(text11);
+			if (listViewItem != null)
+			{
+				continue;
+			}
+			if (File.Exists(text7))
+			{
+				using Image image = Image.FromFile(text7);
+				imageListLarge.Images.Add(text5, image);
+			}
+			else
+			{
+				imageListLarge.Images.Add(text5, Resources.removed_app);
+			}
+			ListViewItem listViewItem2 = new ListViewItem(text11, text5);
+			listViewItem2.Tag = Path.GetFileName(text5) + "," + text6 + "," + text.Replace(".mini", "") + "," + text5;
+			if (ManualStartProfiles.ContainsKey(text5) | ManualStartProfiles.ContainsKey(text5.ToLower()))
+			{
+				listViewItem2.ForeColor = Color.Green;
+			}
+			else if (DisplayNameList.Contains(text11.ToLower()))
+			{
+				listViewItem2.ForeColor = Color.Blue;
+			}
+			else
+			{
+				listViewItem2.ForeColor = Color.Red;
+			}
+			ListView1.Items.Add(listViewItem2);
+			if (!IconGameList.Contains(text11))
+			{
+				IconGameList.Add(text11);
+			}
+		}
+		ListView1.Sorting = SortOrder.Ascending;
+		ListView1.Sort();
+		ListView1.EndUpdate();
+		sQLiteCommand.Dispose();
+		cnn.Close();
+		if (Globals.dbg)
+		{
+			Log.WriteToLog("Connection closed");
+		}
+		if (Globals.dbg)
+		{
+			Log.WriteToLog("Exiting GetOculusLibrary");
 		}
 	}
 
@@ -2623,189 +2617,183 @@ public class frmLibrary : Form
 
 	private void LaunchApp()
 	{
-		checked
+		try
 		{
-			try
+			Cursor = Cursors.WaitCursor;
+			string[] array = Strings.Split(Conversions.ToString(ListView1.SelectedItems[0].Tag), ",");
+			if (!File.Exists(array[2]))
 			{
-				Cursor = Cursors.WaitCursor;
-				string[] array = Strings.Split(Conversions.ToString(ListView1.SelectedItems[0].Tag), ",");
-				if (!File.Exists(array[2]))
+				return;
+			}
+			string text = "";
+			string text2 = "";
+			List<string> list = new List<string>();
+			list = GetAppInfo(array[2], "");
+			int num = list.Count - 1;
+			for (int i = 0; i <= num; i++)
+			{
+				text = list[0];
+				text2 = list[1];
+			}
+			if ((Operators.CompareString(text, "", TextCompare: false) != 0) & File.Exists(text))
+			{
+				MyProject.Forms.FrmMain.ManualStart = true;
+				if (!MyProject.Forms.FrmMain.HomeIsRunning)
 				{
-					return;
+					RunCommand.StartHome();
+					Thread.Sleep(3000);
 				}
-				string text = "";
-				string text2 = "";
-				List<string> list = new List<string>();
-				list = GetAppInfo(array[2], "");
-				int num = list.Count - 1;
-				for (int i = 0; i <= num; i++)
+				if (ManualStartProfiles.ContainsKey(text.ToLower()))
 				{
-					text = list[0];
-					text2 = list[1];
+					Log.WriteToLog("Applying profile for " + OTTDB.GetDisplayName(text));
+					ApplyProfile(text.TrimStart().TrimEnd());
 				}
-				if ((Operators.CompareString(text, "", TextCompare: false) != 0) & File.Exists(text))
+				else
 				{
-					MyProject.Forms.FrmMain.ManualStart = true;
-					if (!MyProject.Forms.FrmMain.HomeIsRunning)
-					{
-						RunCommand.StartHome();
-						Thread.Sleep(3000);
-					}
-					if (ManualStartProfiles.ContainsKey(text.ToLower()))
-					{
-						Log.WriteToLog("Applying profile for " + OTTDB.GetDisplayName(text));
-						ApplyProfile(text.TrimStart().TrimEnd());
-					}
-					else
-					{
-						Log.WriteToLog("No profile found for '" + text + "'");
-					}
-					Log.WriteToLog("Launching " + ListView1.SelectedItems[0].Text);
-					if (Operators.CompareString(text2, "", TextCompare: false) != 0)
-					{
-						Log.WriteToLog(" -> " + text.TrimStart().TrimEnd() + " " + text2.TrimStart().TrimEnd());
-					}
-					else
-					{
-						Log.WriteToLog(" -> " + text.TrimStart().TrimEnd());
-					}
-					Cursor = Cursors.Default;
-					Process.Start(text, text2);
-					if (Globals.dbg)
-					{
-						Log.WriteToLog("Adding Worker AppWatchWorker");
-					}
-					BackgroundWorker backgroundWorker = new BackgroundWorker();
-					backgroundWorker.DoWork += MyProject.Forms.FrmMain.AppWork;
-					backgroundWorker.RunWorkerAsync();
-					if (Globals.dbg)
-					{
-						Log.WriteToLog("Worker started");
-					}
+					Log.WriteToLog("No profile found for '" + text + "'");
+				}
+				Log.WriteToLog("Launching " + ListView1.SelectedItems[0].Text);
+				if (Operators.CompareString(text2, "", TextCompare: false) != 0)
+				{
+					Log.WriteToLog(" -> " + text.TrimStart().TrimEnd() + " " + text2.TrimStart().TrimEnd());
+				}
+				else
+				{
+					Log.WriteToLog(" -> " + text.TrimStart().TrimEnd());
+				}
+				Cursor = Cursors.Default;
+				Process.Start(text, text2);
+				if (Globals.dbg)
+				{
+					Log.WriteToLog("Adding Worker AppWatchWorker");
+				}
+				BackgroundWorker backgroundWorker = new BackgroundWorker();
+				backgroundWorker.DoWork += MyProject.Forms.FrmMain.AppWork;
+				backgroundWorker.RunWorkerAsync();
+				if (Globals.dbg)
+				{
+					Log.WriteToLog("Worker started");
 				}
 			}
-			catch (Exception ex)
-			{
-				ProjectData.SetProjectError(ex);
-				Exception ex2 = ex;
-				Log.WriteToLog("LaunchApp(): " + ex2.Message);
-				ProjectData.ClearProjectError();
-			}
+		}
+		catch (Exception ex)
+		{
+			ProjectData.SetProjectError(ex);
+			Exception ex2 = ex;
+			Log.WriteToLog("LaunchApp(): " + ex2.Message);
+			ProjectData.ClearProjectError();
 		}
 	}
 
 	private void ApplyProfile(string appName)
 	{
 		string value = "";
-		checked
+		try
 		{
-			try
+			if (!ManualStartProfiles.TryGetValue(appName.ToLower(), out value))
 			{
-				if (!ManualStartProfiles.TryGetValue(appName.ToLower(), out value))
+				return;
+			}
+			Thread thread = new Thread(() =>
+			{
+				RunCommand.Run_debug_tool(value);
+			});
+			thread.Start();
+			string value2 = "";
+			if (MyProject.Forms.FrmMain.profileAGPS.TryGetValue(MyProject.Forms.FrmMain.runningApp.ToLower(), out value2))
+			{
+				if (Operators.CompareString(value2, "0", TextCompare: false) == 0)
 				{
-					return;
-				}
-				Thread thread = new Thread(() =>
-				{
-					RunCommand.Run_debug_tool(value);
-				});
-				thread.Start();
-				string value2 = "";
-				if (MyProject.Forms.FrmMain.profileAGPS.TryGetValue(MyProject.Forms.FrmMain.runningApp.ToLower(), out value2))
-				{
-					if (Operators.CompareString(value2, "0", TextCompare: false) == 0)
+					Thread thread2 = new Thread(() =>
 					{
-						Thread thread2 = new Thread(() =>
-						{
-							RunCommand.Run_debug_tool_agps("false");
-						});
-						thread2.Start();
-					}
-					else
-					{
-						Thread thread3 = new Thread(() =>
-						{
-							RunCommand.Run_debug_tool_agps("true");
-						});
-						thread3.Start();
-					}
-				}
-				if (MySettingsProperty.Settings.VoiceConfirmProfile)
-				{
-					Thread thread4 = new Thread(() =>
-					{
-						MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\gamelaunchdetected.wav");
+						RunCommand.Run_debug_tool_agps("false");
 					});
-					thread4.Start();
+					thread2.Start();
 				}
-				if (GetConfig.SetRiftDefault)
+				else
 				{
-					if (MySettingsProperty.Settings.SetRiftAudioDefault == 2)
+					Thread thread3 = new Thread(() =>
 					{
-						Thread thread5 = new Thread(() =>
-						{
-							AudioSwitcher.SetDefaultAudioDeviceOnStart(PlayLaunchDetected: false);
-						});
-						thread5.Start();
-					}
-					if (MySettingsProperty.Settings.SetRiftMicDefault == 2)
-					{
-						Thread thread6 = new Thread(() =>
-						{
-							AudioSwitcher.SetDefaultMicDeviceOnStart();
-						});
-						thread6.Start();
-					}
-				}
-				MyProject.Forms.FrmMain.runningApp = appName;
-				string displayName = OTTDB.GetDisplayName(appName);
-				MyProject.Forms.FrmMain.runningapp_displayname = OTTDB.GetDisplayName(appName);
-				Log.WriteToLog("Manual game launch detected: " + displayName + " (" + appName + ")");
-				Log.WriteToLog(displayName + ": Super Sampling @ " + value);
-				if (Globals.dbg)
-				{
-					Log.WriteToLog(MyProject.Forms.FrmMain.runningApp + ": Super Sampling @ " + value);
-				}
-				FrmMain.fmain.AddToListboxAndScroll("Game launch detected: " + displayName);
-				string value3 = "";
-				if (MyProject.Forms.FrmMain.profileCpuDelay.TryGetValue(MyProject.Forms.FrmMain.runningApp, out value3))
-				{
-					System.Timers.Timer timer = new System.Timers.Timer();
-					timer.AutoReset = false;
-					timer.Interval = Conversions.ToInteger(value3) * 1000;
-					timer.Elapsed += MyProject.Forms.FrmMain.ApplyCpuPrioTick;
-					timer.Start();
-					Log.WriteToLog(MyProject.Forms.FrmMain.runningapp_displayname + ": Applying CPU Priority in " + value3 + " seconds");
-					FrmMain.fmain.AddToListboxAndScroll(MyProject.Forms.FrmMain.runningapp_displayname + ": Applying CPU Priority in " + value3 + " seconds");
-				}
-				string value4 = "";
-				if (MyProject.Forms.FrmMain.profileAswDelay.TryGetValue(MyProject.Forms.FrmMain.runningApp, out value4))
-				{
-					System.Timers.Timer timer2 = new System.Timers.Timer();
-					timer2.AutoReset = false;
-					timer2.Interval = Conversions.ToInteger(value4) * 1000;
-					timer2.Elapsed += MyProject.Forms.FrmMain.ApplyAswTick;
-					timer2.Start();
-					Log.WriteToLog(MyProject.Forms.FrmMain.runningapp_displayname + ": Applying ASW setting in " + value4 + " seconds");
-					FrmMain.fmain.AddToListboxAndScroll(MyProject.Forms.FrmMain.runningapp_displayname + ": Applying ASW setting in " + value4 + " seconds");
-				}
-				string value5 = "";
-				if (MyProject.Forms.FrmMain.profileMirror.TryGetValue(MyProject.Forms.FrmMain.runningApp, out value5) && Operators.CompareString(value5, "1", TextCompare: false) == 0)
-				{
-					System.Timers.Timer timer3 = new System.Timers.Timer();
-					timer3.AutoReset = false;
-					timer3.Interval = 2000.0;
-					timer3.Elapsed += FrmMain.fmain.ApplyMirrorTick;
-					timer3.Start();
+						RunCommand.Run_debug_tool_agps("true");
+					});
+					thread3.Start();
 				}
 			}
-			catch (Exception ex)
+			if (MySettingsProperty.Settings.VoiceConfirmProfile)
 			{
-				ProjectData.SetProjectError(ex);
-				Exception ex2 = ex;
-				Log.WriteToLog("ApplyProfile(): " + ex2.Message);
-				ProjectData.ClearProjectError();
+				Thread thread4 = new Thread(() =>
+				{
+					MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\gamelaunchdetected.wav");
+				});
+				thread4.Start();
 			}
+			if (GetConfig.SetRiftDefault)
+			{
+				if (MySettingsProperty.Settings.SetRiftAudioDefault == 2)
+				{
+					Thread thread5 = new Thread(() =>
+					{
+						AudioSwitcher.SetDefaultAudioDeviceOnStart(PlayLaunchDetected: false);
+					});
+					thread5.Start();
+				}
+				if (MySettingsProperty.Settings.SetRiftMicDefault == 2)
+				{
+					Thread thread6 = new Thread(() =>
+					{
+						AudioSwitcher.SetDefaultMicDeviceOnStart();
+					});
+					thread6.Start();
+				}
+			}
+			MyProject.Forms.FrmMain.runningApp = appName;
+			string displayName = OTTDB.GetDisplayName(appName);
+			MyProject.Forms.FrmMain.runningapp_displayname = OTTDB.GetDisplayName(appName);
+			Log.WriteToLog("Manual game launch detected: " + displayName + " (" + appName + ")");
+			Log.WriteToLog(displayName + ": Super Sampling @ " + value);
+			if (Globals.dbg)
+			{
+				Log.WriteToLog(MyProject.Forms.FrmMain.runningApp + ": Super Sampling @ " + value);
+			}
+			FrmMain.fmain.AddToListboxAndScroll("Game launch detected: " + displayName);
+			string value3 = "";
+			if (MyProject.Forms.FrmMain.profileCpuDelay.TryGetValue(MyProject.Forms.FrmMain.runningApp, out value3))
+			{
+				System.Timers.Timer timer = new System.Timers.Timer();
+				timer.AutoReset = false;
+				timer.Interval = Conversions.ToInteger(value3) * 1000;
+				timer.Elapsed += MyProject.Forms.FrmMain.ApplyCpuPrioTick;
+				timer.Start();
+				Log.WriteToLog(MyProject.Forms.FrmMain.runningapp_displayname + ": Applying CPU Priority in " + value3 + " seconds");
+				FrmMain.fmain.AddToListboxAndScroll(MyProject.Forms.FrmMain.runningapp_displayname + ": Applying CPU Priority in " + value3 + " seconds");
+			}
+			string value4 = "";
+			if (MyProject.Forms.FrmMain.profileAswDelay.TryGetValue(MyProject.Forms.FrmMain.runningApp, out value4))
+			{
+				System.Timers.Timer timer2 = new System.Timers.Timer();
+				timer2.AutoReset = false;
+				timer2.Interval = Conversions.ToInteger(value4) * 1000;
+				timer2.Elapsed += MyProject.Forms.FrmMain.ApplyAswTick;
+				timer2.Start();
+				Log.WriteToLog(MyProject.Forms.FrmMain.runningapp_displayname + ": Applying ASW setting in " + value4 + " seconds");
+				FrmMain.fmain.AddToListboxAndScroll(MyProject.Forms.FrmMain.runningapp_displayname + ": Applying ASW setting in " + value4 + " seconds");
+			}
+			string value5 = "";
+			if (MyProject.Forms.FrmMain.profileMirror.TryGetValue(MyProject.Forms.FrmMain.runningApp, out value5) && Operators.CompareString(value5, "1", TextCompare: false) == 0)
+			{
+				System.Timers.Timer timer3 = new System.Timers.Timer();
+				timer3.AutoReset = false;
+				timer3.Interval = 2000.0;
+				timer3.Elapsed += FrmMain.fmain.ApplyMirrorTick;
+				timer3.Start();
+			}
+		}
+		catch (Exception ex)
+		{
+			ProjectData.SetProjectError(ex);
+			Exception ex2 = ex;
+			Log.WriteToLog("ApplyProfile(): " + ex2.Message);
+			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -2856,45 +2844,42 @@ public class frmLibrary : Form
 
 	private void ListView1_MouseMove(object sender, MouseEventArgs e)
 	{
-		checked
+		try
 		{
-			try
+			if (ShowRemoved3rdPartyAppsToolStripMenuItem.Checked || ShowToolStripMenuItem.Checked || ListView1.Items.Count == 0)
 			{
-				if (ShowRemoved3rdPartyAppsToolStripMenuItem.Checked || ShowToolStripMenuItem.Checked || ListView1.Items.Count == 0)
+				return;
+			}
+			ListViewItem itemAt = ListView1.GetItemAt(e.X, e.Y);
+			foreach (ListViewItem item in ListView1.Items)
+			{
+				if (item != itemAt)
 				{
-					return;
-				}
-				ListViewItem itemAt = ListView1.GetItemAt(e.X, e.Y);
-				foreach (ListViewItem item in ListView1.Items)
-				{
-					if (item != itemAt)
-					{
-						item.Selected = false;
-					}
-				}
-				if (itemAt != null)
-				{
-					itemAt.Selected = true;
-					itemAt.EnsureVisible();
-					ListViewHitTestInfo listViewHitTestInfo = ListView1.HitTest(e.X, e.Y);
-					PicturePlay.Left = ListView1.Left + listViewHitTestInfo.Item.Bounds.Left + 21;
-					PicturePlay.Top = ListView1.Top + listViewHitTestInfo.Item.Bounds.Top + 2;
-					string[] array = Strings.Split(Conversions.ToString(itemAt.Tag), ",");
-					PicturePlay.Image = CreateOverlay(imageListLarge.Images[array[array.Count() - 1]]);
-					PicturePlay.Visible = true;
-					PicturePlay.Select();
-				}
-				else
-				{
-					PicturePlay.Visible = false;
+					item.Selected = false;
 				}
 			}
-			catch (Exception ex)
+			if (itemAt != null)
 			{
-				ProjectData.SetProjectError(ex);
-				Exception ex2 = ex;
-				ProjectData.ClearProjectError();
+				itemAt.Selected = true;
+				itemAt.EnsureVisible();
+				ListViewHitTestInfo listViewHitTestInfo = ListView1.HitTest(e.X, e.Y);
+				PicturePlay.Left = ListView1.Left + listViewHitTestInfo.Item.Bounds.Left + 21;
+				PicturePlay.Top = ListView1.Top + listViewHitTestInfo.Item.Bounds.Top + 2;
+				string[] array = Strings.Split(Conversions.ToString(itemAt.Tag), ",");
+				PicturePlay.Image = CreateOverlay(imageListLarge.Images[array[array.Count() - 1]]);
+				PicturePlay.Visible = true;
+				PicturePlay.Select();
 			}
+			else
+			{
+				PicturePlay.Visible = false;
+			}
+		}
+		catch (Exception ex)
+		{
+			ProjectData.SetProjectError(ex);
+			Exception ex2 = ex;
+			ProjectData.ClearProjectError();
 		}
 	}
 
@@ -2926,31 +2911,28 @@ public class frmLibrary : Form
 	private void ToolStripMenuItem8_Click(object sender, EventArgs e)
 	{
 		string[] array = Strings.Split(Conversions.ToString(ListView1.SelectedItems[0].Tag), ",");
-		checked
+		if (File.Exists(array[2]))
 		{
-			if (File.Exists(array[2]))
+			string text = "";
+			string text2 = "";
+			List<string> list = new List<string>();
+			list = GetAppInfo(array[2], "");
+			int num = list.Count - 1;
+			for (int i = 0; i <= num; i++)
 			{
-				string text = "";
-				string text2 = "";
-				List<string> list = new List<string>();
-				list = GetAppInfo(array[2], "");
-				int num = list.Count - 1;
-				for (int i = 0; i <= num; i++)
-				{
-					text = list[0];
-					text2 = list[1];
-				}
-				MyProject.Forms.frmLaunchOptions.TextBox1.Text = text2;
-				MyProject.Forms.frmLaunchOptions.ShowDialog();
-				if (!MyProject.Forms.frmLaunchOptions.optionsCanceled && ((Operators.CompareString(text, "", TextCompare: false) != 0) & File.Exists(text)))
-				{
-					MyProject.Forms.FrmMain.ManualStart = true;
-					Log.WriteToLog("Launching " + ListView1.SelectedItems[0].Text);
-					Log.WriteToLog(" -> " + text.TrimStart().TrimEnd() + " " + MyProject.Forms.frmLaunchOptions.TextBox1.Text.TrimStart().TrimEnd());
-					ApplyProfile(text.TrimStart().TrimEnd());
-					Process.Start(text, MyProject.Forms.frmLaunchOptions.TextBox1.Text);
-					MyProject.Forms.frmLaunchOptions.Close();
-				}
+				text = list[0];
+				text2 = list[1];
+			}
+			MyProject.Forms.frmLaunchOptions.TextBox1.Text = text2;
+			MyProject.Forms.frmLaunchOptions.ShowDialog();
+			if (!MyProject.Forms.frmLaunchOptions.optionsCanceled && ((Operators.CompareString(text, "", TextCompare: false) != 0) & File.Exists(text)))
+			{
+				MyProject.Forms.FrmMain.ManualStart = true;
+				Log.WriteToLog("Launching " + ListView1.SelectedItems[0].Text);
+				Log.WriteToLog(" -> " + text.TrimStart().TrimEnd() + " " + MyProject.Forms.frmLaunchOptions.TextBox1.Text.TrimStart().TrimEnd());
+				ApplyProfile(text.TrimStart().TrimEnd());
+				Process.Start(text, MyProject.Forms.frmLaunchOptions.TextBox1.Text);
+				MyProject.Forms.frmLaunchOptions.Close();
 			}
 		}
 	}

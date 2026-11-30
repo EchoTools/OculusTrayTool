@@ -550,19 +550,16 @@ public class frmHotKeys : Form
 	private void Button1_Click(object sender, EventArgs e)
 	{
 		string text = "";
-		checked
+		int num = ListView1.Items.Count - 1;
+		for (int i = 0; i <= num; i++)
 		{
-			int num = ListView1.Items.Count - 1;
-			for (int i = 0; i <= num; i++)
-			{
-				text = text + ListView1.Items[i].Text + "," + ListView1.Items[i].SubItems[1].Text + ";";
-			}
-			text = text.TrimEnd(';');
-			MySettingsProperty.Settings.HotKeyCombos = text;
-			MySettingsProperty.Settings.Save();
-			GetConfig.GetHotKeys();
-			Close();
+			text = text + ListView1.Items[i].Text + "," + ListView1.Items[i].SubItems[1].Text + ";";
 		}
+		text = text.TrimEnd(';');
+		MySettingsProperty.Settings.HotKeyCombos = text;
+		MySettingsProperty.Settings.Save();
+		GetConfig.GetHotKeys();
+		Close();
 	}
 
 	private void DeleteHotKeyToolStripMenuItem_Click(object sender, EventArgs e)
@@ -572,25 +569,22 @@ public class frmHotKeys : Form
 
 	private void DeleteHotKey()
 	{
-		checked
+		if (ListView1.SelectedItems.Count > 0)
 		{
-			if (ListView1.SelectedItems.Count > 0)
+			ListView1.Items.RemoveAt(ListView1.SelectedIndices[0]);
+			KeyList.Clear();
+			FunctionList.Clear();
+			string text = "";
+			int num = ListView1.Items.Count - 1;
+			for (int i = 0; i <= num; i++)
 			{
-				ListView1.Items.RemoveAt(ListView1.SelectedIndices[0]);
-				KeyList.Clear();
-				FunctionList.Clear();
-				string text = "";
-				int num = ListView1.Items.Count - 1;
-				for (int i = 0; i <= num; i++)
-				{
-					KeyList.Add(ListView1.Items[i].SubItems[1].Text);
-					FunctionList.Add(ListView1.Items[i].Text);
-					text = text + ListView1.Items[i].Text + "," + ListView1.Items[i].SubItems[1].Text + ";";
-				}
-				text = text.TrimEnd(';');
-				MySettingsProperty.Settings.HotKeyCombos = text;
-				MySettingsProperty.Settings.Save();
+				KeyList.Add(ListView1.Items[i].SubItems[1].Text);
+				FunctionList.Add(ListView1.Items[i].Text);
+				text = text + ListView1.Items[i].Text + "," + ListView1.Items[i].SubItems[1].Text + ";";
 			}
+			text = text.TrimEnd(';');
+			MySettingsProperty.Settings.HotKeyCombos = text;
+			MySettingsProperty.Settings.Save();
 		}
 	}
 

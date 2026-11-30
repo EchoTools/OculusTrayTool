@@ -19,17 +19,14 @@ public class TextProgressBar : ProgressBar
 		Graphics graphics = e.Graphics;
 		ProgressBarRenderer.DrawHorizontalBar(graphics, clientRectangle);
 		clientRectangle.Inflate(-3, -3);
-		checked
+		if (Value > 0)
 		{
-			if (Value > 0)
-			{
-				Rectangle bounds = new Rectangle(clientRectangle.X, clientRectangle.Y, (int)Math.Round((float)Value / (float)Maximum * (float)clientRectangle.Width), clientRectangle.Height);
-				ProgressBarRenderer.DrawHorizontalChunks(graphics, bounds);
-			}
-			using Font font = new Font(FontFamily.GenericSansSerif, 10f);
-			SizeF sizeF = graphics.MeasureString(Message, font);
-			Point point = new Point((int)Math.Round((double)Width / 2.0 - (double)(sizeF.Width / 2f)), (int)Math.Round((double)Height / 2.0 - (double)(sizeF.Height / 2f)));
-			graphics.DrawString(Message, font, Brushes.Black, point);
+			Rectangle bounds = new Rectangle(clientRectangle.X, clientRectangle.Y, (int)Math.Round((float)Value / (float)Maximum * (float)clientRectangle.Width), clientRectangle.Height);
+			ProgressBarRenderer.DrawHorizontalChunks(graphics, bounds);
 		}
+		using Font font = new Font(FontFamily.GenericSansSerif, 10f);
+		SizeF sizeF = graphics.MeasureString(Message, font);
+		Point point = new Point((int)Math.Round((double)Width / 2.0 - (double)(sizeF.Width / 2f)), (int)Math.Round((double)Height / 2.0 - (double)(sizeF.Height / 2f)));
+		graphics.DrawString(Message, font, Brushes.Black, point);
 	}
 }

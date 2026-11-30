@@ -2033,59 +2033,24 @@ public class frmProfiles : Form
 
 	private void LaunchApp()
 	{
-		checked
+		try
 		{
-			try
+			string value = "";
+			string text = "";
+			string text2 = "";
+			if (GetGames.manifesDictionary.TryGetValue(ListView1.SelectedItems[0].Text, out value))
 			{
-				string value = "";
-				string text = "";
-				string text2 = "";
-				if (GetGames.manifesDictionary.TryGetValue(ListView1.SelectedItems[0].Text, out value))
+				if (File.Exists(value))
 				{
-					if (File.Exists(value))
+					List<string> list = new List<string>();
+					list = GetAppInfo(value, "");
+					int num = list.Count - 1;
+					for (int i = 0; i <= num; i++)
 					{
-						List<string> list = new List<string>();
-						list = GetAppInfo(value, "");
-						int num = list.Count - 1;
-						for (int i = 0; i <= num; i++)
-						{
-							text = list[0];
-							text2 = list[1];
-						}
-						if ((Operators.CompareString(text, "", TextCompare: false) != 0) & File.Exists(text))
-						{
-							MyProject.Forms.FrmMain.ManualStart = true;
-							if (!MyProject.Forms.FrmMain.HomeIsRunning)
-							{
-								RunCommand.StartHome();
-							}
-							Thread.Sleep(3000);
-							if (MyProject.Forms.frmLibrary.ManualStartProfiles.ContainsKey(text.ToLower()))
-							{
-								Log.WriteToLog("Applying profile for " + OTTDB.GetDisplayName(text));
-								ApplyProfile(text.TrimStart().TrimEnd());
-							}
-							else
-							{
-								Log.WriteToLog("No profile found for '" + text + "'");
-								FrmMain.fmain.AddToListboxAndScroll("No profile found for '" + text + "'");
-							}
-							if (Operators.CompareString(text2, "", TextCompare: false) != 0)
-							{
-								Log.WriteToLog("Launching " + ListView1.SelectedItems[0].Text + " (" + text.TrimStart().TrimEnd() + text2.TrimStart().TrimEnd() + ")");
-							}
-							else
-							{
-								Log.WriteToLog("Launching " + ListView1.SelectedItems[0].Text + " (" + text.TrimStart().TrimEnd() + ")");
-							}
-							Process.Start(text, text2);
-						}
+						text = list[0];
+						text2 = list[1];
 					}
-				}
-				else
-				{
-					text = TextBox1.Text;
-					if (File.Exists(text))
+					if ((Operators.CompareString(text, "", TextCompare: false) != 0) & File.Exists(text))
 					{
 						MyProject.Forms.FrmMain.ManualStart = true;
 						if (!MyProject.Forms.FrmMain.HomeIsRunning)
@@ -2093,113 +2058,142 @@ public class frmProfiles : Form
 							RunCommand.StartHome();
 						}
 						Thread.Sleep(3000);
-						Log.WriteToLog("Applying profile for " + OTTDB.GetDisplayName(text));
-						ApplyProfile(text.TrimStart().TrimEnd());
-						Log.WriteToLog("Launching " + ListView1.SelectedItems[0].Text);
-						Log.WriteToLog(" -> " + text.TrimStart().TrimEnd());
+						if (MyProject.Forms.frmLibrary.ManualStartProfiles.ContainsKey(text.ToLower()))
+						{
+							Log.WriteToLog("Applying profile for " + OTTDB.GetDisplayName(text));
+							ApplyProfile(text.TrimStart().TrimEnd());
+						}
+						else
+						{
+							Log.WriteToLog("No profile found for '" + text + "'");
+							FrmMain.fmain.AddToListboxAndScroll("No profile found for '" + text + "'");
+						}
+						if (Operators.CompareString(text2, "", TextCompare: false) != 0)
+						{
+							Log.WriteToLog("Launching " + ListView1.SelectedItems[0].Text + " (" + text.TrimStart().TrimEnd() + text2.TrimStart().TrimEnd() + ")");
+						}
+						else
+						{
+							Log.WriteToLog("Launching " + ListView1.SelectedItems[0].Text + " (" + text.TrimStart().TrimEnd() + ")");
+						}
 						Process.Start(text, text2);
 					}
 				}
 			}
-			catch (Exception ex)
+			else
 			{
-				ProjectData.SetProjectError(ex);
-				Exception ex2 = ex;
-				Log.WriteToLog("LaunchApp(): " + ex2.Message);
-				Interaction.MsgBox("Could not launch app: " + ex2.Message);
-				ProjectData.ClearProjectError();
+				text = TextBox1.Text;
+				if (File.Exists(text))
+				{
+					MyProject.Forms.FrmMain.ManualStart = true;
+					if (!MyProject.Forms.FrmMain.HomeIsRunning)
+					{
+						RunCommand.StartHome();
+					}
+					Thread.Sleep(3000);
+					Log.WriteToLog("Applying profile for " + OTTDB.GetDisplayName(text));
+					ApplyProfile(text.TrimStart().TrimEnd());
+					Log.WriteToLog("Launching " + ListView1.SelectedItems[0].Text);
+					Log.WriteToLog(" -> " + text.TrimStart().TrimEnd());
+					Process.Start(text, text2);
+				}
 			}
-			if (Globals.dbg)
-			{
-				Log.WriteToLog("Adding backgroundworker AppWatchWorker");
-			}
-			BackgroundWorker backgroundWorker = new BackgroundWorker();
-			backgroundWorker.DoWork += MyProject.Forms.FrmMain.AppWork;
-			backgroundWorker.RunWorkerAsync();
-			if (Globals.dbg)
-			{
-				Log.WriteToLog("Worker started");
-			}
+		}
+		catch (Exception ex)
+		{
+			ProjectData.SetProjectError(ex);
+			Exception ex2 = ex;
+			Log.WriteToLog("LaunchApp(): " + ex2.Message);
+			Interaction.MsgBox("Could not launch app: " + ex2.Message);
+			ProjectData.ClearProjectError();
+		}
+		if (Globals.dbg)
+		{
+			Log.WriteToLog("Adding backgroundworker AppWatchWorker");
+		}
+		BackgroundWorker backgroundWorker = new BackgroundWorker();
+		backgroundWorker.DoWork += MyProject.Forms.FrmMain.AppWork;
+		backgroundWorker.RunWorkerAsync();
+		if (Globals.dbg)
+		{
+			Log.WriteToLog("Worker started");
 		}
 	}
 
 	private void ApplyProfile(string appName)
 	{
 		string value = "";
-		checked
+		if (MyProject.Forms.frmLibrary.ManualStartProfiles.TryGetValue(appName.ToLower(), out value))
 		{
-			if (MyProject.Forms.frmLibrary.ManualStartProfiles.TryGetValue(appName.ToLower(), out value))
+			Thread thread = new Thread(() =>
 			{
-				Thread thread = new Thread(() =>
+				RunCommand.Run_debug_tool(value);
+			});
+			thread.Start();
+			string value2 = "";
+			if (MyProject.Forms.FrmMain.profileAGPS.TryGetValue(appName.ToLower(), out value2))
+			{
+				if (Operators.CompareString(value2, "0", TextCompare: false) == 0)
 				{
-					RunCommand.Run_debug_tool(value);
-				});
-				thread.Start();
-				string value2 = "";
-				if (MyProject.Forms.FrmMain.profileAGPS.TryGetValue(appName.ToLower(), out value2))
-				{
-					if (Operators.CompareString(value2, "0", TextCompare: false) == 0)
+					Thread thread2 = new Thread(() =>
 					{
-						Thread thread2 = new Thread(() =>
-						{
-							RunCommand.Run_debug_tool_agps("false");
-						});
-						thread2.Start();
-					}
-					else
-					{
-						Thread thread3 = new Thread(() =>
-						{
-							RunCommand.Run_debug_tool_agps("true");
-						});
-						thread3.Start();
-					}
-				}
-				if (MySettingsProperty.Settings.VoiceConfirmProfile)
-				{
-					Thread thread4 = new Thread(() =>
-					{
-						MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\gamelaunchdetected.wav");
+						RunCommand.Run_debug_tool_agps("false");
 					});
-					thread4.Start();
+					thread2.Start();
 				}
-				MyProject.Forms.FrmMain.runningApp = appName;
-				string displayName = OTTDB.GetDisplayName(appName);
-				MyProject.Forms.FrmMain.runningapp_displayname = OTTDB.GetDisplayName(appName);
-				Log.WriteToLog("Manual game launch detected: " + displayName + " (" + appName + ")");
-				Log.WriteToLog(displayName + ": Super Sampling @ " + value);
-				if (Globals.dbg)
+				else
 				{
-					Log.WriteToLog(MyProject.Forms.FrmMain.runningApp + ": Super Sampling @ " + value);
-				}
-				FrmMain.fmain.AddToListboxAndScroll(displayName + ": Super Sampling @ " + value);
-				string value3 = "";
-				if (MyProject.Forms.FrmMain.profileAswDelay.TryGetValue(MyProject.Forms.FrmMain.runningApp, out value3))
-				{
-					System.Timers.Timer timer = new System.Timers.Timer();
-					timer.AutoReset = false;
-					timer.Interval = Conversions.ToInteger(value3) * 1000;
-					timer.Elapsed += MyProject.Forms.FrmMain.ApplyAswTick;
-					timer.Start();
-					Log.WriteToLog(MyProject.Forms.FrmMain.runningapp_displayname + ": Applying ASW setting in " + value3 + " seconds");
-					FrmMain.fmain.AddToListboxAndScroll(MyProject.Forms.FrmMain.runningapp_displayname + ": Applying ASW setting in " + value3 + " seconds");
-				}
-				string value4 = "";
-				if (MyProject.Forms.FrmMain.profileCpuDelay.TryGetValue(MyProject.Forms.FrmMain.runningApp, out value4))
-				{
-					System.Timers.Timer timer2 = new System.Timers.Timer();
-					timer2.AutoReset = false;
-					timer2.Interval = Conversions.ToInteger(value4) * 1000;
-					timer2.Elapsed += MyProject.Forms.FrmMain.ApplyCpuPrioTick;
-					timer2.Start();
-					Log.WriteToLog(MyProject.Forms.FrmMain.runningapp_displayname + ": Applying CPU Priority in " + value4 + " seconds");
-					FrmMain.fmain.AddToListboxAndScroll(MyProject.Forms.FrmMain.runningapp_displayname + ": Applying CPU Priority in " + value4 + " seconds");
+					Thread thread3 = new Thread(() =>
+					{
+						RunCommand.Run_debug_tool_agps("true");
+					});
+					thread3.Start();
 				}
 			}
-			else
+			if (MySettingsProperty.Settings.VoiceConfirmProfile)
 			{
-				Log.WriteToLog("No profile found for '" + appName + "'");
+				Thread thread4 = new Thread(() =>
+				{
+					MyProject.Computer.Audio.Play(Application.StartupPath + "\\Sounds\\gamelaunchdetected.wav");
+				});
+				thread4.Start();
 			}
+			MyProject.Forms.FrmMain.runningApp = appName;
+			string displayName = OTTDB.GetDisplayName(appName);
+			MyProject.Forms.FrmMain.runningapp_displayname = OTTDB.GetDisplayName(appName);
+			Log.WriteToLog("Manual game launch detected: " + displayName + " (" + appName + ")");
+			Log.WriteToLog(displayName + ": Super Sampling @ " + value);
+			if (Globals.dbg)
+			{
+				Log.WriteToLog(MyProject.Forms.FrmMain.runningApp + ": Super Sampling @ " + value);
+			}
+			FrmMain.fmain.AddToListboxAndScroll(displayName + ": Super Sampling @ " + value);
+			string value3 = "";
+			if (MyProject.Forms.FrmMain.profileAswDelay.TryGetValue(MyProject.Forms.FrmMain.runningApp, out value3))
+			{
+				System.Timers.Timer timer = new System.Timers.Timer();
+				timer.AutoReset = false;
+				timer.Interval = Conversions.ToInteger(value3) * 1000;
+				timer.Elapsed += MyProject.Forms.FrmMain.ApplyAswTick;
+				timer.Start();
+				Log.WriteToLog(MyProject.Forms.FrmMain.runningapp_displayname + ": Applying ASW setting in " + value3 + " seconds");
+				FrmMain.fmain.AddToListboxAndScroll(MyProject.Forms.FrmMain.runningapp_displayname + ": Applying ASW setting in " + value3 + " seconds");
+			}
+			string value4 = "";
+			if (MyProject.Forms.FrmMain.profileCpuDelay.TryGetValue(MyProject.Forms.FrmMain.runningApp, out value4))
+			{
+				System.Timers.Timer timer2 = new System.Timers.Timer();
+				timer2.AutoReset = false;
+				timer2.Interval = Conversions.ToInteger(value4) * 1000;
+				timer2.Elapsed += MyProject.Forms.FrmMain.ApplyCpuPrioTick;
+				timer2.Start();
+				Log.WriteToLog(MyProject.Forms.FrmMain.runningapp_displayname + ": Applying CPU Priority in " + value4 + " seconds");
+				FrmMain.fmain.AddToListboxAndScroll(MyProject.Forms.FrmMain.runningapp_displayname + ": Applying CPU Priority in " + value4 + " seconds");
+			}
+		}
+		else
+		{
+			Log.WriteToLog("No profile found for '" + appName + "'");
 		}
 	}
 
@@ -2234,66 +2228,29 @@ public class frmProfiles : Form
 		string value = "";
 		string text = "";
 		string text2 = "";
-		checked
+		if (GetGames.manifesDictionary.TryGetValue(ListView1.SelectedItems[0].Text, out value))
 		{
-			if (GetGames.manifesDictionary.TryGetValue(ListView1.SelectedItems[0].Text, out value))
+			if (File.Exists(value))
 			{
-				if (File.Exists(value))
+				List<string> list = new List<string>();
+				list = GetAppInfo(value, "");
+				int num = list.Count - 1;
+				for (int i = 0; i <= num; i++)
 				{
-					List<string> list = new List<string>();
-					list = GetAppInfo(value, "");
-					int num = list.Count - 1;
-					for (int i = 0; i <= num; i++)
-					{
-						text = list[0];
-						text2 = list[1];
-					}
-					MyProject.Forms.frmLaunchOptions.TextBox1.Text = text2;
-					MyProject.Forms.frmLaunchOptions.ShowDialog();
-					if (MyProject.Forms.frmLaunchOptions.optionsCanceled)
-					{
-						return;
-					}
-					if (Operators.CompareString(MyProject.Forms.frmLaunchOptions.TextBox1.Text, "", TextCompare: false) != 0)
-					{
-						text2 = text2 + " " + MyProject.Forms.frmLaunchOptions.TextBox1.Text;
-					}
-					if ((Operators.CompareString(text, "", TextCompare: false) != 0) & File.Exists(text))
-					{
-						MyProject.Forms.FrmMain.ManualStart = true;
-						if (!MyProject.Forms.FrmMain.HomeIsRunning)
-						{
-							RunCommand.StartHome();
-						}
-						Thread.Sleep(3000);
-						if (MyProject.Forms.frmLibrary.ManualStartProfiles.ContainsKey(text.ToLower()))
-						{
-							Log.WriteToLog("Applying profile for " + OTTDB.GetDisplayName(text));
-							FrmMain.fmain.AddToListboxAndScroll("Applying profile for " + OTTDB.GetDisplayName(text));
-							ApplyProfile(text.TrimStart().TrimEnd());
-						}
-						else
-						{
-							Log.WriteToLog("No profile found for '" + text + "'");
-							FrmMain.fmain.AddToListboxAndScroll("No profile found for '" + text + "'");
-						}
-						FrmMain.fmain.AddToListboxAndScroll("Launching " + ListView1.SelectedItems[0].Text + " with params '" + text2.TrimStart().TrimEnd() + "'");
-						if (Operators.CompareString(text2, "", TextCompare: false) != 0)
-						{
-							Log.WriteToLog("Launching " + ListView1.SelectedItems[0].Text + " (" + text.TrimStart().TrimEnd() + text2.TrimStart().TrimEnd() + ")");
-						}
-						else
-						{
-							Log.WriteToLog("Launching " + ListView1.SelectedItems[0].Text + " (" + text.TrimStart().TrimEnd() + ")");
-						}
-						Process.Start(text, text2);
-					}
+					text = list[0];
+					text2 = list[1];
 				}
-			}
-			else
-			{
-				text = TextBox1.Text;
-				if (File.Exists(text))
+				MyProject.Forms.frmLaunchOptions.TextBox1.Text = text2;
+				MyProject.Forms.frmLaunchOptions.ShowDialog();
+				if (MyProject.Forms.frmLaunchOptions.optionsCanceled)
+				{
+					return;
+				}
+				if (Operators.CompareString(MyProject.Forms.frmLaunchOptions.TextBox1.Text, "", TextCompare: false) != 0)
+				{
+					text2 = text2 + " " + MyProject.Forms.frmLaunchOptions.TextBox1.Text;
+				}
+				if ((Operators.CompareString(text, "", TextCompare: false) != 0) & File.Exists(text))
 				{
 					MyProject.Forms.FrmMain.ManualStart = true;
 					if (!MyProject.Forms.FrmMain.HomeIsRunning)
@@ -2301,24 +2258,58 @@ public class frmProfiles : Form
 						RunCommand.StartHome();
 					}
 					Thread.Sleep(3000);
-					Log.WriteToLog("Applying profile for " + OTTDB.GetDisplayName(text));
-					ApplyProfile(text.TrimStart().TrimEnd());
-					Log.WriteToLog("Launching " + ListView1.SelectedItems[0].Text);
-					Log.WriteToLog(" -> " + text.TrimStart().TrimEnd());
+					if (MyProject.Forms.frmLibrary.ManualStartProfiles.ContainsKey(text.ToLower()))
+					{
+						Log.WriteToLog("Applying profile for " + OTTDB.GetDisplayName(text));
+						FrmMain.fmain.AddToListboxAndScroll("Applying profile for " + OTTDB.GetDisplayName(text));
+						ApplyProfile(text.TrimStart().TrimEnd());
+					}
+					else
+					{
+						Log.WriteToLog("No profile found for '" + text + "'");
+						FrmMain.fmain.AddToListboxAndScroll("No profile found for '" + text + "'");
+					}
+					FrmMain.fmain.AddToListboxAndScroll("Launching " + ListView1.SelectedItems[0].Text + " with params '" + text2.TrimStart().TrimEnd() + "'");
+					if (Operators.CompareString(text2, "", TextCompare: false) != 0)
+					{
+						Log.WriteToLog("Launching " + ListView1.SelectedItems[0].Text + " (" + text.TrimStart().TrimEnd() + text2.TrimStart().TrimEnd() + ")");
+					}
+					else
+					{
+						Log.WriteToLog("Launching " + ListView1.SelectedItems[0].Text + " (" + text.TrimStart().TrimEnd() + ")");
+					}
 					Process.Start(text, text2);
 				}
 			}
-			if (Globals.dbg)
+		}
+		else
+		{
+			text = TextBox1.Text;
+			if (File.Exists(text))
 			{
-				Log.WriteToLog("Adding backgroundworker AppWatchWorker");
+				MyProject.Forms.FrmMain.ManualStart = true;
+				if (!MyProject.Forms.FrmMain.HomeIsRunning)
+				{
+					RunCommand.StartHome();
+				}
+				Thread.Sleep(3000);
+				Log.WriteToLog("Applying profile for " + OTTDB.GetDisplayName(text));
+				ApplyProfile(text.TrimStart().TrimEnd());
+				Log.WriteToLog("Launching " + ListView1.SelectedItems[0].Text);
+				Log.WriteToLog(" -> " + text.TrimStart().TrimEnd());
+				Process.Start(text, text2);
 			}
-			BackgroundWorker backgroundWorker = new BackgroundWorker();
-			backgroundWorker.DoWork += MyProject.Forms.FrmMain.AppWork;
-			backgroundWorker.RunWorkerAsync();
-			if (Globals.dbg)
-			{
-				Log.WriteToLog("Worker started");
-			}
+		}
+		if (Globals.dbg)
+		{
+			Log.WriteToLog("Adding backgroundworker AppWatchWorker");
+		}
+		BackgroundWorker backgroundWorker = new BackgroundWorker();
+		backgroundWorker.DoWork += MyProject.Forms.FrmMain.AppWork;
+		backgroundWorker.RunWorkerAsync();
+		if (Globals.dbg)
+		{
+			Log.WriteToLog("Worker started");
 		}
 	}
 

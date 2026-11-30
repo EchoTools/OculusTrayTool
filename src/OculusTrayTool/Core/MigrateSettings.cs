@@ -396,54 +396,51 @@ internal sealed class MigrateSettings
 
 	public static void GetOldProfiles()
 	{
-		checked
+		try
 		{
-			try
+			if (Globals.dbg)
 			{
-				if (Globals.dbg)
+				Log.WriteToMigrateLog("Entering GetOldProfiles");
+			}
+			MyProject.Forms.FrmMain.profileList.Clear();
+			MyProject.Forms.FrmMain.profileNames.Clear();
+			MyProject.Forms.FrmMain.profileASWList.Clear();
+			MyProject.Forms.FrmMain.profileDisplayNames.Clear();
+			MyProject.Forms.FrmMain.profilePriorityList.Clear();
+			GetConfig.numprofiles = 0;
+			Log.WriteToMigrateLog("Getting old profiles");
+			Log.WriteToLog("Getting old profiles");
+			XmlDocument xmlDocument = new XmlDocument();
+			xmlDocument.Load(Application.StartupPath + "\\config.xml");
+			XmlNodeList xmlNodeList = xmlDocument.SelectNodes("/Config/Profiles");
+			foreach (XmlElement item in xmlNodeList)
+			{
+				foreach (XmlNode childNode in item.ChildNodes)
 				{
-					Log.WriteToMigrateLog("Entering GetOldProfiles");
-				}
-				MyProject.Forms.FrmMain.profileList.Clear();
-				MyProject.Forms.FrmMain.profileNames.Clear();
-				MyProject.Forms.FrmMain.profileASWList.Clear();
-				MyProject.Forms.FrmMain.profileDisplayNames.Clear();
-				MyProject.Forms.FrmMain.profilePriorityList.Clear();
-				GetConfig.numprofiles = 0;
-				Log.WriteToMigrateLog("Getting old profiles");
-				Log.WriteToLog("Getting old profiles");
-				XmlDocument xmlDocument = new XmlDocument();
-				xmlDocument.Load(Application.StartupPath + "\\config.xml");
-				XmlNodeList xmlNodeList = xmlDocument.SelectNodes("/Config/Profiles");
-				foreach (XmlElement item in xmlNodeList)
-				{
-					foreach (XmlNode childNode in item.ChildNodes)
-					{
-						GetConfig.numprofiles++;
-						XmlNode xmlNode2 = childNode.SelectSingleNode("name");
-						XmlNode xmlNode3 = childNode.SelectSingleNode("PPDP");
-						XmlNode xmlNode4 = childNode.SelectSingleNode("ASW");
-						XmlNode xmlNode5 = childNode.SelectSingleNode("Priority");
-						XmlNode xmlNode6 = childNode.SelectSingleNode("displayname");
-						oldProfiles.Add(xmlNode2.InnerText + ".exe", xmlNode3.InnerText + "," + xmlNode4.InnerText + "," + xmlNode5.InnerText);
-						Log.WriteToMigrateLog("Found profile: " + xmlNode2.InnerText + ".exe," + xmlNode3.InnerText + "," + xmlNode4.InnerText + "," + xmlNode5.InnerText);
-					}
+					GetConfig.numprofiles++;
+					XmlNode xmlNode2 = childNode.SelectSingleNode("name");
+					XmlNode xmlNode3 = childNode.SelectSingleNode("PPDP");
+					XmlNode xmlNode4 = childNode.SelectSingleNode("ASW");
+					XmlNode xmlNode5 = childNode.SelectSingleNode("Priority");
+					XmlNode xmlNode6 = childNode.SelectSingleNode("displayname");
+					oldProfiles.Add(xmlNode2.InnerText + ".exe", xmlNode3.InnerText + "," + xmlNode4.InnerText + "," + xmlNode5.InnerText);
+					Log.WriteToMigrateLog("Found profile: " + xmlNode2.InnerText + ".exe," + xmlNode3.InnerText + "," + xmlNode4.InnerText + "," + xmlNode5.InnerText);
 				}
 			}
-			catch (Exception ex)
-			{
-				ProjectData.SetProjectError(ex);
-				Exception ex2 = ex;
-				FrmMain.fmain.AddToListboxAndScroll("Error: GetOldProfiles: " + ex2.Message);
-				MyProject.Forms.FrmMain.hasError = true;
-				StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
-				Log.WriteToLog("GetOldProfiles: " + ex2.ToString() + stackTrace.ToString());
-				Log.WriteToMigrateLog("GetOldProfiles: " + ex2.ToString() + stackTrace.ToString());
-				ProjectData.ClearProjectError();
-			}
-			finally
-			{
-			}
+		}
+		catch (Exception ex)
+		{
+			ProjectData.SetProjectError(ex);
+			Exception ex2 = ex;
+			FrmMain.fmain.AddToListboxAndScroll("Error: GetOldProfiles: " + ex2.Message);
+			MyProject.Forms.FrmMain.hasError = true;
+			StackTrace stackTrace = new StackTrace(ex2, fNeedFileInfo: true);
+			Log.WriteToLog("GetOldProfiles: " + ex2.ToString() + stackTrace.ToString());
+			Log.WriteToMigrateLog("GetOldProfiles: " + ex2.ToString() + stackTrace.ToString());
+			ProjectData.ClearProjectError();
+		}
+		finally
+		{
 		}
 	}
 
@@ -725,16 +722,13 @@ internal sealed class MigrateSettings
 	{
 		byte[] array = new byte[2048];
 		long num = 0L;
-		checked
+		using MemoryStream memoryStream = new MemoryStream();
+		long target = default;
+		for (; InlineAssignHelper(ref target, reader.GetBytes(0, num, array, 0, array.Length)) > 0; num += target)
 		{
-			using MemoryStream memoryStream = new MemoryStream();
-			long target = default;
-			for (; InlineAssignHelper(ref target, reader.GetBytes(0, num, array, 0, array.Length)) > 0; num += target)
-			{
-				memoryStream.Write(array, 0, (int)target);
-			}
-			return memoryStream.ToArray();
+			memoryStream.Write(array, 0, (int)target);
 		}
+		return memoryStream.ToArray();
 	}
 
 	private static T InlineAssignHelper<T>(ref T target, T value)

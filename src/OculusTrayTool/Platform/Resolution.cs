@@ -52,35 +52,32 @@ internal class Resolution
 	public static bool ChangeDisplaySettings(int width, int height)
 	{
 		_oldDevmode = default;
-		checked
+		_oldDevmode.dmSize = (ushort)Marshal.SizeOf(_oldDevmode);
+		EnumDisplaySettings(null, -1, ref _oldDevmode);
+		Devmode lpDevMode = _oldDevmode;
+		lpDevMode.dmPelsWidth = (uint)width;
+		lpDevMode.dmPelsHeight = (uint)height;
+		int num = ChangeDisplaySettings(ref lpDevMode, 1u);
+		ResChanged = false;
+		switch (num)
 		{
-			_oldDevmode.dmSize = (ushort)Marshal.SizeOf(_oldDevmode);
-			EnumDisplaySettings(null, -1, ref _oldDevmode);
-			Devmode lpDevMode = _oldDevmode;
-			lpDevMode.dmPelsWidth = (uint)width;
-			lpDevMode.dmPelsHeight = (uint)height;
-			int num = ChangeDisplaySettings(ref lpDevMode, 1u);
-			ResChanged = false;
-			switch (num)
-			{
-			case 0:
-				ResChanged = true;
-				FrmMain.fmain.AddToListboxAndScroll("Resolution change successful");
-				Log.WriteToLog("Resolution change successful");
-				return true;
-			case -2:
-				FrmMain.fmain.AddToListboxAndScroll("Could not change desktop resolution: Mode not supported");
-				Log.WriteToLog("Could not change desktop resolution: Mode not supported");
-				return false;
-			case 1:
-				FrmMain.fmain.AddToListboxAndScroll("Could not change desktop resolution: Restart required");
-				Log.WriteToLog("Could not change desktop resolution: Restart required");
-				return false;
-			default:
-				FrmMain.fmain.AddToListboxAndScroll("Could not change desktop resolution: Error code = " + Conversions.ToString(num));
-				Log.WriteToLog("Could not change desktop resolution: Error code = " + Conversions.ToString(num));
-				return false;
-			}
+		case 0:
+			ResChanged = true;
+			FrmMain.fmain.AddToListboxAndScroll("Resolution change successful");
+			Log.WriteToLog("Resolution change successful");
+			return true;
+		case -2:
+			FrmMain.fmain.AddToListboxAndScroll("Could not change desktop resolution: Mode not supported");
+			Log.WriteToLog("Could not change desktop resolution: Mode not supported");
+			return false;
+		case 1:
+			FrmMain.fmain.AddToListboxAndScroll("Could not change desktop resolution: Restart required");
+			Log.WriteToLog("Could not change desktop resolution: Restart required");
+			return false;
+		default:
+			FrmMain.fmain.AddToListboxAndScroll("Could not change desktop resolution: Error code = " + Conversions.ToString(num));
+			Log.WriteToLog("Could not change desktop resolution: Error code = " + Conversions.ToString(num));
+			return false;
 		}
 	}
 
