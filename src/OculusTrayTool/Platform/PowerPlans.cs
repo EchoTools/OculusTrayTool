@@ -185,7 +185,7 @@ internal sealed class PowerPlans
 			}
 			Log.WriteToLog("Changing active Power Plan to " + name + "...");
 			FrmMain.fmain.PowerPlanTimer.Stop();
-			ManagementObject managementObject = (ManagementObject)new ManagementObjectSearcher("root\\cimv2\\power", "SELECT * FROM Win32_PowerPlan WHERE  ElementName = '" + name + "'").Get().Cast<object>().ElementAtOrDefault(0);
+			ManagementObject managementObject = (ManagementObject)new ManagementObjectSearcher("root\\cimv2\\power", "SELECT * FROM Win32_PowerPlan WHERE  ElementName = '" + name.Replace("\\", "\\\\").Replace("'", "\\'") + "'").Get().Cast<object>().ElementAtOrDefault(0);
 			try
 			{
 				managementObject.InvokeMethod("Activate", null, null);
