@@ -5,7 +5,6 @@ using System.IO;
 using System.Text;
 using System.Text.RegularExpressions;
 using Newtonsoft.Json.Linq;
-using OculusTrayTool.My;
 
 namespace OculusTrayTool;
 
@@ -24,16 +23,15 @@ internal static class DriverWarning
 
 	private static readonly Regex HiddenCondition = new Regex(@"if\(!1&&([\w$]+)\.graphicsDriverKnownI\)");
 
-	private static string ArchivePath => MyProject.Forms.FrmMain.OculusPath + "Support\\oculus-client\\resources\\app.asar";
-
-	public static State GetState()
+	public static State GetState(string oculusPath)
 	{
-		return GetState(ArchivePath);
+		return GetArchiveState(ArchivePath(oculusPath));
 	}
 
-	public static void SetHidden(bool hidden)
+	public static void SetHidden(string oculusPath, bool hidden)
 	{
-		if (GetState() == (hidden ? State.Hidden : State.Shown))
+		string archivePath = ArchivePath(oculusPath);
+		if (GetArchiveState(archivePath) == (hidden ? State.Hidden : State.Shown))
 		{
 			return;
 		}
@@ -52,22 +50,22 @@ internal static class DriverWarning
 				}
 			}
 		}
-		SetHidden(ArchivePath, hidden);
+		SetArchiveHidden(archivePath, hidden);
 		if (clients.Length > 0)
 		{
-			Process.Start(new ProcessStartInfo(MyProject.Forms.FrmMain.OculusPath + "Support\\oculus-client\\OculusClient.exe")
+			Process.Start(new ProcessStartInfo(oculusPath + "Support\\oculus-client\\OculusClient.exe")
 			{
 				UseShellExecute = true
 			});
 		}
 	}
 
-	internal static State GetState(string archivePath)
+	internal static State GetArchiveState(string archivePath)
 	{
 		return Find(archivePath, out _, out _);
 	}
 
-	internal static void SetHidden(string archivePath, bool hidden)
+	internal static void SetArchiveHidden(string archivePath, bool hidden)
 	{
 		State state = Find(archivePath, out long offset, out string identifier);
 		if (state == State.Unavailable)
@@ -88,6 +86,11 @@ internal static class DriverWarning
 		{
 			throw new InvalidDataException("The Meta Horizon app didn't change as expected.");
 		}
+	}
+
+	private static string ArchivePath(string oculusPath)
+	{
+		return oculusPath + "Support\\oculus-client\\resources\\app.asar";
 	}
 
 	private static State Find(string archivePath, out long offset, out string identifier)
