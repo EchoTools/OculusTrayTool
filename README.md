@@ -42,6 +42,15 @@ The runnable app is written to `src\OculusTrayTool\bin\Release\net48\`, with eve
 
 `dotnet build` isn't supported: the forms' embedded images need the .NET Framework resource generator
 
+## Releasing
+
+1. Set the new version in `src/OculusTrayTool/Properties/AssemblyInfo.cs` (`AssemblyVersion`, `AssemblyFileVersion` and `AssemblyInformationalVersion`) and commit it.
+2. Push a tag named `v` plus that version, for example `v0.88.0`.
+3. GitHub Actions builds the app and creates a draft release with `OculusTrayTool-0.88.0.zip` attached. Write the release notes and publish it; the in-app updater only sees published releases.
+
+The build fails if the tag doesn't match the version, because the updater compares the two.
+
+To make the zip yourself, build in Release and run `.\scripts\package.ps1`; the zip is written to `artifacts\`.
 
 ## Credits
 
