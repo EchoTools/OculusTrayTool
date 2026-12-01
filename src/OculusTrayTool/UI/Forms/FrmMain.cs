@@ -344,6 +344,11 @@ public class FrmMain : Form
 	[AccessedThroughProperty("CheckSpoofCPU")]
 	private CheckBox _CheckSpoofCPU;
 
+	[AccessedThroughProperty("CheckHideDriverWarning")]
+	private CheckBox _CheckHideDriverWarning;
+
+	private bool settingDriverWarningCheckBox;
+
 	[AccessedThroughProperty("ToolStripStartOVR")]
 	private ToolStripMenuItem _ToolStripStartOVR;
 
@@ -700,17 +705,6 @@ public class FrmMain : Form
 
 	[AccessedThroughProperty("ComboBox7")]
 	private ComboBox _ComboBox7;
-
-	[AccessedThroughProperty("LabelDriverWarning")]
-	private Label _LabelDriverWarning;
-
-	[AccessedThroughProperty("BtnDriverWarning")]
-	private Button _BtnDriverWarning;
-
-	[AccessedThroughProperty("PictureBoxDriverWarning")]
-	private PictureBox _PictureBoxDriverWarning;
-
-	private DriverWarning.State driverWarningState;
 
 	[AccessedThroughProperty("Label34")]
 	private Label _Label34;
@@ -3537,53 +3531,27 @@ public class FrmMain : Form
 		}
 	}
 
-	internal virtual Label LabelDriverWarning
+	internal virtual CheckBox CheckHideDriverWarning
 	{
 		get
 		{
-			return _LabelDriverWarning;
+			return _CheckHideDriverWarning;
 		}
 		[MethodImpl(MethodImplOptions.Synchronized)]
 		set
 		{
-			_LabelDriverWarning = value;
-		}
-	}
-
-	internal virtual Button BtnDriverWarning
-	{
-		get
-		{
-			return _BtnDriverWarning;
-		}
-		[MethodImpl(MethodImplOptions.Synchronized)]
-		set
-		{
-			EventHandler value2 = BtnDriverWarning_Click;
-			Button button = _BtnDriverWarning;
-			if (button != null)
+			EventHandler value2 = CheckHideDriverWarning_CheckedChanged;
+			CheckBox checkBox = _CheckHideDriverWarning;
+			if (checkBox != null)
 			{
-				button.Click -= value2;
+				checkBox.CheckedChanged -= value2;
 			}
-			_BtnDriverWarning = value;
-			button = _BtnDriverWarning;
-			if (button != null)
+			_CheckHideDriverWarning = value;
+			checkBox = _CheckHideDriverWarning;
+			if (checkBox != null)
 			{
-				button.Click += value2;
+				checkBox.CheckedChanged += value2;
 			}
-		}
-	}
-
-	internal virtual PictureBox PictureBoxDriverWarning
-	{
-		get
-		{
-			return _PictureBoxDriverWarning;
-		}
-		[MethodImpl(MethodImplOptions.Synchronized)]
-		set
-		{
-			_PictureBoxDriverWarning = value;
 		}
 	}
 
@@ -4437,7 +4405,7 @@ public class FrmMain : Form
 			}
 			OTTDB.GetLinkPresetNames();
 			GetOculusLinkValues();
-			UpdateDriverWarningButton();
+			UpdateDriverWarningCheckBox();
 			CheckWarnings();
 			AddToListboxAndScroll(Conversions.ToString(AllAppsList.Count) + " apps are being monitored");
 			AddToListboxAndScroll(Conversions.ToString(ignoredApps.Count) + " apps are being ignored");
@@ -9470,7 +9438,7 @@ public class FrmMain : Form
 		GetOculusLinkValues();
 	}
 
-	public void UpdateDriverWarningButton()
+	public void UpdateDriverWarningCheckBox()
 	{
 		Thread thread = new Thread(() =>
 		{
@@ -9481,15 +9449,16 @@ public class FrmMain : Form
 			}
 			catch (Exception ex)
 			{
-				Log.WriteToLog("UpdateDriverWarningButton: " + ex.Message);
+				Log.WriteToLog("UpdateDriverWarningCheckBox: " + ex.Message);
 			}
 			if (IsHandleCreated && !IsDisposed)
 			{
 				BeginInvoke(new Action(() =>
 				{
-					driverWarningState = state;
-					BtnDriverWarning.Text = (state == DriverWarning.State.Hidden) ? "Show" : "Hide";
-					BtnDriverWarning.Enabled = state != DriverWarning.State.Unavailable;
+					settingDriverWarningCheckBox = true;
+					CheckHideDriverWarning.Checked = state == DriverWarning.State.Hidden;
+					CheckHideDriverWarning.Enabled = state != DriverWarning.State.Unavailable;
+					settingDriverWarningCheckBox = false;
 				}));
 			}
 		});
@@ -9497,15 +9466,22 @@ public class FrmMain : Form
 		thread.Start();
 	}
 
-	private void BtnDriverWarning_Click(object sender, EventArgs e)
+	private void CheckHideDriverWarning_CheckedChanged(object sender, EventArgs e)
 	{
-		bool hide = driverWarningState == DriverWarning.State.Shown;
-		string question = hide ? "This hides the Meta Horizon app's warning that your NVIDIA driver has a known bug which makes Link freeze. It only hides the message; if Link does freeze, roll back your driver.\r\n\r\nThe Meta Horizon app will be restarted if it's open. Continue?" : "This shows the Meta Horizon app's NVIDIA driver warning again.\r\n\r\nThe Meta Horizon app will be restarted if it's open. Continue?";
-		if (Interaction.MsgBox(question, MsgBoxStyle.YesNo | MsgBoxStyle.Question) != MsgBoxResult.Yes)
+		if (settingDriverWarningCheckBox)
 		{
 			return;
 		}
-		BtnDriverWarning.Enabled = false;
+		bool hide = CheckHideDriverWarning.Checked;
+		string question = hide ? "This hides the Meta Horizon app's warning that your NVIDIA driver has a known bug which makes Link freeze. It only hides the message; if Link does freeze, roll back your driver.\r\n\r\nThe Meta Horizon app will be restarted if it's open. Continue?" : "This shows the Meta Horizon app's NVIDIA driver warning again.\r\n\r\nThe Meta Horizon app will be restarted if it's open. Continue?";
+		if (Interaction.MsgBox(question, MsgBoxStyle.YesNo | MsgBoxStyle.Question) != MsgBoxResult.Yes)
+		{
+			settingDriverWarningCheckBox = true;
+			CheckHideDriverWarning.Checked = !hide;
+			settingDriverWarningCheckBox = false;
+			return;
+		}
+		CheckHideDriverWarning.Enabled = false;
 		Thread thread = new Thread(() =>
 		{
 			try
@@ -9515,10 +9491,10 @@ public class FrmMain : Form
 			}
 			catch (Exception ex)
 			{
-				Log.WriteToLog("BtnDriverWarning_Click: " + ex.Message);
+				Log.WriteToLog("CheckHideDriverWarning_CheckedChanged: " + ex.Message);
 				AddToListboxAndScroll("* Could not change the NVIDIA driver warning: " + ex.Message);
 			}
-			UpdateDriverWarningButton();
+			UpdateDriverWarningCheckBox();
 		});
 		thread.Start();
 	}
@@ -9655,6 +9631,7 @@ public class FrmMain : Form
 		this.PictureBox8 = new System.Windows.Forms.PictureBox();
 		this.CheckRiftAudio = new System.Windows.Forms.CheckBox();
 		this.CheckSpoofCPU = new System.Windows.Forms.CheckBox();
+		this.CheckHideDriverWarning = new System.Windows.Forms.CheckBox();
 		this.ButtonRestartOVR = new System.Windows.Forms.Button();
 		this.ButtonStartOVR = new System.Windows.Forms.Button();
 		this.ButtonStopOVR = new System.Windows.Forms.Button();
@@ -9669,7 +9646,6 @@ public class FrmMain : Form
 		this.PictureBox6 = new System.Windows.Forms.PictureBox();
 		this.PictureBox5 = new System.Windows.Forms.PictureBox();
 		this.PictureBox4 = new System.Windows.Forms.PictureBox();
-		this.PictureBoxDriverWarning = new System.Windows.Forms.PictureBox();
 		this.Button11 = new System.Windows.Forms.Button();
 		this.OculusHomeWatcher = new System.Windows.Forms.Timer(this.components);
 		this.Label8 = new System.Windows.Forms.Label();
@@ -9775,8 +9751,6 @@ public class FrmMain : Form
 		this.Label36 = new System.Windows.Forms.Label();
 		this.Label38 = new System.Windows.Forms.Label();
 		this.ComboBox10 = new System.Windows.Forms.ComboBox();
-		this.LabelDriverWarning = new System.Windows.Forms.Label();
-		this.BtnDriverWarning = new System.Windows.Forms.Button();
 		this.Label20 = new System.Windows.Forms.Label();
 		this.ComboBox7 = new System.Windows.Forms.ComboBox();
 		this.Label39 = new System.Windows.Forms.Label();
@@ -9797,7 +9771,6 @@ public class FrmMain : Form
 		((System.ComponentModel.ISupportInitialize)this._PictureBox6).BeginInit();
 		((System.ComponentModel.ISupportInitialize)this._PictureBox5).BeginInit();
 		((System.ComponentModel.ISupportInitialize)this._PictureBox4).BeginInit();
-		((System.ComponentModel.ISupportInitialize)this._PictureBoxDriverWarning).BeginInit();
 		this._DotNetBarTabcontrol1.SuspendLayout();
 		this._TabPage1.SuspendLayout();
 		this._GroupBox14.SuspendLayout();
@@ -10028,6 +10001,16 @@ public class FrmMain : Form
 		this._CheckSpoofCPU.Text = "Spoof CPU ID on tool start";
 		this._ToolTip.SetToolTip(this._CheckSpoofCPU, "Check to spoof the CPU ID. Makes Oculus nag screen regarding minimum specs go away. Takes affect immediately when checked and forces a restart of the OVR service.");
 		this._CheckSpoofCPU.UseVisualStyleBackColor = true;
+		this._CheckHideDriverWarning.Dock = System.Windows.Forms.DockStyle.Fill;
+		this._CheckHideDriverWarning.Enabled = false;
+		this._CheckHideDriverWarning.Location = new System.Drawing.Point(4, 244);
+		this._CheckHideDriverWarning.Name = "CheckHideDriverWarning";
+		this._CheckHideDriverWarning.Size = new System.Drawing.Size(322, 23);
+		this._CheckHideDriverWarning.TabIndex = 28;
+		this._CheckHideDriverWarning.TabStop = false;
+		this._CheckHideDriverWarning.Text = "Hide Meta Horizon's NVIDIA driver warning";
+		this._ToolTip.SetToolTip(this._CheckHideDriverWarning, "Hides the Meta Horizon app's banner saying your NVIDIA driver has a known bug which makes Link freeze. Takes effect immediately and restarts the Meta Horizon app if it's open.\r\nThis only hides the message. If Link does freeze, roll back your driver.\r\nMeta Horizon updates bring the warning back; check this again afterwards.");
+		this._CheckHideDriverWarning.UseVisualStyleBackColor = true;
 		this._ButtonRestartOVR.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
 		this._ButtonRestartOVR.FlatAppearance.BorderSize = 0;
 		this._ButtonRestartOVR.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -10163,16 +10146,6 @@ public class FrmMain : Form
 		this._PictureBox4.TabIndex = 34;
 		this._PictureBox4.TabStop = false;
 		this._ToolTip.SetToolTip(this._PictureBox4, "Automatically adjust bitrate");
-		this._PictureBoxDriverWarning.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
-		this._PictureBoxDriverWarning.BackColor = System.Drawing.Color.Transparent;
-		this._PictureBoxDriverWarning.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
-		this._PictureBoxDriverWarning.Image = (System.Drawing.Image)resources.GetObject("PictureBox4.Image");
-		this._PictureBoxDriverWarning.Location = new System.Drawing.Point(314, 336);
-		this._PictureBoxDriverWarning.Name = "PictureBoxDriverWarning";
-		this._PictureBoxDriverWarning.Size = new System.Drawing.Size(19, 20);
-		this._PictureBoxDriverWarning.TabIndex = 33;
-		this._PictureBoxDriverWarning.TabStop = false;
-		this._ToolTip.SetToolTip(this._PictureBoxDriverWarning, "Hides the Meta Horizon app's banner saying your NVIDIA driver has a known bug which makes Link freeze.\r\nThis only hides the message. If Link does freeze, roll back your driver.\r\nYou need to do this again after the Meta Horizon app updates.");
 		this._Button11.Enabled = false;
 		this._Button11.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 		this._Button11.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
@@ -10770,8 +10743,9 @@ public class FrmMain : Form
 		this._DbLayoutPanel8.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100f));
 		this._DbLayoutPanel8.Controls.Add(this._CheckStartService, 0, 0);
 		this._DbLayoutPanel8.Controls.Add(this._CheckStopService, 0, 1);
-		this._DbLayoutPanel8.Controls.Add(this._CheckSendHomeToTrayOnStart, 0, 9);
-		this._DbLayoutPanel8.Controls.Add(this._CheckSendHomeToTray, 0, 8);
+		this._DbLayoutPanel8.Controls.Add(this._CheckSendHomeToTrayOnStart, 0, 10);
+		this._DbLayoutPanel8.Controls.Add(this._CheckSendHomeToTray, 0, 9);
+		this._DbLayoutPanel8.Controls.Add(this._CheckHideDriverWarning, 0, 8);
 		this._DbLayoutPanel8.Controls.Add(this._CheckSpoofCPU, 0, 7);
 		this._DbLayoutPanel8.Controls.Add(this._CheckCloseHome, 0, 6);
 		this._DbLayoutPanel8.Controls.Add(this._CheckLaunchHomeTool, 0, 5);
@@ -10780,7 +10754,7 @@ public class FrmMain : Form
 		this._DbLayoutPanel8.Controls.Add(this._CheckStopServiceHome, 0, 2);
 		this._DbLayoutPanel8.Location = new System.Drawing.Point(3, 17);
 		this._DbLayoutPanel8.Name = "DbLayoutPanel8";
-		this._DbLayoutPanel8.RowCount = 10;
+		this._DbLayoutPanel8.RowCount = 11;
 		this._DbLayoutPanel8.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 11.11111f));
 		this._DbLayoutPanel8.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 11.11111f));
 		this._DbLayoutPanel8.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 11.11111f));
@@ -10790,7 +10764,8 @@ public class FrmMain : Form
 		this._DbLayoutPanel8.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 11.11111f));
 		this._DbLayoutPanel8.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 11.11111f));
 		this._DbLayoutPanel8.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 11.11111f));
-		this._DbLayoutPanel8.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20f));
+		this._DbLayoutPanel8.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 11.11111f));
+		this._DbLayoutPanel8.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 11.11111f));
 		this._DbLayoutPanel8.Size = new System.Drawing.Size(330, 300);
 		this._DbLayoutPanel8.TabIndex = 12;
 		this._CheckStartService.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -11047,7 +11022,6 @@ public class FrmMain : Form
 		this._GroupBox5.Controls.Add(this._PictureBox6);
 		this._GroupBox5.Controls.Add(this._PictureBox5);
 		this._GroupBox5.Controls.Add(this._PictureBox4);
-		this._GroupBox5.Controls.Add(this._PictureBoxDriverWarning);
 		this._GroupBox5.Controls.Add(this._Button3);
 		this._GroupBox5.Controls.Add(this._Button12);
 		this._GroupBox5.Controls.Add(this._DbLayoutPanel3);
@@ -11089,15 +11063,12 @@ public class FrmMain : Form
 		this._DbLayoutPanel3.Controls.Add(this._Label36, 0, 3);
 		this._DbLayoutPanel3.Controls.Add(this._Label38, 0, 4);
 		this._DbLayoutPanel3.Controls.Add(this._ComboBox10, 1, 4);
-		this._DbLayoutPanel3.Controls.Add(this._LabelDriverWarning, 0, 7);
-		this._DbLayoutPanel3.Controls.Add(this._BtnDriverWarning, 1, 7);
 		this._DbLayoutPanel3.Controls.Add(this._Label20, 0, 6);
 		this._DbLayoutPanel3.Controls.Add(this._ComboBox7, 1, 6);
 		this._DbLayoutPanel3.Controls.Add(this._Label39, 0, 5);
 		this._DbLayoutPanel3.Location = new System.Drawing.Point(12, 92);
 		this._DbLayoutPanel3.Name = "DbLayoutPanel3";
-		this._DbLayoutPanel3.RowCount = 8;
-		this._DbLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12.5f));
+		this._DbLayoutPanel3.RowCount = 7;
 		this._DbLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12.5f));
 		this._DbLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12.5f));
 		this._DbLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12.5f));
@@ -11106,7 +11077,7 @@ public class FrmMain : Form
 		this._DbLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12.5f));
 		this._DbLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12.5f));
 		this._DbLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20f));
-		this._DbLayoutPanel3.Size = new System.Drawing.Size(296, 268);
+		this._DbLayoutPanel3.Size = new System.Drawing.Size(296, 232);
 		this._DbLayoutPanel3.TabIndex = 12;
 		this._ComboBox11.BackColor = System.Drawing.Color.AliceBlue;
 		this._ComboBox11.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -11225,23 +11196,6 @@ public class FrmMain : Form
 		this._ComboBox10.Name = "ComboBox10";
 		this._ComboBox10.Size = new System.Drawing.Size(117, 24);
 		this._ComboBox10.TabIndex = 16;
-		this._LabelDriverWarning.AutoSize = true;
-		this._LabelDriverWarning.Dock = System.Windows.Forms.DockStyle.Fill;
-		this._LabelDriverWarning.Location = new System.Drawing.Point(4, 232);
-		this._LabelDriverWarning.Name = "LabelDriverWarning";
-		this._LabelDriverWarning.Size = new System.Drawing.Size(164, 35);
-		this._LabelDriverWarning.TabIndex = 13;
-		this._LabelDriverWarning.Text = "NVIDIA driver warning";
-		this._LabelDriverWarning.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-		this._BtnDriverWarning.Dock = System.Windows.Forms.DockStyle.Fill;
-		this._BtnDriverWarning.Enabled = false;
-		this._BtnDriverWarning.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-		this._BtnDriverWarning.Location = new System.Drawing.Point(175, 235);
-		this._BtnDriverWarning.Name = "BtnDriverWarning";
-		this._BtnDriverWarning.Size = new System.Drawing.Size(117, 29);
-		this._BtnDriverWarning.TabIndex = 14;
-		this._BtnDriverWarning.Text = "Hide";
-		this._BtnDriverWarning.UseVisualStyleBackColor = true;
 		this._Label20.AutoSize = true;
 		this._Label20.Dock = System.Windows.Forms.DockStyle.Fill;
 		this._Label20.Location = new System.Drawing.Point(4, 199);
@@ -11362,7 +11316,6 @@ public class FrmMain : Form
 		((System.ComponentModel.ISupportInitialize)this._PictureBox6).EndInit();
 		((System.ComponentModel.ISupportInitialize)this._PictureBox5).EndInit();
 		((System.ComponentModel.ISupportInitialize)this._PictureBox4).EndInit();
-		((System.ComponentModel.ISupportInitialize)this._PictureBoxDriverWarning).EndInit();
 		this._DotNetBarTabcontrol1.ResumeLayout(false);
 		this._TabPage1.ResumeLayout(false);
 		this._GroupBox14.ResumeLayout(false);
