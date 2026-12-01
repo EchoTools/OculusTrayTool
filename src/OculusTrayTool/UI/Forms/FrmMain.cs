@@ -701,6 +701,17 @@ public class FrmMain : Form
 	[AccessedThroughProperty("ComboBox7")]
 	private ComboBox _ComboBox7;
 
+	[AccessedThroughProperty("LabelDriverWarning")]
+	private Label _LabelDriverWarning;
+
+	[AccessedThroughProperty("BtnDriverWarning")]
+	private Button _BtnDriverWarning;
+
+	[AccessedThroughProperty("PictureBoxDriverWarning")]
+	private PictureBox _PictureBoxDriverWarning;
+
+	private DriverWarning.State driverWarningState;
+
 	[AccessedThroughProperty("Label34")]
 	private Label _Label34;
 
@@ -3526,6 +3537,56 @@ public class FrmMain : Form
 		}
 	}
 
+	internal virtual Label LabelDriverWarning
+	{
+		get
+		{
+			return _LabelDriverWarning;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		set
+		{
+			_LabelDriverWarning = value;
+		}
+	}
+
+	internal virtual Button BtnDriverWarning
+	{
+		get
+		{
+			return _BtnDriverWarning;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		set
+		{
+			EventHandler value2 = BtnDriverWarning_Click;
+			Button button = _BtnDriverWarning;
+			if (button != null)
+			{
+				button.Click -= value2;
+			}
+			_BtnDriverWarning = value;
+			button = _BtnDriverWarning;
+			if (button != null)
+			{
+				button.Click += value2;
+			}
+		}
+	}
+
+	internal virtual PictureBox PictureBoxDriverWarning
+	{
+		get
+		{
+			return _PictureBoxDriverWarning;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		set
+		{
+			_PictureBoxDriverWarning = value;
+		}
+	}
+
 	internal virtual Label Label34
 	{
 		get
@@ -4376,6 +4437,7 @@ public class FrmMain : Form
 			}
 			OTTDB.GetLinkPresetNames();
 			GetOculusLinkValues();
+			UpdateDriverWarningButton();
 			CheckWarnings();
 			AddToListboxAndScroll(Conversions.ToString(AllAppsList.Count) + " apps are being monitored");
 			AddToListboxAndScroll(Conversions.ToString(ignoredApps.Count) + " apps are being ignored");
@@ -9408,6 +9470,59 @@ public class FrmMain : Form
 		GetOculusLinkValues();
 	}
 
+	public void UpdateDriverWarningButton()
+	{
+		Thread thread = new Thread(() =>
+		{
+			DriverWarning.State state = DriverWarning.State.Unavailable;
+			try
+			{
+				state = DriverWarning.GetState(OculusPath);
+			}
+			catch (Exception ex)
+			{
+				Log.WriteToLog("UpdateDriverWarningButton: " + ex.Message);
+			}
+			if (IsHandleCreated && !IsDisposed)
+			{
+				BeginInvoke(new Action(() =>
+				{
+					driverWarningState = state;
+					BtnDriverWarning.Text = (state == DriverWarning.State.Hidden) ? "Show" : "Hide";
+					BtnDriverWarning.Enabled = state != DriverWarning.State.Unavailable;
+				}));
+			}
+		});
+		thread.IsBackground = true;
+		thread.Start();
+	}
+
+	private void BtnDriverWarning_Click(object sender, EventArgs e)
+	{
+		bool hide = driverWarningState == DriverWarning.State.Shown;
+		string question = hide ? "This hides the Meta Horizon app's warning that your NVIDIA driver has a known bug which makes Link freeze. It only hides the message; if Link does freeze, roll back your driver.\r\n\r\nThe Meta Horizon app will be restarted if it's open. Continue?" : "This shows the Meta Horizon app's NVIDIA driver warning again.\r\n\r\nThe Meta Horizon app will be restarted if it's open. Continue?";
+		if (Interaction.MsgBox(question, MsgBoxStyle.YesNo | MsgBoxStyle.Question) != MsgBoxResult.Yes)
+		{
+			return;
+		}
+		BtnDriverWarning.Enabled = false;
+		Thread thread = new Thread(() =>
+		{
+			try
+			{
+				DriverWarning.SetHidden(OculusPath, hide);
+				AddToListboxAndScroll(hide ? "NVIDIA driver warning hidden" : "NVIDIA driver warning shown again");
+			}
+			catch (Exception ex)
+			{
+				Log.WriteToLog("BtnDriverWarning_Click: " + ex.Message);
+				AddToListboxAndScroll("* Could not change the NVIDIA driver warning: " + ex.Message);
+			}
+			UpdateDriverWarningButton();
+		});
+		thread.Start();
+	}
+
 	private void ComboBox8_SelectedIndexChanged(object sender, EventArgs e)
 	{
 		if (!GetConfig.IsReading)
@@ -9554,6 +9669,7 @@ public class FrmMain : Form
 		this.PictureBox6 = new System.Windows.Forms.PictureBox();
 		this.PictureBox5 = new System.Windows.Forms.PictureBox();
 		this.PictureBox4 = new System.Windows.Forms.PictureBox();
+		this.PictureBoxDriverWarning = new System.Windows.Forms.PictureBox();
 		this.Button11 = new System.Windows.Forms.Button();
 		this.OculusHomeWatcher = new System.Windows.Forms.Timer(this.components);
 		this.Label8 = new System.Windows.Forms.Label();
@@ -9659,6 +9775,8 @@ public class FrmMain : Form
 		this.Label36 = new System.Windows.Forms.Label();
 		this.Label38 = new System.Windows.Forms.Label();
 		this.ComboBox10 = new System.Windows.Forms.ComboBox();
+		this.LabelDriverWarning = new System.Windows.Forms.Label();
+		this.BtnDriverWarning = new System.Windows.Forms.Button();
 		this.Label20 = new System.Windows.Forms.Label();
 		this.ComboBox7 = new System.Windows.Forms.ComboBox();
 		this.Label39 = new System.Windows.Forms.Label();
@@ -9679,6 +9797,7 @@ public class FrmMain : Form
 		((System.ComponentModel.ISupportInitialize)this._PictureBox6).BeginInit();
 		((System.ComponentModel.ISupportInitialize)this._PictureBox5).BeginInit();
 		((System.ComponentModel.ISupportInitialize)this._PictureBox4).BeginInit();
+		((System.ComponentModel.ISupportInitialize)this._PictureBoxDriverWarning).BeginInit();
 		this._DotNetBarTabcontrol1.SuspendLayout();
 		this._TabPage1.SuspendLayout();
 		this._GroupBox14.SuspendLayout();
@@ -10044,6 +10163,16 @@ public class FrmMain : Form
 		this._PictureBox4.TabIndex = 34;
 		this._PictureBox4.TabStop = false;
 		this._ToolTip.SetToolTip(this._PictureBox4, "Automatically adjust bitrate");
+		this._PictureBoxDriverWarning.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+		this._PictureBoxDriverWarning.BackColor = System.Drawing.Color.Transparent;
+		this._PictureBoxDriverWarning.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
+		this._PictureBoxDriverWarning.Image = (System.Drawing.Image)resources.GetObject("PictureBox4.Image");
+		this._PictureBoxDriverWarning.Location = new System.Drawing.Point(314, 336);
+		this._PictureBoxDriverWarning.Name = "PictureBoxDriverWarning";
+		this._PictureBoxDriverWarning.Size = new System.Drawing.Size(19, 20);
+		this._PictureBoxDriverWarning.TabIndex = 33;
+		this._PictureBoxDriverWarning.TabStop = false;
+		this._ToolTip.SetToolTip(this._PictureBoxDriverWarning, "Hides the Meta Horizon app's banner saying your NVIDIA driver has a known bug which makes Link freeze.\r\nThis only hides the message. If Link does freeze, roll back your driver.\r\nYou need to do this again after the Meta Horizon app updates.");
 		this._Button11.Enabled = false;
 		this._Button11.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 		this._Button11.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
@@ -10918,6 +11047,7 @@ public class FrmMain : Form
 		this._GroupBox5.Controls.Add(this._PictureBox6);
 		this._GroupBox5.Controls.Add(this._PictureBox5);
 		this._GroupBox5.Controls.Add(this._PictureBox4);
+		this._GroupBox5.Controls.Add(this._PictureBoxDriverWarning);
 		this._GroupBox5.Controls.Add(this._Button3);
 		this._GroupBox5.Controls.Add(this._Button12);
 		this._GroupBox5.Controls.Add(this._DbLayoutPanel3);
@@ -10959,12 +11089,15 @@ public class FrmMain : Form
 		this._DbLayoutPanel3.Controls.Add(this._Label36, 0, 3);
 		this._DbLayoutPanel3.Controls.Add(this._Label38, 0, 4);
 		this._DbLayoutPanel3.Controls.Add(this._ComboBox10, 1, 4);
+		this._DbLayoutPanel3.Controls.Add(this._LabelDriverWarning, 0, 7);
+		this._DbLayoutPanel3.Controls.Add(this._BtnDriverWarning, 1, 7);
 		this._DbLayoutPanel3.Controls.Add(this._Label20, 0, 6);
 		this._DbLayoutPanel3.Controls.Add(this._ComboBox7, 1, 6);
 		this._DbLayoutPanel3.Controls.Add(this._Label39, 0, 5);
 		this._DbLayoutPanel3.Location = new System.Drawing.Point(12, 92);
 		this._DbLayoutPanel3.Name = "DbLayoutPanel3";
-		this._DbLayoutPanel3.RowCount = 7;
+		this._DbLayoutPanel3.RowCount = 8;
+		this._DbLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12.5f));
 		this._DbLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12.5f));
 		this._DbLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12.5f));
 		this._DbLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12.5f));
@@ -10973,7 +11106,7 @@ public class FrmMain : Form
 		this._DbLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12.5f));
 		this._DbLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12.5f));
 		this._DbLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20f));
-		this._DbLayoutPanel3.Size = new System.Drawing.Size(296, 232);
+		this._DbLayoutPanel3.Size = new System.Drawing.Size(296, 268);
 		this._DbLayoutPanel3.TabIndex = 12;
 		this._ComboBox11.BackColor = System.Drawing.Color.AliceBlue;
 		this._ComboBox11.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -11092,6 +11225,23 @@ public class FrmMain : Form
 		this._ComboBox10.Name = "ComboBox10";
 		this._ComboBox10.Size = new System.Drawing.Size(117, 24);
 		this._ComboBox10.TabIndex = 16;
+		this._LabelDriverWarning.AutoSize = true;
+		this._LabelDriverWarning.Dock = System.Windows.Forms.DockStyle.Fill;
+		this._LabelDriverWarning.Location = new System.Drawing.Point(4, 232);
+		this._LabelDriverWarning.Name = "LabelDriverWarning";
+		this._LabelDriverWarning.Size = new System.Drawing.Size(164, 35);
+		this._LabelDriverWarning.TabIndex = 13;
+		this._LabelDriverWarning.Text = "NVIDIA driver warning";
+		this._LabelDriverWarning.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+		this._BtnDriverWarning.Dock = System.Windows.Forms.DockStyle.Fill;
+		this._BtnDriverWarning.Enabled = false;
+		this._BtnDriverWarning.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+		this._BtnDriverWarning.Location = new System.Drawing.Point(175, 235);
+		this._BtnDriverWarning.Name = "BtnDriverWarning";
+		this._BtnDriverWarning.Size = new System.Drawing.Size(117, 29);
+		this._BtnDriverWarning.TabIndex = 14;
+		this._BtnDriverWarning.Text = "Hide";
+		this._BtnDriverWarning.UseVisualStyleBackColor = true;
 		this._Label20.AutoSize = true;
 		this._Label20.Dock = System.Windows.Forms.DockStyle.Fill;
 		this._Label20.Location = new System.Drawing.Point(4, 199);
@@ -11212,6 +11362,7 @@ public class FrmMain : Form
 		((System.ComponentModel.ISupportInitialize)this._PictureBox6).EndInit();
 		((System.ComponentModel.ISupportInitialize)this._PictureBox5).EndInit();
 		((System.ComponentModel.ISupportInitialize)this._PictureBox4).EndInit();
+		((System.ComponentModel.ISupportInitialize)this._PictureBoxDriverWarning).EndInit();
 		this._DotNetBarTabcontrol1.ResumeLayout(false);
 		this._TabPage1.ResumeLayout(false);
 		this._GroupBox14.ResumeLayout(false);
