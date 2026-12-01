@@ -1003,7 +1003,7 @@ public class Steam
 			Process process = new Process();
 			process.StartInfo.WorkingDirectory = m_installPath;
 			process.StartInfo.FileName = text;
-			process.StartInfo.Arguments = string.Format("{0} \"{1}\"", removedriver ? "removedriver" : "adddriver", driverPath);
+			process.StartInfo.Arguments = (removedriver ? "removedriver " : "adddriver ") + CommandLine.Quote(driverPath);
 			process.StartInfo.UseShellExecute = false;
 			process.StartInfo.CreateNoWindow = true;
 			process.Start();
