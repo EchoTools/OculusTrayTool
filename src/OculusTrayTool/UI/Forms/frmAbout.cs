@@ -15,6 +15,9 @@ public class frmAbout : Form
 	[AccessedThroughProperty("LinkLabel1")]
 	private LinkLabel _LinkLabel1;
 
+	[AccessedThroughProperty("LinkLabelSourceCode")]
+	private LinkLabel _LinkLabelSourceCode;
+
 	[AccessedThroughProperty("GroupBox1")]
 	private GroupBox _GroupBox1;
 
@@ -46,6 +49,30 @@ public class frmAbout : Form
 			}
 			_LinkLabel1 = value;
 			linkLabel = _LinkLabel1;
+			if (linkLabel != null)
+			{
+				linkLabel.LinkClicked += value2;
+			}
+		}
+	}
+
+	internal virtual LinkLabel LinkLabelSourceCode
+	{
+		get
+		{
+			return _LinkLabelSourceCode;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		set
+		{
+			LinkLabelLinkClickedEventHandler value2 = LinkLabelSourceCode_LinkClicked;
+			LinkLabel linkLabel = _LinkLabelSourceCode;
+			if (linkLabel != null)
+			{
+				linkLabel.LinkClicked -= value2;
+			}
+			_LinkLabelSourceCode = value;
+			linkLabel = _LinkLabelSourceCode;
 			if (linkLabel != null)
 			{
 				linkLabel.LinkClicked += value2;
@@ -131,6 +158,7 @@ public class frmAbout : Form
 	{
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(OculusTrayTool.frmAbout));
 		this.LinkLabel1 = new System.Windows.Forms.LinkLabel();
+		this.LinkLabelSourceCode = new System.Windows.Forms.LinkLabel();
 		this.GroupBox1 = new System.Windows.Forms.GroupBox();
 		this.Label4 = new System.Windows.Forms.Label();
 		this.Label2 = new System.Windows.Forms.Label();
@@ -146,6 +174,15 @@ public class frmAbout : Form
 		this._LinkLabel1.TabIndex = 0;
 		this._LinkLabel1.TabStop = true;
 		this._LinkLabel1.Text = "Open User Guide";
+		this._LinkLabelSourceCode.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+		this._LinkLabelSourceCode.AutoSize = true;
+		this._LinkLabelSourceCode.Font = new System.Drawing.Font("Microsoft Sans Serif", 9f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+		this._LinkLabelSourceCode.Location = new System.Drawing.Point(16, 83);
+		this._LinkLabelSourceCode.Name = "LinkLabelSourceCode";
+		this._LinkLabelSourceCode.Size = new System.Drawing.Size(134, 15);
+		this._LinkLabelSourceCode.TabIndex = 4;
+		this._LinkLabelSourceCode.TabStop = true;
+		this._LinkLabelSourceCode.Text = "Source code on GitHub";
 		this._GroupBox1.Controls.Add(this._Label4);
 		this._GroupBox1.Controls.Add(this._Label2);
 		this._GroupBox1.Controls.Add(this._Label1);
@@ -178,6 +215,7 @@ public class frmAbout : Form
 		base.ClientSize = new System.Drawing.Size(330, 113);
 		base.Controls.Add(this._GroupBox1);
 		base.Controls.Add(this._LinkLabel1);
+		base.Controls.Add(this._LinkLabelSourceCode);
 		base.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
 		base.Icon = (System.Drawing.Icon)resources.GetObject("$this.Icon");
 		base.MaximizeBox = false;
@@ -211,5 +249,10 @@ public class frmAbout : Form
 		{
 			Process.Start(Application.StartupPath + "\\User Guide.pdf");
 		}
+	}
+
+	private void LinkLabelSourceCode_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+	{
+		Process.Start("https://github.com/" + CheckUpdate.Repository);
 	}
 }
