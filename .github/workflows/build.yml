@@ -49,6 +49,8 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: ${{ needs.build.outputs.zip }}
+          path: dist
+          skip-decompress: true
 
       - name: Attach to release
         env:
@@ -56,8 +58,13 @@ jobs:
           TAG: ${{ github.ref_name }}
           ZIP: ${{ needs.build.outputs.zip }}
         run: |
-          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            gh release upload "$TAG" "$ZIP" --repo "$GITHUB_REPOSITORY"
+          mv dist/* "$ZIP"
+          if assets=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' 2> /dev/null); then
+            if grep -qxF "$ZIP" <<< "$assets"; then
+              echo "$ZIP is already attached to $TAG"
+            else
+              gh release upload "$TAG" "$ZIP" --repo "$GITHUB_REPOSITORY"
+            fi
           else
             gh release create "$TAG" "$ZIP" --repo "$GITHUB_REPOSITORY" --draft --verify-tag --title "$TAG" --generate-notes
           fi
