@@ -566,7 +566,7 @@ internal sealed class RunCommand
 		try
 		{
 			Process process = new Process();
-			ProcessStartInfo processStartInfo = new ProcessStartInfo("cmd.exe", "/c powercfg /setactive " + id);
+			ProcessStartInfo processStartInfo = new ProcessStartInfo("powercfg.exe", "/setactive " + CommandLine.Quote(id));
 			processStartInfo.UseShellExecute = false;
 			processStartInfo.CreateNoWindow = true;
 			process.StartInfo = processStartInfo;
