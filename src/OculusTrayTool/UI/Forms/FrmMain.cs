@@ -4843,21 +4843,8 @@ public class FrmMain : Form
 						Log.WriteToLog(text + " found, getting SteamVR path");
 					}
 					string json = File.ReadAllText(text);
-					JObject jObject = JObject.Parse(json);
-					string text2 = jObject.SelectToken("runtime").ToString().Replace("[", "")
-						.Replace("]", "")
-						.Replace("\\\\", "\\")
-						.Replace("\"", "")
-						.Trim();
-					if (text2.Contains(","))
-					{
-						string[] array = Strings.Split(text2, ",");
-						steamvr = array[0].Trim();
-					}
-					else
-					{
-						steamvr = text2.Trim();
-					}
+					JToken runtime = JObject.Parse(json)["runtime"];
+					steamvr = ((string)((runtime is JArray) ? runtime.First : runtime)).Trim();
 					if (!steamvr.EndsWith("\\"))
 					{
 						steamvr += "\\";
