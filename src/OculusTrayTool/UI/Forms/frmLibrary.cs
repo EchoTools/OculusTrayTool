@@ -3328,16 +3328,6 @@ public class frmLibrary : Form
 		LoadLibrary();
 	}
 
-	private void LinkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
-	{
-		Process.Start(e.Link.LinkData.ToString());
-	}
-
-	private void LinkLabel2_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
-	{
-		Process.Start(e.Link.LinkData.ToString());
-	}
-
 	private void ShowIgnoredAppsToolStripMenuItem_Click(object sender, EventArgs e)
 	{
 		MyProject.Forms.FrmIgnoredApps.ShowDialog(this);
