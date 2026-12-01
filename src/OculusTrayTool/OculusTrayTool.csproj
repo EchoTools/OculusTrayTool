@@ -27,9 +27,6 @@
     <Reference Include="CoreAudio">
       <HintPath>..\..\bundle\CoreAudio.dll</HintPath>
     </Reference>
-    <Reference Include="Newtonsoft.Json">
-      <HintPath>..\..\bundle\Newtonsoft.Json.dll</HintPath>
-    </Reference>
     <Reference Include="System.Configuration" />
     <Reference Include="SharpDX">
       <HintPath>..\..\bundle\SharpDX.dll</HintPath>
@@ -57,6 +54,9 @@
     <Reference Include="UACHelper">
       <HintPath>..\..\bundle\UACHelper.dll</HintPath>
     </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\SteamVRLauncher\SteamVR.csproj" ReferenceOutputAssembly="false" Private="false" />
